@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>발리 · 5명이 가는 추억 여행</title>
+<meta name="description" content="5명이 3박 4일로 가는 발리 — 숙소·먹거리·볼거리·교통·1월 날씨와 경비를 한 페이지에.">
+<meta name="theme-color" content="#134a45">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23134a45'/%3E%3Ctext x='32' y='45' font-size='32' text-anchor='middle'%3E%F0%9F%8C%B4%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --sand-0:#fffdf8; --sand-1:#f9f2e6; --sand-2:#f1e6d4; --sand-3:#e4d4bd;
+    --teal-900:#0c3734; --teal-800:#134a45; --teal-700:#1b5f58; --teal-600:#2a7d72; --teal-300:#9ac9bd; --teal-050:#eaf4f0;
+    --clay:#bf6a44; --clay-soft:#e6b394;
+    --ink:#22302d; --ink-2:#3f504b; --muted:#6e7e78; --line:rgba(19,74,69,.14);
+    --accent:#2a7d72; --accent-soft:#dff0ea;
+    --serif:'Gowun Batang','Noto Serif KR',Georgia,serif;
+    --sans:'Noto Sans KR',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  body{margin:0;background:var(--sand-1);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.72;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:var(--teal-700)}
+  .wrap{max-width:900px;margin:0 auto;padding:0 18px 70px}
+
+  .topbar{padding:14px 0 0}
+  .back{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--teal-800);font-size:13px;font-weight:600;background:rgba(255,255,255,.7);border:1px solid var(--line);padding:6px 12px;border-radius:999px}
+  .hero .wrap{padding-bottom:0}
+  .hero{position:relative;overflow:hidden;background:radial-gradient(120% 90% at 100% 0%,#e2f2ec 0%,rgba(226,242,236,0) 55%),linear-gradient(180deg,#fdf8ee 0%,#f7efe2 100%);padding:18px 0 20px}
+  .eyebrow{font-size:11.5px;letter-spacing:.22em;color:var(--teal-600);font-weight:700;margin:12px 0 8px}
+  h1{font-family:var(--serif);font-weight:700;font-size:clamp(30px,9vw,46px);line-height:1.18;margin:0 0 4px;color:var(--teal-900);letter-spacing:-.01em}
+  .en{font-size:12px;letter-spacing:.2em;color:var(--teal-600);font-weight:600;margin:0 0 10px}
+  .lead{margin:0;color:var(--ink-2);font-size:15px;max-width:38em}
+  .chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+  .chip{display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,.75);border:1px solid var(--line);color:var(--teal-800);border-radius:999px;padding:5px 11px;font-size:12.5px;font-weight:500}
+
+  nav.jump{position:sticky;top:0;z-index:20;background:rgba(249,242,230,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  nav.jump .inner{display:flex;gap:6px;overflow-x:auto;padding:9px 18px;max-width:900px;margin:0 auto;scrollbar-width:none}
+  nav.jump .inner::-webkit-scrollbar{display:none}
+  nav.jump a{flex:0 0 auto;text-decoration:none;font-size:12.5px;font-weight:600;color:var(--teal-800);background:#fff;border:1px solid var(--sand-3);border-radius:999px;padding:6px 12px;white-space:nowrap}
+
+  section{margin-top:32px;scroll-margin-top:60px}
+  .sec-head{display:flex;align-items:baseline;gap:10px;margin:0 0 6px}
+  .sec-head .no{font-family:var(--serif);font-size:13px;color:var(--accent);font-weight:700}
+  .sec-head h2{font-family:var(--serif);font-size:22px;margin:0;color:var(--teal-900);letter-spacing:-.01em}
+  .sec-sub{margin:0 0 14px;font-size:13.5px;color:var(--muted)}
+
+  .card{background:var(--sand-0);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 6px 18px rgba(19,74,69,.05)}
+  .card + .card{margin-top:12px}
+  .card h3{font-family:var(--serif);font-size:17px;margin:0 0 6px;color:var(--teal-900)}
+  .card p{margin:0;font-size:14px;color:var(--ink-2)}
+  .muted{color:var(--muted)}
+  .small{font-size:12.5px}
+
+  .facts{display:grid;gap:10px;grid-template-columns:1fr 1fr}
+  @media(min-width:640px){.facts{grid-template-columns:repeat(4,1fr)}}
+  .fact{background:var(--sand-0);border:1px solid var(--line);border-radius:14px;padding:12px}
+  .fact .k{font-size:11.5px;color:var(--muted);font-weight:600}
+  .fact .v{font-family:var(--serif);font-size:15px;color:var(--teal-900);margin-top:2px;line-height:1.42}
+
+  .table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:16px;background:var(--sand-0)}
+  table{border-collapse:collapse;width:100%;min-width:470px;font-size:12.6px}
+  th,td{padding:9px 10px;text-align:left;border-bottom:1px solid var(--sand-2);vertical-align:top;line-height:1.55}
+  thead th{background:var(--sand-1);color:var(--teal-900);font-weight:700;font-size:12.5px;white-space:nowrap}
+  tbody th{font-weight:600;color:var(--ink-2);background:#fdfaf3;white-space:nowrap}
+  tbody tr:last-child th,tbody tr:last-child td{border-bottom:0}
+  td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+  tfoot td,tfoot th{background:var(--accent-soft);font-weight:700;color:var(--teal-900);border-bottom:0}
+  .sum{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+  .sumbox{flex:1 1 200px;background:var(--teal-800);color:#f6efe1;border-radius:16px;padding:14px 16px}
+  .sumbox .k{font-size:11.5px;opacity:.8;letter-spacing:.04em}
+  .sumbox .v{font-family:var(--serif);font-size:21px;line-height:1.3;margin-top:2px}
+  .sumbox.alt{background:var(--sand-0);color:var(--teal-900);border:1px solid var(--line)}
+
+  .note{background:var(--teal-050);border-left:3px solid var(--accent);border-radius:0 12px 12px 0;padding:10px 13px;font-size:13px;color:var(--teal-800);margin:12px 0 0}
+  .note b{color:var(--teal-900)}
+  .warn{background:#fbf1e8;border-left:3px solid var(--clay);border-radius:0 12px 12px 0;padding:10px 13px;font-size:13px;color:#7a4227;margin:12px 0 0}
+
+  /* days */
+  .day{display:grid;grid-template-columns:46px 1fr;gap:12px;padding:14px 0;border-bottom:1px dashed var(--sand-3)}
+  .day:last-child{border-bottom:0}
+  .day .d{font-family:var(--serif);font-weight:700;color:var(--accent);font-size:15px;line-height:1.2}
+  .day .d small{display:block;font-family:var(--sans);font-size:10.5px;color:var(--muted);font-weight:500;margin-top:3px}
+  .day h4{font-family:var(--serif);margin:0 0 4px;font-size:16px;color:var(--teal-900)}
+  .day ul{margin:0;padding-left:16px}
+  .day li{font-size:13.5px;color:var(--ink-2);margin:2px 0}
+  .day li b{color:var(--teal-800)}
+
+  /* rows for food/places */
+  .row{padding:12px 0;border-bottom:1px dashed var(--sand-3)}
+  .row:last-child{border-bottom:0}
+  .row .t{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+  .row .t b{font-size:14.5px;color:var(--teal-900)}
+  .row .p{font-size:12px;color:var(--clay);font-weight:600;white-space:nowrap}
+  .row p{margin:3px 0 0;font-size:13px;color:var(--ink-2)}
+  .tag{display:inline-block;font-size:10.5px;color:var(--teal-700);background:var(--accent-soft);border-radius:6px;padding:1px 6px;margin-right:5px;font-weight:600}
+
+  .cols{display:grid;gap:12px}
+  @media(min-width:720px){.cols.two{grid-template-columns:1fr 1fr}}
+  .check{list-style:none;margin:0;padding:0}
+  .check li{position:relative;padding-left:22px;font-size:13.5px;margin:7px 0;color:var(--ink-2)}
+  .check li::before{content:"✓";position:absolute;left:0;top:0;color:var(--accent);font-weight:700}
+
+  table.cost,table.fit{table-layout:fixed;min-width:100%}
+  table.fit th:first-child{width:11%}
+  table.fit th:nth-child(2){width:57%}
+  table.fit th:nth-child(3){width:32%}
+  table.cost th,table.cost td{padding:9px 8px}
+  table.cost thead th,table.cost tbody th{white-space:normal}
+  table.cost thead th:first-child{width:43%}
+  table.cost thead th:nth-child(2){width:29%}
+  table.cost thead th:nth-child(3){width:28%}
+  /* 모바일에서 표는 카드처럼 쌓기 (경비·입국 표는 그대로) */
+  @media(max-width:600px){
+    table:not(.cost):not(.fit){min-width:100%;font-size:13px}
+    table:not(.cost):not(.fit) thead{display:none}
+    table:not(.cost):not(.fit) tbody tr{display:block;border-bottom:1px solid var(--sand-2);padding:11px 2px}
+    table:not(.cost):not(.fit) tbody tr:last-child{border-bottom:0}
+    table:not(.cost):not(.fit) tbody th,table:not(.cost):not(.fit) tbody td{display:block;border:0;background:transparent;padding:2px 9px;white-space:normal}
+    table:not(.cost):not(.fit) tbody th{font-family:var(--serif);font-size:15px;color:var(--teal-900);margin-bottom:2px}
+    table:not(.cost):not(.fit) tbody td::before{content:attr(data-label);display:block;color:var(--muted);font-size:10.5px;font-weight:600;letter-spacing:.02em;margin:1px 0 1px}
+  }
+  .scrollhint{font-size:11.5px;color:var(--muted);margin:5px 2px 0;text-align:right}
+  .table-wrap th .memo{display:block;white-space:normal;font-weight:400;font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.45}
+  .foot{margin-top:40px;font-size:12px;color:var(--muted);line-height:1.7;border-top:1px dashed var(--sand-3);padding-top:16px}
+  .foot p{margin:0 0 6px}
+</style>
+</head>
+<body>
+
+<div class="wrap topbar"><a class="back" href="index.html">← 세 곳 비교로</a></div>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">BALI · INDONESIA</p>
+    <h1>🌴 발리</h1>
+    <p class="en">DENPASAR · 3박 4일</p>
+    <p class="lead">초록 논과 사원, 그리고 풀빌라. 다섯이면 빌라 한 채를 빌려 아침부터 밤까지 같이 있을 수 있는 곳. 다만 1월은 우기이고, 비행기가 밤에 닿는다.</p>
+    <div class="chips">
+      <span class="chip">✈️ 인천 직항 7시간</span>
+      <span class="chip">🕐 시차 1시간 느림</span>
+      <span class="chip">🛂 e-VOA 필요</span>
+      <span class="chip">🌧 1월은 우기</span>
+    </div>
+  </div>
+</header>
+
+<nav class="jump"><div class="inner">
+  <a href="#basic">기본 정보</a>
+  <a href="#plan">3박 4일</a>
+  <a href="#cost">경비</a>
+  <a href="#stay">숙소</a>
+  <a href="#food">먹거리</a>
+  <a href="#see">볼거리</a>
+  <a href="#move">교통</a>
+  <a href="#local">현지 사정</a>
+</div></nav>
+
+<main class="wrap">
+
+  <!-- 기본 -->
+  <section id="basic">
+    <div class="sec-head"><span class="no">01</span><h2>가기 전에 알아 둘 것</h2></div>
+    <p class="sec-sub">비행기·입국·날씨·돈. 이 네 가지만 맞으면 나머지는 현지에서 된다.</p>
+
+    <div class="card">
+      <h3>가는 길</h3>
+      <p>인천–덴파사르(응우라라이 공항) 직항은 <b>대한항공</b>과 <b>제주항공</b>이 띄운다. 둘 다 오후에 출발해 현지 밤 9시 50분~11시 55분에 닿는다. 비행 7시간 5분~7시간 40분. 귀국편은 자정 전후에 떠서 아침 7~9시 인천에 닿는 편이 많다.</p>
+      <p class="small muted" style="margin-top:8px">2026년 11월 기준. 가루다인도네시아 직항은 2027년 3월까지 운항을 쉬고 있다. 시각은 시즌마다 바뀌니 예약 화면에서 확인.</p>
+    </div>
+
+    <div class="card">
+      <h3>입국 — 세 가지를 미리 해야 한다</h3>
+      <p>한국 여권은 무비자 대상이 아니라 <b>도착비자(VOA)</b>를 받아야 한다. 발리는 비자 말고도 두 가지가 더 붙는다.</p>
+      <div class="table-wrap" style="margin-top:10px">
+        <table class="fit">
+          <thead><tr><th>순서</th><th>무엇 · 언제</th><th>비용</th></tr></thead>
+          <tbody>
+            <tr><th>①</th><td><b>e-VOA</b> (전자 도착비자)<br><span class="small muted">evisa.imigrasi.go.id — 공식은 이 한 곳</span><br><span class="small muted">출발 며칠 전 · 30일 체류</span></td><td class="num">50만 루피아<br><span class="small muted">1인 약 4.3만원</span></td></tr>
+            <tr><th>②</th><td><b>All Indonesia</b> 도착신고<br><span class="small muted">세관·건강 신고 통합, 무료</span><br><span class="small muted">도착 72시간 전부터</span></td><td class="num">무료</td></tr>
+            <tr><th>③</th><td><b>러브발리 관광세</b><br><span class="small muted">lovebali.baliprov.go.id</span><br><span class="small muted">입국 전 온라인 (현금 불가·카드만)</span></td><td class="num">15만 루피아<br><span class="small muted">1인 약 1.3만원</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">5명이면 입국 비용만 <b>1인 약 5.7만원 × 5 = 28만원</b>. e-VOA는 한 번에 5명까지 함께 신청할 수 있다. 여권은 입국일 기준 6개월 이상 남아야 하고, 검색에 뜨는 비자 대행 사이트는 전부 비공식이니 주소를 직접 확인한다.</p>
+    </div>
+
+    <div class="facts" style="margin-top:12px">
+      <div class="fact"><div class="k">1월 낮 / 밤</div><div class="v">31℃ / 24℃</div></div>
+      <div class="fact"><div class="k">1월 비</div><div class="v">비 18~21일<br><span class="small muted">260~350mm</span></div></div>
+      <div class="fact"><div class="k">환율</div><div class="v">10만 루피아<br><span class="small muted">≈ 8,700원</span></div></div>
+      <div class="fact"><div class="k">전압</div><div class="v">220V<br><span class="small muted">둥근 2핀(C/F)</span></div></div>
+    </div>
+
+    <p class="warn"><b>1월의 발리를 오해하지 않기.</b> 1월은 일 년 중 비가 가장 많은 달이다. 다만 종일 내리는 게 아니라 <b>오전은 대체로 맑고, 오후 늦게 한 차례 굵게 쏟아지고 갠다.</b> 그래서 바깥 일정은 오전에 몰고, 오후는 스파·카페·쇼핑으로 둔다. 2026/27년 우기는 정점이 2027년 2월로 예보돼 1월이 평년보다 나을 수도 있다. 바다가 거칠어 <b>누사페니다·길리 보트는 결항이 잦다</b> — 귀국 비행 전날에는 보트를 잡지 않는다.</p>
+  </section>
+
+  <!-- 일정 -->
+  <section id="plan">
+    <div class="sec-head"><span class="no">02</span><h2>3박 4일 일정</h2></div>
+    <p class="sec-sub" id="rangeLine">출발일을 정하면 1일차~4일차에 날짜가 들어간다.</p>
+
+    <div class="card">
+      <div class="day">
+        <div class="d">1일차<small data-day="1">날짜 미정</small></div>
+        <div>
+          <h4>도착, 그리고 잠</h4>
+          <ul>
+            <li><b>오후</b> 인천 출발 (15:10 / 16:20 / 17:50)</li>
+            <li><b>밤 9:50~11:55</b> 응우라라이 도착 → 그랩 라운지에서 차량</li>
+            <li><b>자정 무렵</b> 숙소 체크인 (공항→스미냑 30~50분, 우붓 1시간 30분)</li>
+            <li><b>늦은 한 끼</b> 숙소 근처 와룽에서 나시고렝·미고렝 한 접시</li>
+          </ul>
+        </div>
+      </div>
+      <div class="day">
+        <div class="d">2일차<small data-day="2">날짜 미정</small></div>
+        <div>
+          <h4>우붓 하루 — 차 한 대로</h4>
+          <ul>
+            <li><b>07:30</b> 숙소 출발 (차량 대절 8~10시간)</li>
+            <li><b>09:00</b> 원숭이 숲 (1시간) → 왕궁·우붓 시장</li>
+            <li><b>12:00</b> 바비굴링 점심 — 오후엔 떨어지니 점심 전에</li>
+            <li><b>14:00</b> 뜨갈랄랑 계단식 논 (1시간) → 스파 or 카페</li>
+            <li><b>18:00</b> 숙소 복귀, 저녁은 스미냑에서</li>
+          </ul>
+        </div>
+      </div>
+      <div class="day">
+        <div class="d">3일차<small data-day="3">날짜 미정</small></div>
+        <div>
+          <h4>남부 — 해변, 그리고 일몰</h4>
+          <ul>
+            <li><b>오전</b> 스미냑 해변 산책 → 비치클럽에서 점심 겸 물놀이</li>
+            <li><b>14:00</b> 마사지 (5명이면 미리 예약)</li>
+            <li><b>16:30</b> 울루와뚜 사원 → <b>18:00 케착 댄스</b> (1시간)</li>
+            <li><b>19:30</b> 짐바란 해변 씨푸드 저녁 → 숙소</li>
+          </ul>
+        </div>
+      </div>
+      <div class="day">
+        <div class="d">4일차<small data-day="4">날짜 미정</small></div>
+        <div>
+          <h4>체크아웃, 밤 비행까지</h4>
+          <ul>
+            <li><b>11:00</b> 체크아웃·짐 보관 → 점심</li>
+            <li><b>오후</b> 쇼핑(스미냑)·스파·비치클럽 중 하나</li>
+            <li><b>20:30</b> 공항 이동 (자정 출국 2시간 30분 전)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <p class="note"><b>3박 4일의 진짜 모양.</b> 밤 도착·자정 출국이라 첫날은 이동과 취침, 마지막 날은 짐을 맡기고 하루를 더 쓰는 구조다. 실제로 노는 날은 <b>2일 반</b>. 한국 패키지가 발리를 3박 5일로 짜는 이유가 여기 있다. 3박 4일로 간다면 둘째·셋째 날에 욕심을 몰아넣고, 넷째 날은 가볍게 둔다.</p>
+  </section>
+
+  <!-- 경비 -->
+  <section id="cost">
+    <div class="sec-head"><span class="no">03</span><h2>5인 예상 경비</h2></div>
+    <p class="sec-sub">2027년 1월 기준 대략 · 2026년 11월 조사</p>
+
+    <div class="table-wrap">
+      <table class="cost">
+        <thead><tr><th>항목</th><th>5인 합계</th><th>1인</th></tr></thead>
+        <tbody>
+          <tr><th>항공권<span class="memo">직항 왕복. 1월 초가 상단, 10일 이후가 하단. 직항 평균은 약 75만원 선</span></th><td class="num">325~550만</td><td class="num">65~110만</td></tr>
+          <tr><th>숙소 3박<span class="memo">풀빌라 3베드룸 1박 25~50만, 또는 리조트 2~3객실</span></th><td class="num">75~150만</td><td class="num">15~30만</td></tr>
+          <tr><th>식비<span class="memo">와룽 한 끼 5천~1만원, 관광지 식당 1.5~3만원, 씨푸드 1회 포함</span></th><td class="num">60~140만</td><td class="num">1일 3~7만</td></tr>
+          <tr><th>교통<span class="memo">공항 왕복 + 차량 대절 1~2일(하루 5~8만원)</span></th><td class="num">15~35만</td><td class="num">3~7만</td></tr>
+          <tr><th>액티비티<span class="memo">케착 댄스·입장료·마사지·비치클럽</span></th><td class="num">40~90만</td><td class="num">8~18만</td></tr>
+          <tr><th>입국 비용<span class="memo">e-VOA + 관광세 (고정)</span></th><td class="num">28만</td><td class="num">5.7만</td></tr>
+        </tbody>
+        <tfoot><tr><th>합계<span class="memo">항공·숙소 값에 따라 폭이 큼</span></th><td class="num">550~980만</td><td class="num">110~196만</td></tr></tfoot>
+      </table>
+    </div>
+
+    <div class="sum">
+      <div class="sumbox"><div class="k">아껴 갈 때 · 5인</div><div class="v">약 550만원</div><div class="small" style="opacity:.85;margin-top:4px">1월 중순 이후 · LCC · 3성/빌라</div></div>
+      <div class="sumbox alt"><div class="k">편하게 갈 때 · 5인</div><div class="v">약 980만원</div><div class="small muted" style="margin-top:4px">1월 초 · 대한항공 · 풀빌라·리조트</div></div>
+    </div>
+    <p class="note">경비에서 제일 크게 흔들리는 건 항공권이다. 발리 직항은 <b>출발 5~6개월 전</b>이 가장 싸고, 1월 초는 성수기라 같은 좌석이 20~40만원 더 비싸다. 날짜를 1월 10일 이후로 미루는 것만으로 5인 100만원 이상 차이가 날 수 있다.</p>
+  </section>
+
+  <!-- 숙소 -->
+  <section id="stay">
+    <div class="sec-head"><span class="no">04</span><h2>숙소</h2></div>
+    <p class="sec-sub">발리는 동네를 먼저 정하고 그 안에서 집을 고르는 순서가 빠르다. 다섯 명이면 '한 집'이냐 '여러 방'이냐가 갈린다.</p>
+
+    <div class="table-wrap">
+      <table class="stack">
+        <thead><tr><th>동네</th><th>좋은 점</th><th>아쉬운 점</th><th>5인 1박</th></tr></thead>
+        <tbody>
+          <tr><th>스미냑</th><td>식당·해변·쇼핑이 도보권. 저녁에 차 없이 나갈 수 있다. 5인 빌라가 많다</td><td>교통 정체, 우기엔 해변에 쓰레기가 밀려온다</td><td class="num">25만~45만</td></tr>
+          <tr><th>우붓</th><td>논·정글·스파·카페. 조용하고 사진이 잘 나온다</td><td>바다 없음, 중심가 그랩 픽업 제한, 차 필요</td><td class="num">20만~40만</td></tr>
+          <tr><th>누사두아</th><td>리조트 단지·잔잔한 바다·보안. 가족에게 가장 안전</td><td>밖으로 나가려면 차, 식당 선택 적음</td><td class="num">30만~60만</td></tr>
+          <tr><th>울루와뚜</th><td>절벽 위 오션뷰, 사원·일몰</td><td>이동 많음, 비치클럽 앞은 픽업 제한</td><td class="num">25만~50만</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="cols two" style="margin-top:12px">
+      <div class="card">
+        <h3>① 3베드룸 풀빌라</h3>
+        <p>다섯이 한 집에서 아침을 먹고 밤에 수영하다 잔다. 발리에서만 할 수 있는 경험이고, 1인당으로 나누면 호텔보다 싸다.</p>
+        <p class="small muted" style="margin-top:8px">단점: 최소 2박 조건이 흔하고, 외곽이면 저녁 외출에 차가 필요. 조식이 포함이 아니라 유료 옵션(1인 2만~4만원)인 곳도 많다. 예약 전 '전용 수영장'인지 '공용 풀'인지 꼭 확인.</p>
+      </div>
+      <div class="card">
+        <h3>② 리조트 2~3객실</h3>
+        <p>조식·청소·보안이 해결되고, 아이·부모님이 있어도 편하다. 누사두아·스미냑 리조트가 여기 해당.</p>
+        <p class="small muted" style="margin-top:8px">단점: 다섯이 한 공간에 모이기 어렵고, 커넥팅룸은 미리 요청해야 한다. 같은 값이면 빌라가 더 넓다.</p>
+      </div>
+    </div>
+
+    <h3 style="font-family:var(--serif);font-size:17px;margin:20px 0 4px;color:var(--teal-900)">실제 후보 4곳</h3>
+    <p class="small muted" style="margin:0 0 6px">예약은 하지 않았다. 이름과 가격대만 보고 날짜를 넣어 확인할 것. 표시가는 대개 1객실·1박 기준이라 5인은 2객실 또는 3베드룸으로 견적이 달라진다.</p>
+
+    <div class="card">
+      <div class="row">
+        <div class="t"><b>카유마니스 누사두아</b><span class="p">1박 40만~60만원대</span></div>
+        <p><span class="tag">누사두아</span> 우붓의 같은 브랜드 누사두아 지점. <b>가족 환영</b>이라 아이·부모님 동반 프라이빗 풀 여행에 맞는다. 단지가 조용하고 보안이 좋다.</p>
+      </div>
+      <div class="row">
+        <div class="t"><b>우마 삽나 스미냑 (Uma Sapna)</b><span class="p">1박 21만원대~</span></div>
+        <p><span class="tag">스미냑</span> 스미냑 잇스트리트·비치 가까움. 기본 객실이 <b>플런지 풀 빌라</b>라 개인 풀이 그대로 따라온다. 붐비는 동네인데 정원에 둘러싸여 조용하다는 후기가 많다. 공항 셔틀 있음.</p>
+      </div>
+      <div class="row">
+        <div class="t"><b>쿠부 발리 바이크 빌라 앤 리조트</b><span class="p">1박 9만원대~ · 4객실 빌라 별도</span></div>
+        <p><span class="tag">우붓</span> 1베드룸 풀빌라가 9만원대부터로 가격이 세다. <b>4객실 대형 빌라</b>(성인 8명)가 있어 5명이 방을 나눠 쓰기 좋다. 다만 우붓 중심에서 4km, 주변에 아무것도 없어 차가 필수.</p>
+      </div>
+      <div class="row">
+        <div class="t"><b>아리아 빌라 우붓 (Aria Villas Ubud)</b><span class="p">3베드룸 · 별도 견적</span></div>
+        <p><span class="tag">우붓</span> 우붓 시내와 가까우면서 <b>3베드룸 계열 풀빌라</b>가 있는 곳. 식당·카페·마사지가 도보권이라 저녁 동선이 짧다. 조식을 빌라 안에서 받을 수 있다.</p>
+      </div>
+    </div>
+    <p class="note"><b>1월 예약 팁.</b> 12월 20일~1월 5일은 일 년 중 최고가 구간이지만, 1월 6일 이후로는 같은 빌라가 20~30% 내려간다. 5명이면 "최대 정원"이 아니라 <b>침실 수와 침대 구성</b>을 확인해야 한다. 3베드룸이라도 침대가 킹 3개면 다섯이 못 잔다.</p>
+  </section>
+
+  <!-- 먹거리 -->
+  <section id="food">
+    <div class="sec-head"><span class="no">05</span><h2>먹거리</h2></div>
+    <p class="sec-sub">발리 음식은 인도네시아 다른 섬과 결이 다르다. 힌두의 섬이라 돼지고기 요리가 있고, 향신료가 강하다. 값은 2026년 기준 대략.</p>
+
+    <div class="card">
+      <h3>꼭 먹어볼 것</h3>
+      <div class="row">
+        <div class="t"><b>바비굴링 (Babi Guling)</b><span class="p">Rp 35,000~100,000</span></div>
+        <p>향신료를 채운 새끼돼지를 통째로 구운 발리 대표 음식. 바삭한 껍질·속살·라와르·삼발이 밥과 함께 나온다. <b>점심 전에 가야 한다</b> — 아침에 굽고 오후면 떨어진다.</p>
+      </div>
+      <div class="row">
+        <div class="t"><b>나시짬뿌르 (Nasi Campur)</b><span class="p">Rp 20,000~50,000</span></div>
+        <p>밥에 반찬을 골라 얹는 발리식 백반. 진열대를 손가락으로 가리키면 담아준다. 처음 먹는 발리 음식으로 가장 무난하다.</p>
+      </div>
+      <div class="row">
+        <div class="t"><b>아얌·베벡 베투투</b><span class="p">Rp 40,000~150,000</span></div>
+        <p>닭(아얌)이나 오리(베벡)를 발리 향신료에 오래 익힌 요리. 매콤하고 향이 진해서 "발리 음식 먹고 있구나" 싶어진다.</p>
+      </div>
+      <div class="row">
+        <div class="t"><b>사테 릴릿 (Sate Lilit)</b><span class="p">Rp 30,000~60,000</span></div>
+        <p>다진 고기·생선을 향신료와 섞어 레몬그라스 줄기에 감아 구운 꼬치. 한국 입맛에 가장 잘 맞는 축이다.</p>
+      </div>
+      <div class="row">
+        <div class="t"><b>베벡 고렝 (바삭한 오리)</b><span class="p">Rp 50,000~120,000</span></div>
+        <p>우붓에서 많이 보이는 튀긴 오리 요리. 겉은 바삭하고 속은 부드럽다. 5명이면 한 마리씩 시켜 나눠 먹기 좋다.</p>
+      </div>
+      <div class="row">
+        <div class="t"><b>나시고렝·미고렝</b><span class="p">Rp 15,000~30,000 (로컬)</span></div>
+        <p>볶음밥·볶음면. 매운 것·향신료가 부담스러우면 이걸로. 같은 메뉴도 와룽과 스미냑 식당에서 값이 세 배 차이 난다.</p>
+      </div>
+      <div class="row">
+        <div class="t"><b>짐바란 씨푸드</b><span class="p">1인 Rp 150,000~300,000</span></div>
+        <p>해변 모래 위 테이블에서 생선·새우·조개를 숯불에 구워 먹는다. <b>무게로 파니 주문 전에 kg당 값과 총액을 확인</b>하고, 일몰 30분~1시간 전에 도착한다.</p>
+      </div>
+    </div>
+
+    <h3 style="font-family:var(--serif);font-size:17px;margin:20px 0 4px;color:var(--teal-900)">어디서 먹나</h3>
+    <div class="card">
+      <div class="row">
+        <div class="t"><b>이부 오카 (Ibu Oka)</b><span class="p">우붓 왕궁 앞</span></div>
+        <p>바비굴링으로 세계에 이름이 난 집. 가격이 올랐고 사람이 많으니 <b>11~12시</b>에 간다. 5명이면 한 명이 먼저 줄을 서는 게 낫다.</p>
+      </div>
+      <div class="row">
+        <div class="t"><b>와룽 바비굴링 빠 말렌</b><span class="p">스미냑</span></div>
+        <p>스미냑 쪽에서 바비굴링을 먹을 수 있는 곳. 우붓까지 안 가도 된다. 현지인 단골이 많고 회전이 빠르다.</p>
+      </div>
+      <div class="row">
+        <div class="t"><b>와룽 마칸 부 루스</b><span class="p">우붓</span></div>
+        <p>나무가 우거진 와룽. 나시짬뿌르와 바삭한 오리 요리로 알려져 있다. 5명이 앉을 테이블이 있는 동네 식당.</p>
+      </div>
+      <div class="row">
+        <div class="t"><b>므네가 카페 (Menega Cafe)</b><span class="p">짐바란</span></div>
+        <p>짐바란 해변 씨푸드의 대표격. 일몰 전후엔 만석이라 <b>예약 또는 17:30 도착</b>. 성수기엔 관광객을 빠르게 돌리는 느낌이 있다는 후기도 있다.</p>
+      </div>
+      <div class="row">
+        <div class="t"><b>와룽 (동네 식당) 한 곳</b><span class="p">어디서나</span></div>
+        <p>영어 메뉴판이 인도네시아어보다 큰 집은 관광객용이다. 현지인이 앉아 있는 곳, 나시짬뿌르가 5만 루피아를 넘지 않는 곳이 기준.</p>
+      </div>
+    </div>
+
+    <h3 style="font-family:var(--serif);font-size:17px;margin:20px 0 4px;color:var(--teal-900)">한잔할 곳</h3>
+    <div class="card">
+      <div class="row">
+        <div class="t"><b>포테이토 헤드 비치 클럽</b><span class="p">스미냑 · 일몰 커버 25만 루피아</span></div>
+        <p>입장은 무료이고 <b>16:30~19:00에만</b> 1인 25만 루피아 커버가 붙는다(음식·음료로 쓴다). 4~5인 데이베드는 약 400만 루피아. 건축과 음악이 좋아 술방 하는 사람이면 감이 올 곳.</p>
+      </div>
+      <div class="row">
+        <div class="t"><b>라 브리사 (La Brisa)</b><span class="p">짱구 · 빈백 70만 루피아(2인)</span></div>
+        <p>낡은 목선을 엮어 만든 비치클럽. 파티보다 노을과 대화 쪽. 5명이면 빈백 여러 개를 잡거나 4인 소파(약 240만 루피아)를 잡는다.</p>
+      </div>
+      <div class="row">
+        <div class="t"><b>와룽에서 빈탄 맥주</b><span class="p">한 병 Rp 30,000~50,000</span></div>
+        <p>발리 사람들이 마시는 현지 맥주. 씨푸드·바비굴링과 잘 맞고, 5명이 한 병씩 해도 만 원 안쪽이다.</p>
+      </div>
+    </div>
+    <p class="note"><b>발리에서 5명이 먹는 법.</b> 발리 음식은 1인 1접시보다 <b>여러 접시를 시켜 가운데 두고 나눠 먹기</b>가 잘 맞는다. 짐바란 씨푸드는 5명이면 생선 1~2마리 + 새우 1kg + 조개 1kg + 볶음밥·모닝글로리로 충분하다. 삼발은 생각보다 매우니 "tidak pedas(맵지 않게)"라고 말해 두면 좋다.</p>
+  </section>
+
+  <!-- 볼거리 -->
+  <section id="see">
+    <div class="sec-head"><span class="no">06</span><h2>볼거리·즐길 것</h2></div>
+    <p class="sec-sub">입장료는 2026년 하반기 공식·현장 안내 기준. 5인 비용은 루피아 합계를 원화로 어림한 값.</p>
+
+    <div class="card">
+      <div class="row">
+        <div class="t"><b>우붓 원숭이 숲</b><span class="p">130,000/인 · 1시간</span></div>
+        <p>09:00~18:00, 마지막 입장 17:00. 사원과 숲, 긴꼬리원숭이. <b>5인 65만 루피아(약 5.7만원)</b>. 안경·모자·휴대폰을 낚아채니 가방 안에 넣는다. 오전이 덜 덥다.</p>
+      </div>
+      <div class="row">
+        <div class="t"><b>뜨갈랄랑 계단식 논</b><span class="p">25,000/인 · 1~2시간</span></div>
+        <p>우붓 북쪽 20분. <b>5인 12.5만 루피아</b>. 오전 8~9시에 가야 관광버스 떼를 피한다. 논길이 미끄러우니 운동화. 스윙은 업체별로 따로 돈을 받는다.</p>
+      </div>
+      <div class="row">
+        <div class="t"><b>울루와뚜 사원 + 케착 댄스</b><span class="p">60,000 + 150,000/인 · 2~3시간</span></div>
+        <p>70m 절벽 위 사원. <b>18:00~19:00 케착 불춤</b>이 진짜 목적이다. <b>5인 105만 루피아(약 9.1만원)</b>. 17:00 전에 도착해 자리를 잡고, 사롱은 입장권에 포함. 원숭이 조심.</p>
+      </div>
+      <div class="row">
+        <div class="t"><b>짐바란 일몰 씨푸드</b><span class="p">1인 15만~30만 루피아 · 2시간</span></div>
+        <p>해변 테이블에서 일몰을 보며 저녁. <b>5인 75만~150만 루피아(약 6.5만~13만원)</b>. 우기엔 바람에 모래가 날리니 실내석이 있는 집을 고른다.</p>
+      </div>
+      <div class="row">
+        <div class="t"><b>발리 마사지·스파</b><span class="p">60분 14만~45만 루피아</span></div>
+        <p>길거리 스파 14만~25만, 데이 스파 30만~45만, 리조트 57만 이상. <b>5인 70만~225만 루피아(약 6만~20만원)</b>. 5명이면 같은 시간에 받을 수 있는지 미리 예약.</p>
+      </div>
+      <div class="row">
+        <div class="t"><b>비치클럽 하루</b><span class="p">데이베드 250만~400만 루피아</span></div>
+        <p>포테이토 헤드·라 브리사·핀스 등. 입장은 대개 무료, 앉는 자리(데이베드)에 최소 주문이 붙는다. <b>5인 약 22만~35만원</b>. 비 오면 데크가 닫히니 우기엔 당일 아침에 결정.</p>
+      </div>
+      <div class="row">
+        <div class="t"><b>누사페니다 당일 투어</b><span class="p">1인 70만~120만 루피아 · 종일</span></div>
+        <p>켈링킹 비치·앤젤스 빌라봉. <b>5인 350만~600만 루피아(약 30만~52만원)</b>. 다만 1월은 너울로 배편 결항이 잦다. 넣는다면 <b>둘째 날</b>에 넣고 마지막 날은 비워 둔다.</p>
+      </div>
+    </div>
+
+    <p class="note"><b>5명이라 이렇게 한다.</b> ① 우붓·울루와뚜처럼 흩어진 곳은 <b>차 한 대를 8~10시간 대절</b>하는 게 그랩 여러 번보다 싸고 편하다. ② 케착 댄스는 표가 일찍 나가니 5명분을 오후에 미리 사 둔다. ③ 사원은 어깨·무릎을 가리는 옷, 원숭이숲은 가방 지퍼. ④ 우기엔 오전 야외 / 오후 실내로 순서를 정해 두면 하루가 안 무너진다.</p>
+  </section>
+
+  <!-- 교통 -->
+  <section id="move">
+    <div class="sec-head"><span class="no">07</span><h2>이곳만의 것 — 교통</h2></div>
+    <p class="sec-sub">발리는 대중교통이 거의 없다. 앱 차량과 '기사 딸린 차' 두 가지로 움직인다고 보면 된다.</p>
+
+    <div class="card">
+      <h3>공항에서 숙소까지</h3>
+      <div class="table-wrap" style="margin-top:10px">
+        <table>
+          <thead><tr><th>방법</th><th>요금(차량당)</th><th>메모</th></tr></thead>
+          <tbody>
+            <tr><th>그랩</th><td class="num">꾸따 10.6만<br>스미냑 13.6만<br>짱구 18.5만<br>우붓 33.9만 루피아</td><td>국제선 도착 후 국내선 터미널을 지나 <b>그랩 라운지</b>에서 배차. 앱에 요금이 미리 확정된다</td></tr>
+            <tr><th>공항 택시</th><td class="num">15만~45만 루피아</td><td>도착층 카운터 정액. 목적지별 표는 현장에 있다</td></tr>
+            <tr><th>테만 버스</th><td class="num">4,400 루피아/인</td><td>꾸따·누사두아 방면. 5명에 캐리어가 있으면 비추</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small muted" style="margin-top:8px">5명 + 캐리어 5개면 그랩 1대에 안 들어간다. 공항에서는 <b>7인승 픽업을 미리 예약</b>하거나 2대로 나눈다.</p>
+    </div>
+
+    <div class="card">
+      <h3>시내 이동</h3>
+      <p><b>그랩·고젝</b>이 기본. 차와 오토바이를 앱에서 고르고 요금이 미리 정해진다. <b>블루버드</b>는 미터 택시로 리조트 로비까지 들어갈 수 있다.</p>
+      <p style="margin-top:8px"><b>픽업이 막히는 곳이 있다.</b> 정부 규정이 아니라 마을 공동체·기사 조합의 합의라, 현수막이 붙은 구역이 있다.</p>
+      <ul class="check" style="margin-top:6px">
+        <li>우붓 중심가 — 기사가 큰길까지 걸어 나오라고 한다. 5~10분 나가면 잡힌다</li>
+        <li>짱구 일부 골목·해변 앞 — 편의점 앞에서 만나기로 한다</li>
+        <li>울루와뚜 비치클럽 앞 — 해 진 뒤 돌아오기가 더 어렵다</li>
+        <li>누사두아 ITDC 단지 — 리조트 로비 픽업 불가, 보안 게이트로 나간다</li>
+        <li>파당바이 항구 — 항구 밖 1~2km 나가야 잡힌다</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>5명이 함께 움직일 때</h3>
+      <p>그랩 일반 차량은 4인승이라 다섯이 못 탄다. 7인승 앱 차량은 지역에 따라 잘 안 잡힌다. 그래서 <b>하루 단위 차량 대절</b>이 답이다.</p>
+      <div class="table-wrap" style="margin-top:10px">
+        <table>
+          <thead><tr><th>선택</th><th>요금</th><th>이럴 때</th></tr></thead>
+          <tbody>
+            <tr><th>7인승 차량 대절</th><td class="num">8~10시간<br>60만~90만 루피아<br><span class="small muted">약 5.2만~7.8만원</span></td><td>우붓·울루와뚜 하루 코스. 5명+짐이 겨우 들어가니 짐은 숙소에 두고 다닌다</td></tr>
+            <tr><th>14인승 하이에이스</th><td class="num">100만 루피아 이상</td><td>공항 픽업+짐 5개, 또는 하루에 여러 곳</td></tr>
+            <tr><th>그랩 2대</th><td class="num">구간당 5만~15만</td><td>스미냑 안 단거리. 5명이 흩어져 움직여도 될 때</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">대절할 때는 <b>기사 식사·주차비·통행료 포함인지</b>를 예약 전에 묻는다. 보통 주차비는 포함, 기사 식사는 별도인 경우가 있다. 우기엔 오후 소나기 시간을 빼고 코스를 짜 달라고 하면 기사가 알아서 순서를 바꿔 준다.</p>
+    </div>
+
+    <p class="warn"><b>밤 도착 주의.</b> 밤 10시 이후 공항에서 나오면 앱에 뜬 <b>차량 번호판과 실제 차가 같은지</b> 확인하고, 가능하면 두 명 이상 함께 탄다. 공항 밖에서 "택시?" 하고 다가오는 사람은 무시한다.</p>
+  </section>
+
+  <!-- 현지 사정 -->
+  <section id="local">
+    <div class="sec-head"><span class="no">08</span><h2>이곳만의 것 — 문화와 생활</h2></div>
+    <p class="sec-sub">발리는 관광지라도 힌두 사원의 섬이다. 돈·옷·예절이 조금 다르다.</p>
+
+    <div class="cols two">
+      <div class="card">
+        <h3>팁과 흥정</h3>
+        <p>식당 메뉴에 <b>세금 11% + 봉사료 10%</b>가 붙는 곳이 많다(메뉴판 '++'). 계산서를 보고 추가 팁은 선택. 마사지 2만~5만 루피아, 기사 하루 5만~10만 루피아가 관례.</p>
+        <p style="margin-top:8px">시장에서는 부르는 값의 <b>50~60%부터</b> 시작한다. 쇼핑몰·식당은 정찰제라 흥정하지 않는다.</p>
+      </div>
+      <div class="card">
+        <h3>돈</h3>
+        <p>호텔·식당·비치클럽은 카드가 되지만 <b>와룽·시장·입장료·주차는 현금</b>이다. 5만·10만 루피아 소액권을 넉넉히. ATM은 수수료가 붙고 기기가 자주 막힌다.</p>
+        <p style="margin-top:8px">환전은 공항보다 시내 허가 환전소가 낫다. 트래블카드로 ATM 인출도 편하다.</p>
+      </div>
+      <div class="card">
+        <h3>인터넷</h3>
+        <p>가장 간단한 건 <b>여행용 eSIM</b>이다. 로밍으로 동작해서 IMEI 등록이 필요 없다. 현지 유심을 사려면 통신사 매장에서 <b>휴대폰 IMEI 등록</b>을 해야 하고(90일 이하 관광객), 공항 카운터는 값이 세다.</p>
+      </div>
+      <div class="card">
+        <h3>전기·물</h3>
+        <p>220V, 둥근 2핀(C/F). 한국 플러그가 대체로 그대로 들어가지만 <b>어댑터 하나</b>는 챙긴다. 수돗물은 마시지 않고 생수를 산다. 얼음은 호텔·식당·비치클럽 것은 괜찮다.</p>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:12px">
+      <h3>옷과 예절</h3>
+      <p>사원에서는 <b>사롱과 어깨·무릎을 가리는 옷</b>이 필요하다. 대부분 입구에서 사롱을 빌려주지만, 반바지·민소매로 가면 들여보내 주지 않는 곳이 있다. 원숭이숲은 모자·선글라스·휴대폰을 낚아채니 가방에 넣는다.</p>
+      <p style="margin-top:8px">발리 사람은 의례적으로 오른손을 쓴다. 사람 머리를 만지거나, 사원에서 큰 소리로 떠드는 건 피한다.</p>
+    </div>
+
+    <div class="card">
+      <h3>안전</h3>
+      <ul class="check">
+        <li>꾸따·스미냑에서 <b>오토바이 날치기</b>가 잦다. 가방은 차도 반대쪽으로, 폰은 길에서 꺼내지 않는다</li>
+        <li>발리 밤길은 가로등이 적다. 숙소 돌아갈 때는 앱 차량을 부른다</li>
+        <li>앱 요금 외 현금을 더 요구하면 거절하고 앱에 신고한다</li>
+        <li>마약은 예외 없이 중형이다. 모르는 사람이 준 음식·음료는 받지 않는다</li>
+        <li>우기엔 파도가 높고, 큰비 뒤 하구에 부유물이 밀려온다. 수영은 깃발이 있는 곳에서</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>1월의 발리 분위기</h3>
+      <p>1월은 <b>우기 절정</b>이자, 6일 이후로는 <b>한 해에서 손꼽히게 한산하고 싼</b> 시기다. 논과 숲이 일 년 중 가장 짙은 초록이고 바닷물은 따뜻하다. 2027년 <b>1월 13일(수) 갈룽안</b>, <b>1월 23일(토) 쿠닝안</b>이 있어 열흘 동안 집집마다 대문 옆에 야자잎 장식(펜조르)이 올라간다. 명절 당일엔 일부 상점이 쉬고 길이 막히니, 그날은 이동을 줄이고 숙소 근처에서 논다.</p>
+    </div>
+  </section>
+
+  <!-- 5인 체크 -->
+  <section>
+    <div class="sec-head"><span class="no">09</span><h2>5명이라서 챙길 것</h2></div>
+    <div class="card">
+      <ul class="check">
+        <li><b>차는 한 대로.</b> 5명은 그랩 4인승에 못 타고 7인승은 안 잡힌다. 하루 5만~8만원 대절이 결국 제일 싸다</li>
+        <li><b>숙소는 침실 수로.</b> '최대 5인'이 아니라 침대 3개·욕실 2개를 확인한다</li>
+        <li><b>예약은 5명으로.</b> 투어·마사지·비치클럽 데이베드를 인원수 넣어 예약하고, 최소 주문·인원 초과 요금을 확인</li>
+        <li><b>입국 서류는 각자.</b> e-VOA는 5명 함께 신청 가능, All Indonesia 신고는 1인 1건. QR 세 개를 폰 한 폴더에 모아 둔다</li>
+        <li><b>우기 플랜 B.</b> 오후 소나기용 실내 일정(스파·쇼핑몰·카페)을 하루에 하나씩 정해 둔다</li>
+        <li><b>귀국 전날 보트 금지.</b> 누사페니다·길리가 목적이면 마지막 날이 아니라 앞쪽에 넣는다</li>
+      </ul>
+    </div>
+  </section>
+
+  <div style="margin-top:30px;text-align:center">
+    <a href="index.html" style="display:inline-block;text-decoration:none;background:#fffdf8;border:1px solid var(--line);border-radius:999px;padding:11px 20px;font-size:13.5px;font-weight:600;color:var(--teal-800)">← 세 곳 비교로 돌아가기</a>
+  </div>
+
+  <div class="foot">
+    <p>가격·입장료·운항 시각은 2026년 11월 공개 자료 기준이며, 2027년 1월 실제와 다를 수 있다. 환율은 2026년 11월 무렵(1,000루피아 ≈ 87원)으로 계산했다.</p>
+    <p>항공권·숙소·투어 예약은 하지 않았다. 후보와 가격대만 정리했다.</p>
+  </div>
+</main>
+
+<script>
+(function(){
+  var KEY='tripStartDate', W=['일','월','화','수','목','금','토'];
+  function parse(s){ if(!s) return null; var p=s.split('-'); if(p.length!==3) return null; var d=new Date(+p[0],+p[1]-1,+p[2]); return isNaN(d.getTime())?null:d; }
+  function fmt(d){ return (d.getMonth()+1)+'/'+d.getDate()+'('+W[d.getDay()]+')'; }
+  var v=null; try{ v=localStorage.getItem(KEY); }catch(e){}
+  var d=parse(v);
+  document.querySelectorAll('[data-day]').forEach(function(n){
+    var i=+n.getAttribute('data-day');
+    if(!d){ n.textContent='날짜 미정'; return; }
+    var x=new Date(d.getTime()); x.setDate(d.getDate()+i-1); n.textContent=fmt(x);
+  });
+  var r=document.getElementById('rangeLine');
+  if(r){
+    if(!d){ r.textContent='출발일을 정하면 1일차~4일차에 날짜가 들어간다.'; }
+    else{ var e=new Date(d.getTime()); e.setDate(d.getDate()+3); r.textContent=fmt(d)+' ~ '+fmt(e)+' · 3박 4일'; }
+  }
+  document.querySelectorAll('.table-wrap table:not(.cost):not(.fit)').forEach(function(t){
+    var hs=[].map.call(t.querySelectorAll('thead th'),function(h){return h.textContent.trim();});
+    [].forEach.call(t.querySelectorAll('tbody tr'),function(tr){
+      [].forEach.call(tr.children,function(c,i){ if(i>0 && hs[i]) c.setAttribute('data-label',hs[i]); });
+    });
+  });
+  document.querySelectorAll('.table-wrap').forEach(function(w){
+    if(w.scrollWidth > w.clientWidth + 4){
+      var p=document.createElement('div'); p.className='scrollhint';
+      p.textContent='← 옆으로 넘기면 전체가 보인다';
+      w.parentNode.insertBefore(p, w.nextSibling);
+    }
+  });
+})();
+</script>
+</body>
+</html>
