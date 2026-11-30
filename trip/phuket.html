@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>푸켓 · 5명이 가는 추억 여행</title>
+<meta name="description" content="5명이 3박 4일로 가는 푸켓 — 숙소·먹거리·볼거리·교통·1월 날씨와 경비를 한 페이지에.">
+<meta name="theme-color" content="#1d5570">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d5570'/%3E%3Ctext x='32' y='45' font-size='32' text-anchor='middle'%3E%E2%9B%B5%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --sand-0:#fffdf8; --sand-1:#f9f2e6; --sand-2:#f1e6d4; --sand-3:#e4d4bd;
+    --teal-900:#12333f; --teal-800:#17455a; --teal-700:#1d5570; --teal-600:#2f7f95; --teal-300:#a5cdd8; --teal-050:#e9f3f6;
+    --clay:#bf6a44; --clay-soft:#e6b394;
+    --ink:#1f2f33; --ink-2:#3b4d52; --muted:#6b7d82; --line:rgba(29,85,112,.16);
+    --accent:#2f7f95; --accent-soft:#e4f0f3;
+    --serif:'Gowun Batang','Noto Serif KR',Georgia,serif;
+    --sans:'Noto Sans KR',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  body{margin:0;background:var(--sand-1);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.72;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:var(--teal-700)}
+  .wrap{max-width:900px;margin:0 auto;padding:0 18px 70px}
+
+  .topbar{padding:14px 0 0}
+  .back{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--teal-800);font-size:13px;font-weight:600;background:rgba(255,255,255,.7);border:1px solid var(--line);padding:6px 12px;border-radius:999px}
+  .hero .wrap{padding-bottom:0}
+  .hero{position:relative;overflow:hidden;background:radial-gradient(120% 90% at 100% 0%,#e2f0f4 0%,rgba(226,240,244,0) 55%),linear-gradient(180deg,#fdf8ee 0%,#f7efe2 100%);padding:18px 0 20px}
+  .eyebrow{font-size:11.5px;letter-spacing:.22em;color:var(--teal-600);font-weight:700;margin:12px 0 8px}
+  h1{font-family:var(--serif);font-weight:700;font-size:clamp(30px,9vw,46px);line-height:1.18;margin:0 0 4px;color:var(--teal-900);letter-spacing:-.01em}
+  .en{font-size:12px;letter-spacing:.2em;color:var(--teal-600);font-weight:600;margin:0 0 10px}
+  .lead{margin:0;color:var(--ink-2);font-size:15px;max-width:38em}
+  .chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+  .chip{display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,.75);border:1px solid var(--line);color:var(--teal-800);border-radius:999px;padding:5px 11px;font-size:12.5px;font-weight:500}
+
+  nav.jump{position:sticky;top:0;z-index:20;background:rgba(249,242,230,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  nav.jump .inner{display:flex;gap:6px;overflow-x:auto;padding:9px 18px;max-width:900px;margin:0 auto;scrollbar-width:none}
+  nav.jump .inner::-webkit-scrollbar{display:none}
+  nav.jump a{flex:0 0 auto;text-decoration:none;font-size:12.5px;font-weight:600;color:var(--teal-800);background:#fff;border:1px solid var(--sand-3);border-radius:999px;padding:6px 12px;white-space:nowrap}
+
+  section{margin-top:32px;scroll-margin-top:60px}
+  .sec-head{display:flex;align-items:baseline;gap:10px;margin:0 0 6px}
+  .sec-head .no{font-family:var(--serif);font-size:13px;color:var(--accent);font-weight:700}
+  .sec-head h2{font-family:var(--serif);font-size:22px;margin:0;color:var(--teal-900);letter-spacing:-.01em}
+  .sec-sub{margin:0 0 14px;font-size:13.5px;color:var(--muted)}
+
+  .card{background:var(--sand-0);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 6px 18px rgba(29,85,112,.05)}
+  .card + .card{margin-top:12px}
+  .card h3{font-family:var(--serif);font-size:17px;margin:0 0 6px;color:var(--teal-900)}
+  .card p{margin:0;font-size:14px;color:var(--ink-2)}
+  .muted{color:var(--muted)}
+  .small{font-size:12.5px}
+
+  .facts{display:grid;gap:10px;grid-template-columns:1fr 1fr}
+  @media(min-width:640px){.facts{grid-template-columns:repeat(4,1fr)}}
+  .fact{background:var(--sand-0);border:1px solid var(--line);border-radius:14px;padding:12px}
+  .fact .k{font-size:11.5px;color:var(--muted);font-weight:600}
+  .fact .v{font-family:var(--serif);font-size:15px;color:var(--teal-900);margin-top:2px;line-height:1.42}
+
+  .table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:16px;background:var(--sand-0)}
+  table{border-collapse:collapse;width:100%;min-width:470px;font-size:12.6px}
+  th,td{padding:9px 10px;text-align:left;border-bottom:1px solid var(--sand-2);vertical-align:top;line-height:1.55}
+  thead th{background:var(--sand-1);color:var(--teal-900);font-weight:700;font-size:12.5px;white-space:nowrap}
+  tbody th{font-weight:600;color:var(--ink-2);background:#fdfaf3;white-space:nowrap}
+  tbody tr:last-child th,tbody tr:last-child td{border-bottom:0}
+  td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+  tfoot td,tfoot th{background:var(--accent-soft);font-weight:700;color:var(--teal-900);border-bottom:0}
+  .sum{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+  .sumbox{flex:1 1 200px;background:var(--teal-700);color:#f7f2e8;border-radius:16px;padding:14px 16px}
+  .sumbox .k{font-size:11.5px;opacity:.85;letter-spacing:.04em}
+  .sumbox .v{font-family:var(--serif);font-size:21px;line-height:1.3;margin-top:2px}
+  .sumbox.alt{background:var(--sand-0);color:var(--teal-900);border:1px solid var(--line)}
+
+  .note{background:var(--teal-050);border-left:3px solid var(--accent);border-radius:0 12px 12px 0;padding:10px 13px;font-size:13px;color:var(--teal-800);margin:12px 0 0}
+  .note b{color:var(--teal-900)}
+  .warn{background:#fbf1e8;border-left:3px solid var(--clay);border-radius:0 12px 12px 0;padding:10px 13px;font-size:13px;color:#7a4227;margin:12px 0 0}
+
+  .day{display:grid;grid-template-columns:46px 1fr;gap:12px;padding:14px 0;border-bottom:1px dashed var(--sand-3)}
+  .day:last-child{border-bottom:0}
+  .day .d{font-family:var(--serif);font-weight:700;color:var(--accent);font-size:15px;line-height:1.2}
+  .day .d small{display:block;font-family:var(--sans);font-size:10.5px;color:var(--muted);font-weight:500;margin-top:3px}
+  .day h4{font-family:var(--serif);margin:0 0 4px;font-size:16px;color:var(--teal-900)}
+  .day ul{margin:0;padding-left:16px}
+  .day li{font-size:13.5px;color:var(--ink-2);margin:2px 0}
+  .day li b{color:var(--teal-700)}
+
+  .row{padding:12px 0;border-bottom:1px dashed var(--sand-3)}
+  .row:last-child{border-bottom:0}
+  .row .t{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+  .row .t b{font-size:14.5px;color:var(--teal-900)}
+  .row .p{font-size:12px;color:var(--accent);font-weight:600;white-space:nowrap;text-align:right}
+  .row p{margin:3px 0 0;font-size:13px;color:var(--ink-2)}
+  .tag{display:inline-block;font-size:10.5px;color:var(--teal-700);background:var(--accent-soft);border-radius:6px;padding:1px 6px;margin-right:5px;font-weight:600}
+
+  .cols{display:grid;gap:12px}
+  @media(min-width:720px){.cols.two{grid-template-columns:1fr 1fr}}
+  .check{list-style:none;margin:0;padding:0}
+  .check li{position:relative;padding-left:22px;font-size:13.5px;margin:7px 0;color:var(--ink-2)}
+  .check li::before{content:"✓";position:absolute;left:0;top:0;color:var(--accent);font-weight:700}
+
+  table.cost{table-layout:fixed;min-width:100%}
+  table.cost th,table.cost td{padding:9px 8px}
+  table.cost thead th,table.cost tbody th{white-space:normal}
+  table.cost thead th:first-child{width:43%}
+  table.cost thead th:nth-child(2){width:29%}
+  table.cost thead th:nth-child(3){width:28%}
+  /* 모바일에서 표는 카드처럼 쌓기 (경비·입국 표는 그대로) */
+  @media(max-width:600px){
+    table:not(.cost):not(.fit){min-width:100%;font-size:13px}
+    table:not(.cost):not(.fit) thead{display:none}
+    table:not(.cost):not(.fit) tbody tr{display:block;border-bottom:1px solid var(--sand-2);padding:11px 2px}
+    table:not(.cost):not(.fit) tbody tr:last-child{border-bottom:0}
+    table:not(.cost):not(.fit) tbody th,table:not(.cost):not(.fit) tbody td{display:block;border:0;background:transparent;padding:2px 9px;white-space:normal}
+    table:not(.cost):not(.fit) tbody th{font-family:var(--serif);font-size:15px;color:var(--teal-900);margin-bottom:2px}
+    table:not(.cost):not(.fit) tbody td::before{content:attr(data-label);display:block;color:var(--muted);font-size:10.5px;font-weight:600;letter-spacing:.02em;margin:1px 0 1px}
+  }
+  .scrollhint{font-size:11.5px;color:var(--muted);margin:5px 2px 0;text-align:right}
+  .table-wrap th .memo{display:block;white-space:normal;font-weight:400;font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.45}
+  .foot{margin-top:40px;font-size:12px;color:var(--muted);line-height:1.7;border-top:1px dashed var(--sand-3);padding-top:16px}
+  .foot p{margin:0 0 6px}
+</style>
+</head>
+<body>
+
+<div class="wrap topbar"><a class="back" href="index.html">← 세 곳 비교로</a></div>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">PHUKET · THAILAND</p>
+    <h1>⛵ 푸켓</h1>
+    <p class="en">PHUKET · 3박 4일</p>
+    <p class="lead">바다와 섬, 리조트. 1월은 맑고 바다가 잔잔해서 물놀이에는 최고의 달이다. 대신 일 년 중 가장 비싸고, 배를 타는 일정이 많아 날씨에 하루가 걸린다.</p>
+    <div class="chips">
+      <span class="chip">✈️ 인천 직항 6시간 30분</span>
+      <span class="chip">🕐 시차 2시간 느림</span>
+      <span class="chip">🛂 무비자 90일</span>
+      <span class="chip">🏖 1월 최성수기</span>
+    </div>
+  </div>
+</header>
+
+<nav class="jump"><div class="inner">
+  <a href="#basic">기본 정보</a>
+  <a href="#plan">3박 4일</a>
+  <a href="#cost">경비</a>
+  <a href="#stay">숙소</a>
+  <a href="#food">먹거리</a>
+  <a href="#see">볼거리</a>
+  <a href="#move">교통</a>
+  <a href="#local">현지 사정</a>
+</div></nav>
+
+<main class="wrap">
+
+  <section id="basic">
+    <div class="sec-head"><span class="no">01</span><h2>가기 전에 알아 둘 것</h2></div>
+    <p class="sec-sub">입국은 제일 간단하고, 날씨는 제일 좋다. 대신 값이 제일 세다.</p>
+
+    <div class="card">
+      <h3>가는 길</h3>
+      <p>인천–푸켓(HKT) 직항은 <b>대한항공·아시아나항공·진에어</b>. 오후 4시 45분~5시 35분에 출발해 현지 밤 9시 25분~10시 20분에 닿는다. 비행 6시간 20분~6시간 40분. 귀국편은 밤 11시 전후 출발해 <b>다음 날 아침 7시대</b> 인천 도착.</p>
+      <p class="small muted" style="margin-top:8px">2026년 11월 기준. 직항이 하루 2~4편뿐이라 발리·호치민보다 좌석이 빨리 준다. 성수기엔 3~4개월 전에 발권하는 게 안전하다.</p>
+    </div>
+
+    <div class="card">
+      <h3>입국</h3>
+      <p>한국 여권은 한·태 비자면제협정으로 <b>무비자 90일</b>. 2026년 9월 태국이 다른 나라의 무비자를 30일로 줄였지만 <b>한국은 90일 그대로</b>다. 여권 유효기간 6개월 이상.</p>
+      <p style="margin-top:8px"><b>TDAC(태국 디지털 입국카드)</b>를 도착 72시간 전부터 <b>한 사람당 한 건씩</b> 내야 한다. 무료이고, 한 번에 최대 10명까지 함께 제출할 수 있다. 공식은 tdac.immigration.go.th — 수수료를 받는 사이트는 대행이다.</p>
+      <p class="small muted" style="margin-top:8px">태국이 추진해 온 외국인 입국세 450바트는 2026년 11월 기준 아직 시행 공고가 없다(2027년 1분기 목표로 논의 중). 1월 여행 때 갑자기 붙을 수 있으니 출발 전 확인.</p>
+    </div>
+
+    <div class="facts" style="margin-top:12px">
+      <div class="fact"><div class="k">1월 낮 / 밤</div><div class="v">30℃ / 24℃</div></div>
+      <div class="fact"><div class="k">1월 비</div><div class="v">37mm · 10일<br><span class="small muted">바다 잔잔(파고 0.5m)</span></div></div>
+      <div class="fact"><div class="k">환율</div><div class="v">100바트<br><span class="small muted">≈ 4,000~4,500원</span></div></div>
+      <div class="fact"><div class="k">전압</div><div class="v">220V<br><span class="small muted">A/B/C/O 혼용</span></div></div>
+    </div>
+
+    <p class="note"><b>1월은 푸켓이 가장 좋은 달이자 가장 비싼 달이다.</b> 북동 몬순이 안다만해를 잔잔하게 만들어 파고가 0.5m 안팎이고, 맑은 날이 많다. 그 대신 전 세계 관광객이 몰려 항공·숙소가 일 년 중 최고가다. 같은 리조트가 5월엔 30~50% 싸진다. <b>1월 초(1~5일)는 피하고, 중순 이후</b>로 잡으면 조금 숨통이 트인다.</p>
+  </section>
+
+  <section id="plan">
+    <div class="sec-head"><span class="no">02</span><h2>3박 4일 일정</h2></div>
+    <p class="sec-sub" id="rangeLine">출발일을 정하면 1일차~4일차에 날짜가 들어간다.</p>
+
+    <div class="card">
+      <div class="day">
+        <div class="d">1일차<small data-day="1">날짜 미정</small></div>
+        <div>
+          <h4>도착, 그리고 잠</h4>
+          <ul>
+            <li><b>오후</b> 인천 출발 (16:45~17:35)</li>
+            <li><b>밤 9:25~10:20</b> 푸켓 도착 → 예약 픽업 밴으로 숙소 (빠통 45~60분, 까따 1시간)</li>
+            <li><b>자정 무렵</b> 체크인, 편의점에서 물·간식</li>
+          </ul>
+        </div>
+      </div>
+      <div class="day">
+        <div class="d">2일차<small data-day="2">날짜 미정</small></div>
+        <div>
+          <h4>피피섬 — 이 여행의 본체</h4>
+          <ul>
+            <li><b>07:30</b> 호텔 픽업 → 라사다 항 (푸켓타운 동쪽)</li>
+            <li><b>09:00~16:00</b> 스피드보트로 마야 베이·필레 라군·샤크 베이·카이섬</li>
+            <li><b>17:00</b> 숙소 복귀 → 샤워 → <b>저녁</b> 해산물, 마사지</li>
+          </ul>
+        </div>
+      </div>
+      <div class="day">
+        <div class="d">3일차<small data-day="3">날짜 미정</small></div>
+        <div>
+          <h4>해변, 그리고 시티</h4>
+          <ul>
+            <li><b>오전</b> 까따 or 까론 해변 (선베드·수영)</li>
+            <li><b>13:00</b> 차터 차로 빅부다 → 왓찰롱 → 푸켓 올드타운</li>
+            <li><b>17:30</b> 일몰 바에서 한잔 (바바 네스트·선덱)</li>
+            <li><b>19:30</b> 올드타운 or 해산물 저녁</li>
+          </ul>
+        </div>
+      </div>
+      <div class="day">
+        <div class="d">4일차<small data-day="4">날짜 미정</small></div>
+        <div>
+          <h4>씨푸드 시장, 그리고 밤 비행</h4>
+          <ul>
+            <li><b>11:00</b> 체크아웃·짐 보관</li>
+            <li><b>11:30</b> 라와이 씨푸드 마켓에서 점심 (사서 옆 식당에 조리)</li>
+            <li><b>14:00</b> 마사지 → 카페에서 시간</li>
+            <li><b>20:30</b> 공항 (밤 11시 출국 2시간 30분 전)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <p class="note"><b>3박 4일의 모양.</b> 첫날은 밤 도착이라 잠만 자고, 둘째 날은 섬 투어로 하루가 통째로 간다. 실제로 <b>해변에서 놀 수 있는 날은 3일차 하루</b>뿐이다. 물놀이를 더 하고 싶으면 4박 5일로 늘리거나, 피피섬 투어를 반나절(카이섬 3곳)로 줄인다.</p>
+  </section>
+
+  <section id="cost">
+    <div class="sec-head"><span class="no">03</span><h2>5인 예상 경비</h2></div>
+    <p class="sec-sub">2027년 1월 기준 대략 · 2026년 11월 조사</p>
+
+    <div class="table-wrap">
+      <table class="cost">
+        <thead><tr><th>항목</th><th>5인 합계</th><th>1인</th></tr></thead>
+        <tbody>
+          <tr><th>항공권<span class="memo">1월 직항 최저가가 1인 79만원 선. 성수기엔 100만원을 넘는다</span></th><td class="num">375~550만</td><td class="num">75~110만</td></tr>
+          <tr><th>숙소 3박<span class="memo">빠통 4성 2실 3박 60~90만, 까따·방타오 리조트 2룸 3박 100~150만</span></th><td class="num">60~150만</td><td class="num">12~30만</td></tr>
+          <tr><th>식비<span class="memo">현지 식당 한 끼 150~250바트, 해산물 1인 300~500바트</span></th><td class="num">60~140만</td><td class="num">1일 3~6만</td></tr>
+          <tr><th>교통<span class="memo">공항 밴 왕복 + 차터 1일 + 그랩</span></th><td class="num">25~45만</td><td class="num">5~9만</td></tr>
+          <tr><th>액티비티<span class="memo">피피섬 투어(국립공원비 포함)가 절반 이상</span></th><td class="num">55~80만</td><td class="num">11~16만</td></tr>
+          <tr><th>입국 비용<span class="memo">무비자·TDAC 무료</span></th><td class="num">0</td><td class="num">0</td></tr>
+        </tbody>
+        <tfoot><tr><th>합계<span class="memo">항공과 숙소가 성수기 값</span></th><td class="num">575~960만</td><td class="num">115~192만</td></tr></tfoot>
+      </table>
+    </div>
+
+    <div class="sum">
+      <div class="sumbox"><div class="k">아껴 갈 때 · 5인</div><div class="v">약 575만원</div><div class="small" style="opacity:.85;margin-top:4px">1월 중순 · 진에어 · 빠통 4성 2실</div></div>
+      <div class="sumbox alt"><div class="k">편하게 갈 때 · 5인</div><div class="v">약 960만원</div><div class="small muted" style="margin-top:4px">1월 초 · 대한항공 · 까따·방타오 리조트</div></div>
+    </div>
+    <p class="note">푸켓 경비에서 눈에 띄는 건 <b>피피섬 투어</b>다. 5인 46~61만원으로, 액티비티의 절반 이상을 차지한다. 조인 스피드보트(1인 1,800~2,500바트)로 가면 이 값이고, <b>배 한 척을 빌리면</b> 5인 기준 1인당이 조금 올라가지만 시간과 코스를 우리가 정할 수 있다.</p>
+  </section>
+
+  <section id="stay">
+    <div class="sec-head"><span class="no">04</span><h2>숙소</h2></div>
+    <p class="sec-sub">푸켓은 해변마다 성격이 다르다. 다섯이면 '번화가'냐 '조용한 리조트'냐를 먼저 정한다.</p>
+
+    <div class="table-wrap">
+      <table class="stack">
+        <thead><tr><th>지역</th><th>분위기</th><th>성수기 중급 2인실</th><th>이런 5인</th></tr></thead>
+        <tbody>
+          <tr><th>빠통</th><td>번화가·나이트라이프·쇼핑. 밤 1시까지 바가 열린다</td><td class="num">1,500~3,500 THB</td><td>먹고 마시고 돌아다니는 쪽. 시끄러움 감수</td></tr>
+          <tr><th>까따·까타노이</th><td>가족·균형. 해변 완만하고 동네에 식당이 섞여 있다</td><td class="num">2,000~4,500 THB</td><td>세 곳 중 가장 무난. 5인 추천</td></tr>
+          <tr><th>까론</th><td>긴 해변, 빠통보다 조용하고 가성비</td><td class="num">1,800~4,000 THB</td><td>조용히 해변 중심으로</td></tr>
+          <tr><th>방타오·라구나</th><td>리조트 단지·키즈클럽·큰 풀. 공항 20~30분</td><td class="num">3,500~9,000 THB</td><td>리조트에서 안 나오는 여행</td></tr>
+          <tr><th>올드타운</th><td>시노-포르투갈 건물·카페·야시장. 해변 없음</td><td class="num">900~2,500 THB</td><td>문화·먹거리 중심, 해변은 차로</td></tr>
+          <tr><th>라와이·나이한</th><td>조용한 남쪽, 현지 느낌, 씨푸드 시장</td><td class="num">1,500~4,000 THB</td><td>한적함. 이동은 차</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small muted" style="margin-top:6px">성수기(12~3월) 중급 2인실 기준 대략. 5월~10월은 30~50% 싸진다.</p>
+
+    <div class="cols two" style="margin-top:12px">
+      <div class="card">
+        <h3>① 빠통 호텔 2실</h3>
+        <p>해변·식당·마사지·쇼핑이 도보권. 저녁에 차 없이 움직일 수 있고 값이 상대적으로 낮다.</p>
+        <p class="small muted" style="margin-top:8px">단점: 방라 로드 앞은 새벽까지 시끄럽다. 북쪽(깔림 방향)이나 방라에서 몇 블록 떨어진 곳을 고른다.</p>
+      </div>
+      <div class="card">
+        <h3>② 까따·방타오 리조트 2룸</h3>
+        <p>큰 풀·키즈클럽·조식 뷔페. 5인이 리조트 안에서 하루를 보낼 수 있다. 까따노이는 해변이 작고 조용하다.</p>
+        <p class="small muted" style="margin-top:8px">단점: 밖으로 나가려면 차. 성수기엔 조식 시간이 붐빈다.</p>
+      </div>
+    </div>
+
+    <h3 style="font-family:var(--serif);font-size:17px;margin:20px 0 4px;color:var(--teal-900)">실제 후보 4곳</h3>
+    <p class="small muted" style="margin:0 0 6px">예약은 하지 않았다. 5인은 '패밀리룸 1개' 또는 '2룸'으로 견적이 갈린다. 표시가는 2026년 10월 무렵 공개된 시작가.</p>
+
+    <div class="card">
+      <div class="row">
+        <div class="t"><b>홀리데이 인 리조트 푸켓</b><span class="p">1박 약 3,800 THB~</span></div>
+        <p><span class="tag">빠통</span> Kidsuite(아이 방이 따로 있는 테마 룸, 성인 2+아이 2)로 유명하다. 여러 개의 풀과 얕은 아동 풀. 빠통 해변 도보 3분이면서 방라 로드에서는 떨어져 있어 <b>잠은 잘 온다</b>. 5명이면 패밀리 스위트 + 엑스트라 베드.</p>
+      </div>
+      <div class="row">
+        <div class="t"><b>카타타니 푸켓 비치 리조트</b><span class="p">1박 약 5,500 THB~</span></div>
+        <p><span class="tag">까타노이</span> 80㎡ 패밀리룸이 <b>성인 2+아이 3</b>까지 되고 이층침대·소파베드가 있다. 카타노이 해변 바로 앞, 워터파크가 있는 윙도 있다. 5명이 한 방에 들어가는 몇 안 되는 선택.</p>
+      </div>
+      <div class="row">
+        <div class="t"><b>안그사나 라구나 푸켓</b><span class="p">1박 약 7,000 THB~</span></div>
+        <p><span class="tag">방타오</span> 라구나 단지 안. <b>2베드룸 아일랜드 스위트</b>가 있어 다섯이 방을 나눠 쓰고 거실에서 모인다. 323m 짜리 라군 풀과 키즈클럽. 공항 20~30분이라 첫날 밤에 편하다.</p>
+      </div>
+      <div class="row">
+        <div class="t"><b>반 라이마이 비치 리조트 &amp; 스파</b><span class="p">4인 1박 25만~35만원</span></div>
+        <p><span class="tag">빠통</span> 빠통 해변 도로 바로 앞. 큰 수영장과 넓은 객실, 루프탑 바. 해변·정실론몰·방라가 도보권이라 <b>차 없이 지내기</b> 좋다. 5명이면 2룸 또는 패밀리룸.</p>
+      </div>
+    </div>
+    <p class="note"><b>1월 예약 팁.</b> 인기 리조트는 3~4개월 전에 차고, 늦게 잡으면 선택지가 급격히 줄어든다. 5인이면 <b>'최대 인원'이 아니라 침대 구성</b>을 본다 — 2베드룸 스위트(킹+트윈)가 다섯에게 가장 편하다. 방 2개로 잡으면 한 방은 트리플로 요청.</p>
+  </section>
+
+  <section id="food">
+    <div class="sec-head"><span class="no">05</span><h2>먹거리</h2></div>
+    <p class="sec-sub">푸켓은 태국 중부 음식에 중국·말레이가 섞인 '푸켓 니오냐' 요리가 따로 있다. 값은 2026년 기준.</p>
+
+    <div class="card">
+      <h3>꼭 먹어볼 것</h3>
+      <div class="row">
+        <div class="t"><b>똠얌꿍</b><span class="p">120~280 THB</span></div>
+        <p>새우 수프. 푸켓타운 숍하우스 식당과 라와이 쪽이 특히 진하다. 5명이면 큰 그릇 하나를 나눠 먹고 다른 걸 더 시킨다.</p>
+      </div>
+      <div class="row">
+        <div class="t"><b>팟타이</b><span class="p">60~165 THB</span></div>
+        <p>길거리 60~80바트, 식당 120~165바트. 새우·두부·계란 중 고르고 땅콩·라임을 직접 뿌린다. 아이·어른 모두 무난.</p>
+      </div>
+      <div class="row">
+        <div class="t"><b>쏨땀 (파파야 샐러드)</b><span class="p">60~120 THB</span></div>
+        <p>매콤새콤한 파파야 채. 해산물·꽈리와 함께 먹으면 술안주가 된다. "mai pet(안 맵게)"를 말해 둔다.</p>
+      </div>
+      <div class="row">
+        <div class="t"><b>호키엔 미 · 카오만가이</b><span class="p">60~105 THB</span></div>
+        <p>푸켓타운의 중국식 볶음국수와 닭고기 밥. 아침·점심으로 가볍게. 올드타운 노포들이 강하다.</p>
+      </div>
+      <div class="row">
+        <div class="t"><b>마사만 커리 · 푸켓 무훙</b><span class="p">150~250 THB</span></div>
+        <p>마사만은 코코넛·땅콩이 들어 부드러운 커리. 무훙(Moo Hong)은 푸켓 니오냐의 <b>후추 돼지 조림</b>으로, 이 섬에서만 먹는 맛이다.</p>
+      </div>
+      <div class="row">
+        <div class="t"><b>라와이 해산물</b><span class="p">1인 200~300 THB</span></div>
+        <p>시장에서 새우·오징어·생선을 사서(새우 kg 800~1,500바트, 꽃게 400~700바트) 건너편 식당에 <b>조리비 kg당 60~100바트</b>를 내고 맡긴다. 5인이면 1,200~2,500바트로 잔치.</p>
+      </div>
+      <div class="row">
+        <div class="t"><b>망고 스티키 라이스</b><span class="p">100~180 THB</span></div>
+        <p>찹쌀·코코넛·망고. 1월 망고가 좋다. 5명이 두 접시 나눠 먹기 딱.</p>
+      </div>
+    </div>
+
+    <h3 style="font-family:var(--serif);font-size:17px;margin:20px 0 4px;color:var(--teal-900)">어디서 먹나</h3>
+    <div class="card">
+      <div class="row">
+        <div class="t"><b>코피티암 바이 윌라이</b><span class="p">올드타운 탈랑 로드</span></div>
+        <p>옛 중국식 상가를 고친 곳. 호키엔 미 105바트, 팟타이 165바트, 마사만 195바트. 11:00~20:00. <b>일요일 워킹스트리트 날엔 가장 붐빈다.</b> 5명이면 이른 저녁(17시)에.</p>
+      </div>
+      <div class="row">
+        <div class="t"><b>캉앵 앳 피어 (Kan Eang@Pier)</b><span class="p">차롱 부두</span></div>
+        <p>바다 앞 대형 해산물 식당. 1인 400~600바트. 일몰 시간대는 <b>예약</b>하고 물가 테이블을 요청. 5명이 앉기 좋고, 라이브 재즈가 있는 날이 있다.</p>
+      </div>
+      <div class="row">
+        <div class="t"><b>라와이 씨푸드 마켓</b><span class="p">라와이 해변</span></div>
+        <p>100m 길에 얼음 위 해산물이 늘어서 있다. <b>무게 달는 것을 보고 kg당 값을 합의</b>한 뒤 옆 식당으로. 조리 방식(똠얌·마늘버터·찜)을 고른다. 11:00~21:00, 오전이 한산.</p>
+      </div>
+      <div class="row">
+        <div class="t"><b>넘버6 레스토랑</b><span class="p">빠통</span></div>
+        <p>빠통의 가성비 로컬식당. 똠얌·팟카파오가 인기고 늘 대기한다. 5명이면 조금 일찍 가서 이름을 적어 둔다.</p>
+      </div>
+      <div class="row">
+        <div class="t"><b>팟타이샵</b><span class="p">까론</span></div>
+        <p>한국인이 많이 찾는 팟타이 노포. 점심에 줄이 길고 <b>저녁 8시쯤 닫는다</b>. 5명이면 11시 반에.</p>
+      </div>
+    </div>
+
+    <h3 style="font-family:var(--serif);font-size:17px;margin:20px 0 4px;color:var(--teal-900)">한잔할 곳</h3>
+    <div class="card">
+      <div class="row">
+        <div class="t"><b>바바 네스트 (Baba Nest)</b><span class="p">스리판와 · 칵테일 450 THB~</span></div>
+        <p>케이프 판와 산꼭대기의 <b>360도 원형 풀 루프탑</b>. 안다만해와 섬이 한눈에 들어온다. 스마트 캐주얼(슬리퍼·탱크톱 금지), 일몰 시간대 <b>예약 필수</b>에 1인 최소 주문이 붙는다. 5명이면 2~3주 전 예약.</p>
+      </div>
+      <div class="row">
+        <div class="t"><b>더 선덱 (The Sundeck)</b><span class="p">까타노이 · 칵테일 285 THB</span></div>
+        <p>까타노이 만을 내려다보는 루프탑. 맥주 165바트부터, 칵테일 285바트, 상그리아 325바트. 예약 부담이 적고 5명이 소파에 앉아 노을을 보기 좋다.</p>
+      </div>
+      <div class="row">
+        <div class="t"><b>찰롱베이 럼 증류소</b><span class="p">차롱</span></div>
+        <p>푸켓에서 만드는 <b>사탕수수 럼</b>. 증류소 투어와 시음 프로그램이 있고, 바바 네스트·나이한 칵테일에도 이 럼이 들어간다. 술 만드는 사람이면 들를 만한 곳. 요금·시간은 현장 확인.</p>
+      </div>
+      <div class="row">
+        <div class="t"><b>빠통 방라 로드</b><span class="p">맥주 100~180 THB</span></div>
+        <p>밤늦게까지 여는 바가 늘어선 거리. 5명이 가볍게 맥주 한잔하기엔 좋지만, <b>호객·바가지·과도한 계산서</b>가 흔하니 메뉴판 가격과 봉사료 포함 여부를 먼저 확인.</p>
+      </div>
+    </div>
+    <p class="note"><b>5명이 먹는 법.</b> 태국 음식은 <b>여러 접시를 가운데 두고 나눠 먹는 방식</b>이라 5명에게 오히려 잘 맞는다. 똠얌·커리·볶음·샐러드·밥을 하나씩 시키면 된다. 라와이 시장은 5명이 1,200~2,500바트로 배 터지게 먹는 코스다.</p>
+  </section>
+
+  <section id="see">
+    <div class="sec-head"><span class="no">06</span><h2>볼거리·즐길 것</h2></div>
+    <p class="sec-sub">입장료는 2026년 공식·현장 안내 기준. 5인 비용은 바트 합계를 원화로 어림한 값.</p>
+
+    <div class="card">
+      <div class="row">
+        <div class="t"><b>피피섬 스피드보트 투어</b><span class="p">1인 1,800~2,500 + 공원비 400 THB</span></div>
+        <p>마야 베이·필레 라군·바이킹 동굴·몽키 비치·카이섬. 07:30 픽업 ~ 17:00 복귀. <b>5인 약 11,000~14,500바트(46만~61만원)</b>. 국립공원비는 대개 별도(현금). 마야 베이는 만 안에서 수영 금지.</p>
+      </div>
+      <div class="row">
+        <div class="t"><b>빅부다</b><span class="p">무료 · 30~40분</span></div>
+        <p>낙꺼드 언덕 위 45m 불상. 06:00~18:30. 찰롱 만과 까따가 360도로 보인다. <b>어깨·무릎을 가리는 옷</b>이 필요하고 현장에서 천을 빌릴 수 있다. 정오엔 그늘이 없다.</p>
+      </div>
+      <div class="row">
+        <div class="t"><b>왓찰롱</b><span class="p">무료 · 30~45분</span></div>
+        <p>푸켓 최대 사원. 07:00~17:00. 3층 탑에 올라 내려다볼 수 있다. 현지인이 참배하는 곳이라 조용히, 신발을 벗고.</p>
+      </div>
+      <div class="row">
+        <div class="t"><b>푸켓 올드타운</b><span class="p">무료 · 1.5~2시간</span></div>
+        <p>시노-포르투갈 상가·카페·벽화. 탈랑로·디북로·순턴로가 그림이 된다. <b>일요일 16:00~22:00 워킹스트리트</b>가 서면 가장 활기차다. 간식 한 접시 40~150바트.</p>
+      </div>
+      <div class="row">
+        <div class="t"><b>까따·까론 해변</b><span class="p">무료 · 반나절</span></div>
+        <p>까따는 완만하고 11~4월 수영하기 좋다. 선베드 100바트, 파라솔 포함. <b>깃발이 초록인 구간</b>에서만 수영하고, 이안류가 있는 날은 나가지 않는다.</p>
+      </div>
+      <div class="row">
+        <div class="t"><b>라와이 씨푸드 마켓 점심</b><span class="p">1인 200~300 THB</span></div>
+        <p>사서 조리해 먹는 점심. 남쪽 라와이·나이한·프롬텝 곶과 묶어 반나절 코스로. 5인 1,200~2,500바트.</p>
+      </div>
+      <div class="row">
+        <div class="t"><b>타이 마사지</b><span class="p">1시간 300~500 THB</span></div>
+        <p>길거리 300바트, 스파 500바트 이상. <b>5인 1,500~2,500바트(6만~10만원)</b>. 5명이 같은 시간에 받으려면 오전에 예약. 팁 50~100바트.</p>
+      </div>
+      <div class="row">
+        <div class="t"><b>시티 반일 차터</b><span class="p">차 한 대 800~1,200 THB</span></div>
+        <p>빅부다·왓찰롱·올드타운을 남→북으로 하루에. <b>5인 1인 160~240바트</b>로, 1인 1,500~2,000바트짜리 조인 투어보다 훨씬 싸고 자유롭다.</p>
+      </div>
+    </div>
+
+    <p class="note"><b>5명이라 이렇게 한다.</b> ① 피피섬은 <b>조인 스피드보트</b>가 값이 낫다. 배 전체를 빌리면 코스를 우리가 정하지만 1인당은 올라간다. ② 시티는 <b>차터 차 한 대</b>로. 조인 투어는 픽업에 1시간을 쓴다. ③ 공원비·선베드는 현금. ④ 배 타는 날은 <b>멀미약</b>을 아침에 미리, 5명 중 한 명이라도 멀미가 있으면 앞자리에.</p>
+  </section>
+
+  <section id="move">
+    <div class="sec-head"><span class="no">07</span><h2>이곳만의 것 — 교통</h2></div>
+    <p class="sec-sub">푸켓은 섬이 넓고 대중교통이 약하다. 공항은 밴, 시내는 앱 차량·쏭태우로 나뉜다.</p>
+
+    <div class="card">
+      <h3>공항에서 숙소까지</h3>
+      <p class="small muted" style="margin-bottom:10px">공항은 섬 북쪽. 빠통 32km(45~60분), 까따 42km(1시간), 방타오 18km(25분).</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>방법</th><th>요금</th><th>메모</th></tr></thead>
+          <tbody>
+            <tr><th>스마트버스</th><td class="num">100 THB/인</td><td>서해안 노선(수린·까말라·빠통·까론·까따·라와이). 1시간 간격, 90~120분. <b>방타오 미경유</b></td></tr>
+            <tr><th>합승 미니밴</th><td class="num">150~200 THB/인</td><td>호텔까지. 자리 찰 때까지 20~40분 대기, 다른 숙소를 먼저 돈다</td></tr>
+            <tr><th>공항 택시(정액)</th><td class="num">빠통 800~1,000 THB</td><td>도착층 카운터. 100 THB 공항 할증 포함. 차량당</td></tr>
+            <tr><th>그랩·볼트</th><td class="num">570~950 THB</td><td>지정 승차 구역. 짐 많으면 7인승 옵션</td></tr>
+            <tr><th>프라이빗 미니밴</th><td class="num">1,300~1,500 THB</td><td><b>7인승·짐 5개.</b> 기사가 입구에서 이름판을 들고 기다린다. 5인은 이게 답</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="warn">출구에서 "택시" 하고 부르는 사람은 <b>미터가 없고 1,500~2,000바트를 부른다.</b> 공식 카운터나 앱만 쓴다.</p>
+    </div>
+
+    <div class="card">
+      <h3>섬 안 이동</h3>
+      <ul class="check">
+        <li><b>그랩·볼트</b> — 가장 편하다. 같은 구간이 툭툭보다 40%쯤 싼 경우가 많다. 해변·부두는 승차 지점이 지정돼 있다</li>
+        <li><b>쏭태우(합승 트럭)</b> — 푸켓타운에서 빠통·까따·까론으로 방사형. <b>편도 30~50바트</b>, 06:00~18:00, 해변끼리는 직행이 없어 타운에서 갈아탄다</li>
+        <li><b>툭툭</b> — 대절 방식, 미터 없음. 빠통→까따 400~600바트, 짧은 거리 200바트부터. <b>타기 전에 금액을 정한다</b></li>
+        <li><b>렌터카·바이크</b> — 바이크 하루 200~300바트. 언덕길이 많고 사고 위험이 커서 5인 여행엔 비추</li>
+        <li><b>메트로·기차</b> — 없다. 섬 안은 도로뿐</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>5명이 함께 움직일 때</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>선택</th><th>요금</th><th>이럴 때</th></tr></thead>
+          <tbody>
+            <tr><th>7인승 밴 (공항)</th><td class="num">1,300~1,500 THB</td><td>도착·출발. 택시 2대보다 싸고 짐이 다 들어간다</td></tr>
+            <tr><th>차터 반일</th><td class="num">800~1,200 THB</td><td>빅부다·왓찰롱·올드타운. 기사가 기다린다</td></tr>
+            <tr><th>차터 종일</th><td class="num">1,500~2,000 THB</td><td>해변+시티+저녁까지. 9인승은 2,000~2,800 THB</td></tr>
+            <tr><th>그랩 7인승</th><td class="num">구간당 400~800 THB</td><td>짧게 한두 번. 5명이면 7인승 옵션을 고른다</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note"><b>5명의 하루.</b> 공항 밴 왕복 2,600~3,000바트 + 시티 차터 1일 1,500~2,000바트 + 그랩 몇 번. 합쳐 <b>5인 5,000~7,000바트(약 22만~30만원)</b>. 푸켓은 차가 비싼 섬이라 교통비를 넉넉히 잡는다.</p>
+    </div>
+  </section>
+
+  <section id="local">
+    <div class="sec-head"><span class="no">08</span><h2>이곳만의 것 — 문화와 생활</h2></div>
+    <p class="sec-sub">태국은 관광에 익숙하지만, 사원과 왕실에 관한 예절은 엄격하다.</p>
+
+    <div class="cols two">
+      <div class="card">
+        <h3>팁</h3>
+        <p>의무는 아니지만 관례가 있다. 마사지 <b>50~100바트</b>, 포터 20~50바트/짐, 식당 잔돈 20바트. 고급 식당은 서비스 10%가 붙기도 한다. 동전 대신 지폐로.</p>
+      </div>
+      <div class="card">
+        <h3>흥정</h3>
+        <p>야시장·툭툭·노점은 흥정한다. 쇼핑몰·편의점·식당은 정찰제. 관광지 상점은 흥정 여지가 작고 부르는 값이 높다.</p>
+      </div>
+      <div class="card">
+        <h3>돈</h3>
+        <p>호텔·몰·카드는 되고, <b>노점·툭툭·쏭태우는 현금</b>. ATM 수수료 220바트. 공항 환전이 가장 불리하니 시내 환전소를 쓴다. 트래블카드도 잘 통한다.</p>
+      </div>
+      <div class="card">
+        <h3>인터넷</h3>
+        <p>AIS·True가 주력. 공항 카운터에서 관광객 유심을 사거나 <b>eSIM을 미리</b> 깔아 두면 도착 즉시 쓴다. TDAC는 QR을 폰에 저장.</p>
+      </div>
+      <div class="card">
+        <h3>전기·물</h3>
+        <p>220V, A·B·C·O 혼용. 한국 11자 플러그가 대체로 들어가고, 둥근 핀 호텔도 있어 <b>멀티 어댑터 하나</b>. <b>수돗물은 마시지 않는다</b> — 세븐일레븐 생수 1.5L가 7~13바트. 얼음은 구멍 뚫린 공장제가 안전.</p>
+      </div>
+      <div class="card">
+        <h3>옷과 예절</h3>
+        <p>사원은 <b>어깨·무릎</b>을 가린다. 불상을 만지거나 올라타지 않고, 등지고 사진을 찍지 않는다. <b>왕실을 모독하는 말·행동</b>은 외국인도 중형이고, 바트 지폐(국왕 초상)를 밟거나 찢지 않는다. 머리를 만지거나 발로 사람·물건을 가리키지 않는다.</p>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:12px">
+      <h3>안전</h3>
+      <ul class="check">
+        <li><b>바다</b> — 깃발이 결정한다. 빨간 깃발이면 들어가지 않는다. 이안류는 건기에도 생긴다. 음주 수영 금지</li>
+        <li><b>오토바이·도로</b> — 언덕길이 많고 사고가 잦다. 5인이면 차터 차를 쓴다</li>
+        <li><b>사기</b> — "왕궁·사원이 오늘 닫았다"는 말, 툭툭 보석상 투어, 미터 안 켜는 택시는 전형적인 수법. 무시하고 공식 창구로</li>
+        <li><b>마사지 호객</b> — 길에서 데려가는 곳보다 주소·가격이 공개된 업소. 코스 시간·가격·팁 포함 여부를 시작 전에 확인</li>
+        <li><b>전자담배</b> — 반입·사용이 금지되고 벌금이 크다. 가져가지 않는다</li>
+        <li>여권은 숙소 금고에, 사본을 폰에. 관광지 소매치기 주의</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>1월의 푸켓 분위기</h3>
+      <p><b>일 년 중 가장 맑고 붐비는 달.</b> 서양·러시아 관광객이 가장 많이 오고, 해변 리조트가 몇 달 전에 찬다. 바다는 잔잔하고 섬 투어가 거의 다 나간다. 올드타운은 <b>일요일 저녁 워킹스트리트</b>로 가장 활기차고, 1월 중순을 넘기면 숙소 값이 조금 안정된다. 2월에는 중국 설(2월 6일) 수요가 붙어 다시 오르니, 1월 중순이 이 섬의 '좋은 날씨 + 상대적으로 덜 비싼' 구간이다.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="no">09</span><h2>5명이라서 챙길 것</h2></div>
+    <div class="card">
+      <ul class="check">
+        <li><b>공항은 7인승 밴.</b> 택시 2대보다 싸고 짐이 한 차에. 도착·출발 모두 미리 예약</li>
+        <li><b>투어는 5명으로 예약.</b> 조인 투어도 인원을 넣어야 픽업 차량이 잡힌다. 방타오·수린은 픽업 추가금이 붙는 상품이 많다</li>
+        <li><b>국립공원비·선베드는 현금.</b> 피피섬 400바트/인은 투어 값에 포함이 아닌 경우가 많다</li>
+        <li><b>숙소는 2베드룸 스위트.</b> 킹+트윈이면 다섯이 편하다. 방 2개면 트리플 요청</li>
+        <li><b>바다 날은 하루만.</b> 3박 4일이면 피피섬 + 해변 하루가 한계. 멀미약과 여분의 수건</li>
+        <li><b>일요일을 노린다.</b> 일정에 일요일이 있으면 올드타운 워킹스트리트를 그날 저녁에</li>
+      </ul>
+    </div>
+  </section>
+
+  <div style="margin-top:30px;text-align:center">
+    <a href="index.html" style="display:inline-block;text-decoration:none;background:#fffdf8;border:1px solid var(--line);border-radius:999px;padding:11px 20px;font-size:13.5px;font-weight:600;color:var(--teal-800)">← 세 곳 비교로 돌아가기</a>
+  </div>
+
+  <div class="foot">
+    <p>가격·입장료·운항 시각은 2026년 10~11월 공개 자료 기준이며, 2027년 1월 실제와 다를 수 있다. 환율은 2026년 11월 무렵(100바트 ≈ 4,000~4,500원)으로 계산했다.</p>
+    <p>항공권·숙소·투어 예약은 하지 않았다. 후보와 가격대만 정리했다.</p>
+  </div>
+</main>
+
+<script>
+(function(){
+  var KEY='tripStartDate', W=['일','월','화','수','목','금','토'];
+  function parse(s){ if(!s) return null; var p=s.split('-'); if(p.length!==3) return null; var d=new Date(+p[0],+p[1]-1,+p[2]); return isNaN(d.getTime())?null:d; }
+  function fmt(d){ return (d.getMonth()+1)+'/'+d.getDate()+'('+W[d.getDay()]+')'; }
+  var v=null; try{ v=localStorage.getItem(KEY); }catch(e){}
+  var d=parse(v);
+  document.querySelectorAll('[data-day]').forEach(function(n){
+    var i=+n.getAttribute('data-day');
+    if(!d){ n.textContent='날짜 미정'; return; }
+    var x=new Date(d.getTime()); x.setDate(d.getDate()+i-1); n.textContent=fmt(x);
+  });
+  var r=document.getElementById('rangeLine');
+  if(r){
+    if(!d){ r.textContent='출발일을 정하면 1일차~4일차에 날짜가 들어간다.'; }
+    else{ var e=new Date(d.getTime()); e.setDate(d.getDate()+3); r.textContent=fmt(d)+' ~ '+fmt(e)+' · 3박 4일'; }
+  }
+  document.querySelectorAll('.table-wrap table:not(.cost):not(.fit)').forEach(function(t){
+    var hs=[].map.call(t.querySelectorAll('thead th'),function(h){return h.textContent.trim();});
+    [].forEach.call(t.querySelectorAll('tbody tr'),function(tr){
+      [].forEach.call(tr.children,function(c,i){ if(i>0 && hs[i]) c.setAttribute('data-label',hs[i]); });
+    });
+  });
+  document.querySelectorAll('.table-wrap').forEach(function(w){
+    if(w.scrollWidth > w.clientWidth + 4){
+      var p=document.createElement('div'); p.className='scrollhint';
+      p.textContent='← 옆으로 넘기면 전체가 보인다';
+      w.parentNode.insertBefore(p, w.nextSibling);
+    }
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>5명이 가는 추억 여행</title>
+<meta name="description" content="다섯 명이 함께 가는 3박 4일 — 발리·호치민·푸켓을 한눈에 비교하고, 숙소·먹거리·볼거리·교통까지 미리 정리한 여행 노트.">
+<meta name="theme-color" content="#f7efe2">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23134a45'/%3E%3Ctext x='32' y='45' font-size='32' text-anchor='middle'%3E%E2%9C%88%EF%B8%8F%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --sand-0:#fffdf8; --sand-1:#f9f2e6; --sand-2:#f1e6d4; --sand-3:#e4d4bd;
+    --teal-900:#0c3734; --teal-800:#134a45; --teal-700:#1b5f58; --teal-600:#2a7d72; --teal-300:#9ac9bd; --teal-050:#eaf4f0;
+    --clay:#bf6a44; --clay-soft:#e6b394;
+    --ink:#22302d; --ink-2:#3f504b; --muted:#6e7e78; --line:rgba(19,74,69,.14);
+    --serif:'Gowun Batang','Noto Serif KR',Georgia,serif;
+    --sans:'Noto Sans KR',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--sand-1); color:var(--ink);
+    font-family:var(--sans); font-size:16px; line-height:1.72;
+    -webkit-font-smoothing:antialiased; overflow-x:hidden;
+  }
+  a{color:var(--teal-700)}
+  .wrap{max-width:900px;margin:0 auto;padding:0 18px 64px}
+
+  /* hero */
+  .hero{
+    position:relative; overflow:hidden;
+    background:
+      radial-gradient(120% 90% at 100% 0%, #dceee6 0%, rgba(220,238,230,0) 55%),
+      linear-gradient(180deg,#fdf7ec 0%, #f7efe2 70%, #f7efe2 100%);
+    padding:34px 0 22px;
+  }
+  .hero::after{
+    content:""; position:absolute; left:-10%; right:-10%; bottom:-58px; height:120px;
+    background:var(--sand-1); border-radius:50% 50% 0 0/100% 100% 0 0;
+  }
+  .hero .wrap{padding-bottom:0;position:relative;z-index:1}
+  .eyebrow{font-size:12px;letter-spacing:.22em;color:var(--teal-600);font-weight:700;margin:0 0 10px}
+  h1{
+    font-family:var(--serif); font-weight:700; letter-spacing:-.01em;
+    font-size:clamp(28px,8.4vw,44px); line-height:1.24; margin:0 0 10px; color:var(--teal-900);
+  }
+  h1 .emo{font-size:.86em}
+  .lead{margin:0;color:var(--ink-2);font-size:15px;max-width:36em}
+  .chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}
+  .chip{
+    display:inline-flex;align-items:center;gap:5px;
+    background:rgba(255,255,255,.72); border:1px solid var(--line);
+    color:var(--teal-800); border-radius:999px; padding:5px 11px; font-size:12.5px; font-weight:500;
+  }
+
+  /* date */
+  .datebox{
+    margin-top:22px; background:var(--sand-0); border:1px solid var(--line);
+    border-radius:18px; padding:16px 16px 14px; box-shadow:0 6px 18px rgba(19,74,69,.06);
+  }
+  .datebox h2{font-family:var(--serif);font-size:17px;margin:0 0 4px;color:var(--teal-900)}
+  .datebox p{margin:0 0 12px;font-size:13px;color:var(--muted)}
+  .date-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  input[type=date]{
+    font-family:var(--sans); font-size:16px; padding:9px 12px; border-radius:12px;
+    border:1px solid var(--sand-3); background:#fff; color:var(--ink); min-width:180px;
+  }
+  .btn{
+    font-family:var(--sans);font-size:13.5px;font-weight:600;cursor:pointer;
+    border-radius:12px;border:1px solid var(--teal-700);background:var(--teal-700);color:#fdf8ee;
+    padding:9px 14px;
+  }
+  .btn.ghost{background:transparent;color:var(--teal-700)}
+  .range{margin-top:10px;font-size:13.5px;color:var(--teal-800);font-weight:600}
+  .range span{font-weight:500;color:var(--muted)}
+
+  /* sections */
+  section{margin-top:30px}
+  .sec-head{display:flex;align-items:baseline;gap:10px;margin:0 0 12px}
+  .sec-head h2{font-family:var(--serif);font-size:21px;margin:0;color:var(--teal-900);letter-spacing:-.01em}
+  .sec-head .sub{font-size:12.5px;color:var(--muted)}
+  .note{
+    background:var(--teal-050); border-left:3px solid var(--teal-600);
+    border-radius:0 12px 12px 0; padding:10px 13px; font-size:13px; color:var(--teal-800);
+    margin:12px 0 0;
+  }
+  .note b{color:var(--teal-900)}
+
+  /* destination cards */
+  .cards33{display:grid;gap:14px;grid-template-columns:1fr}
+  @media(min-width:720px){.cards33{grid-template-columns:repeat(3,1fr)}}
+  .dcard{
+    display:block; text-decoration:none; color:inherit; position:relative;
+    background:var(--sand-0); border:1px solid var(--line); border-radius:20px; overflow:hidden;
+    box-shadow:0 8px 22px rgba(19,74,69,.07); transition:transform .18s ease, box-shadow .18s ease;
+  }
+  .dcard:active{transform:scale(.99)}
+  @media(hover:hover){.dcard:hover{transform:translateY(-2px);box-shadow:0 14px 28px rgba(19,74,69,.12)}}
+  .dcard .top{
+    padding:18px 18px 16px; color:#fdf8ee; position:relative; overflow:hidden;
+  }
+  .dcard .top::after{
+    content:""; position:absolute; width:150px;height:150px;border-radius:50%;
+    right:-46px;top:-56px; background:rgba(255,255,255,.12);
+  }
+  .dcard .top .mark{font-size:26px;line-height:1}
+  .dcard .top h3{font-family:var(--serif);font-size:22px;margin:6px 0 2px;letter-spacing:-.01em}
+  .dcard .top .en{font-size:11.5px;letter-spacing:.16em;opacity:.82;font-weight:600}
+  .dcard .body{padding:14px 18px 18px}
+  .dcard .body p{margin:0 0 10px;font-size:13.5px;color:var(--ink-2)}
+  .mini{display:flex;flex-wrap:wrap;gap:6px}
+  .mini span{
+    font-size:11.5px;background:var(--sand-1);border:1px solid var(--sand-3);
+    color:var(--teal-800);border-radius:8px;padding:3px 7px;
+  }
+  .dcard .go{
+    display:flex;justify-content:space-between;align-items:center;margin-top:12px;
+    font-size:13px;font-weight:700;color:var(--teal-700);
+    border-top:1px dashed var(--sand-3); padding-top:10px;
+  }
+  .bali .top{background:linear-gradient(135deg,#1b5f58,#2f8a78)}
+  .hcm .top{background:linear-gradient(135deg,#8c4a32,#bf6a44)}
+  .hkt .top{background:linear-gradient(135deg,#1d5570,#2f7f95)}
+
+  /* table */
+  .table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:16px;background:var(--sand-0)}
+  table{border-collapse:collapse;width:100%;min-width:560px;font-size:13px}
+  th,td{padding:11px 12px;text-align:left;border-bottom:1px solid var(--sand-2);vertical-align:top;line-height:1.55}
+  thead th{background:var(--sand-1);color:var(--teal-900);font-weight:700;font-size:12.5px;white-space:nowrap}
+  tbody th{font-weight:600;color:var(--ink-2);background:#fdfaf3;white-space:nowrap;width:96px}
+  tbody tr:last-child th,tbody tr:last-child td{border-bottom:0}
+  td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+  .best{color:var(--teal-700);font-weight:700}
+
+  /* facts */
+  .facts{display:grid;gap:10px;grid-template-columns:1fr 1fr}
+  @media(min-width:640px){.facts{grid-template-columns:repeat(4,1fr)}}
+  .fact{background:var(--sand-0);border:1px solid var(--line);border-radius:14px;padding:12px}
+  .fact .k{font-size:11.5px;color:var(--muted);font-weight:600;letter-spacing:.02em}
+  .fact .v{font-family:var(--serif);font-size:15.5px;color:var(--teal-900);margin-top:2px;line-height:1.4}
+
+  /* 모바일에서 비교표는 카드처럼 쌓기 */
+  @media(max-width:600px){
+    table.compare{min-width:100%;font-size:13px}
+    table.compare thead{display:none}
+    table.compare tbody tr{display:block;border-bottom:1px solid var(--sand-2);padding:11px 4px}
+    table.compare tbody tr:last-child{border-bottom:0}
+    table.compare tbody th,table.compare tbody td{display:block;border:0;background:transparent;padding:3px 8px;white-space:normal}
+    table.compare tbody th{font-family:var(--serif);font-size:15px;color:var(--teal-900)}
+    table.compare tbody td::before{content:attr(data-label);display:block;color:var(--muted);font-size:10.5px;font-weight:600;letter-spacing:.02em;margin:2px 0 0}
+  }
+  .foot{margin-top:40px;font-size:12px;color:var(--muted);line-height:1.7;border-top:1px dashed var(--sand-3);padding-top:16px}
+  .foot p{margin:0 0 6px}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">2027년 1월쯤 · 3박 4일 · 다섯 명</p>
+    <h1><span class="emo">✈️</span> 5명이 가는 추억 여행</h1>
+    <p class="lead">발리, 호치민, 푸켓. 한 곳만 가지만 셋 다 미리 정리해 두면 고르기 쉬워진다. 숙소·먹거리·볼거리·교통·경비까지, 다섯이 함께 움직이는 기준으로 적었다.</p>
+    <div class="chips">
+      <span class="chip">🗓 3박 4일 고정</span>
+      <span class="chip">👥 어른 5명</span>
+      <span class="chip">🎯 이번엔 한 곳</span>
+      <span class="chip">💰 경비는 범위로</span>
+    </div>
+
+    <div class="datebox">
+      <h2>출발일을 정해 두면</h2>
+      <p>세 목적지 일정표의 1일차~4일차에 날짜가 자동으로 들어간다. 아직 안 정해도 괜찮다.</p>
+      <div class="date-row">
+        <input type="date" id="startDate" aria-label="출발일">
+        <button class="btn" id="saveBtn" type="button">저장</button>
+        <button class="btn ghost" id="clearBtn" type="button">비우기</button>
+      </div>
+      <p class="range" id="rangeLine">출발일을 정하면 여기에 기간이 표시된다.</p>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section>
+    <div class="sec-head"><h2>세 곳, 한눈에</h2></div>
+    <div class="cards33">
+      <a class="dcard bali" href="bali.html">
+        <div class="top">
+          <div class="mark">🌴</div>
+          <h3>발리</h3>
+          <div class="en">BALI · 인도네시아</div>
+        </div>
+        <div class="body">
+          <p>초록 논과 사원, 풀빌라. 오후에 떠나 밤에 닿는 섬이라 첫날은 잠, 마지막 날은 밤까지 쓴다.</p>
+          <div class="mini"><span>직항 7시간</span><span>시차 -1</span><span>1월은 우기</span></div>
+          <div class="go"><span>5인 약 550~980만원</span><span>열기 →</span></div>
+        </div>
+      </a>
+
+      <a class="dcard hcm" href="hochiminh.html">
+        <div class="top">
+          <div class="mark">🍜</div>
+          <h3>호치민</h3>
+          <div class="en">HO CHI MINH · 베트남</div>
+        </div>
+        <div class="body">
+          <p>다섯이 가장 부담 없이 움직일 수 있는 곳. 1월은 건기라 비 걱정이 없고, 먹거리 값이 확실히 싸다.</p>
+          <div class="mini"><span>직항 5시간 30분</span><span>시차 -2</span><span>비자 없음</span></div>
+          <div class="go"><span>5인 약 330~690만원</span><span>열기 →</span></div>
+        </div>
+      </a>
+
+      <a class="dcard hkt" href="phuket.html">
+        <div class="top">
+          <div class="mark">⛵</div>
+          <h3>푸켓</h3>
+          <div class="en">PHUKET · 태국</div>
+        </div>
+        <div class="body">
+          <p>바다와 섬, 리조트. 1월은 맑고 바다가 잔잔한 대신, 일 년 중 가장 비싼 달이다.</p>
+          <div class="mini"><span>직항 6시간 30분</span><span>시차 -2</span><span>1월 최성수기</span></div>
+          <div class="go"><span>5인 약 575~960만원</span><span>열기 →</span></div>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><h2>비교표</h2><span class="sub">2026년 11월 조사 기준</span></div>
+    <div class="table-wrap">
+      <table class="compare">
+        <thead>
+          <tr><th></th><th>발리</th><th>호치민</th><th>푸켓</th></tr>
+        </thead>
+        <tbody>
+          <tr><th>비행</th><td>인천 직항 7시간~7시간 40분<br>오후 출발 → 밤 도착</td><td>인천 직항 5시간 30분~6시간<br>하루 12편 이상</td><td>인천 직항 6시간~6시간 40분<br>오후 출발 → 밤 도착</td></tr>
+          <tr><th>시차</th><td>1시간 느림</td><td>2시간 느림</td><td>2시간 느림</td></tr>
+          <tr><th>입국</th><td>e-VOA 5만 루피아<br>+ 관광세 15만 루피아<br><span class="best">1인 약 5.7만원</span></td><td>무비자 45일<br>(2028년 3월까지)<br><span class="best">비용 없음</span></td><td>무비자 90일<br>+ TDAC(무료)<br><span class="best">비용 없음</span></td></tr>
+          <tr><th>1월 날씨</th><td>31℃ / 24℃<br>비 오는 날 18~21일<br><b>우기 절정</b></td><td>32℃ / 23℃<br>비 오는 날 1~4일<br><b>건기, 걷기 좋음</b></td><td>30℃ / 24℃<br>비 37mm·10일<br><b>건기, 바다 잔잔</b></td></tr>
+          <tr><th>1월 물가</th><td>1월 6일부터 비수기<br>숙소 20~30% 내림</td><td>성수기지만 원래 저렴<br>설(2/6) 전이라 1월은 무난</td><td>일 년 중 최고가<br>3~4개월 전 예약 필요</td></tr>
+          <tr><th>5인 총경비<br><span style="font-weight:400;color:var(--muted)">3박 4일</span></th><td class="num">550만~980만원</td><td class="num best">330만~690만원</td><td class="num">575만~960만원</td></tr>
+          <tr><th>1인</th><td class="num">110만~196만원</td><td class="num best">66만~138만원</td><td class="num">115만~192만원</td></tr>
+          <tr><th>이런 여행</th><td>풀빌라·논·사원·스파<br>사진 잘 나오는 곳</td><td>도시·먹거리·역사<br>다섯이 걷고 먹기</td><td>바다·섬·리조트<br>물놀이 중심</td></tr>
+          <tr><th>5인이면</th><td>차 한 대 대절 필수<br>우기라 오후 일정은 유동적으로</td><td>그랩 7인승이면 충분<br>이동이 제일 편함</td><td>공항·투어 모두 밴<br>섬 투어 비중 큼</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note"><b>경비는 이렇게 읽으면 된다.</b> 항공·숙소·식비·교통·액티비티·입국비를 모두 넣은 5인 합계다. 낮은 값은 1월 중순 이후·LCC·3성 기준, 높은 값은 1월 초·직항 국적기·리조트 기준이다. 실제 예약가와는 다를 수 있으니 목적지 페이지의 항목별 표를 보고 다시 계산하면 된다.</p>
+  </section>
+
+  <section>
+    <div class="sec-head"><h2>일정 잡기 전에 정해 둘 것</h2></div>
+    <div class="facts">
+      <div class="fact"><div class="k">출발일</div><div class="v">아직 미정</div></div>
+      <div class="fact"><div class="k">기간</div><div class="v">3박 4일</div></div>
+      <div class="fact"><div class="k">인원</div><div class="v">5명</div></div>
+      <div class="fact"><div class="k">목적지</div><div class="v">셋 중 한 곳</div></div>
+    </div>
+    <p class="note">2027년 설날은 <b>2월 6일</b>이라 1월에는 한국 연휴 수요가 없다. 대신 발리·푸켓은 1월 1~5일이 일 년 중 가장 비싼 구간이니, 날짜를 고를 수 있다면 <b>1월 10일 이후</b>가 같은 여행을 가장 싸게 하는 길이다.</p>
+  </section>
+
+  <div class="foot">
+    <p>가격·운항·입국 규정은 2026년 11월에 공개된 자료를 기준으로 정리했다. 2027년 1월 실제 예약가와 다를 수 있고, 비자·입국 절차는 자주 바뀌니 출발 전에 공식 사이트에서 한 번 더 확인하는 게 좋다.</p>
+    <p>항공권·숙소 예약은 하지 않았다. 후보와 가격대만 적어 두었다.</p>
+  </div>
+</main>
+
+<script>
+(function(){
+  var KEY='tripStartDate';
+  var input=document.getElementById('startDate');
+  var rangeLine=document.getElementById('rangeLine');
+  var W=['일','월','화','수','목','금','토'];
+  function parse(s){ if(!s) return null; var p=s.split('-'); if(p.length!==3) return null; var d=new Date(+p[0],+p[1]-1,+p[2]); return isNaN(d.getTime())?null:d; }
+  function fmt(d){ return (d.getMonth()+1)+'월 '+d.getDate()+'일 ('+W[d.getDay()]+')'; }
+  function read(){ try{ return localStorage.getItem(KEY); }catch(e){ return null; } }
+  function write(v){ try{ v?localStorage.setItem(KEY,v):localStorage.removeItem(KEY); }catch(e){} }
+  function paint(){
+    var d=parse(input.value);
+    if(!d){ rangeLine.innerHTML='출발일을 정하면 여기에 기간이 표시된다.'; return; }
+    var e=new Date(d.getTime()); e.setDate(d.getDate()+3);
+    rangeLine.innerHTML=fmt(d)+' ~ '+fmt(e)+' <span>· 3박 4일</span>';
+  }
+  var saved=read(); if(saved) input.value=saved;
+  paint();
+  input.addEventListener('change',function(){ write(input.value); paint(); });
+  document.getElementById('saveBtn').addEventListener('click',function(){ write(input.value); paint(); input.blur(); });
+  document.getElementById('clearBtn').addEventListener('click',function(){ input.value=''; write(''); paint(); });
+})();
+  document.querySelectorAll('table.compare').forEach(function(t){
+    var hs=[].map.call(t.querySelectorAll('thead th'),function(h){return h.textContent.trim();});
+    [].forEach.call(t.querySelectorAll('tbody tr'),function(tr){
+      [].forEach.call(tr.children,function(c,i){ if(i>0 && hs[i]) c.setAttribute('data-label',hs[i]); });
+    });
+  });
+</script>
+</body>
+</html>

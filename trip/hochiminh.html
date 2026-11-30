@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>호치민 · 5명이 가는 추억 여행</title>
+<meta name="description" content="5명이 3박 4일로 가는 호치민 — 숙소·먹거리·볼거리·교통·1월 날씨와 경비를 한 페이지에.">
+<meta name="theme-color" content="#8c4a32">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%238c4a32'/%3E%3Ctext x='32' y='45' font-size='32' text-anchor='middle'%3E%F0%9F%8D%9C%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --sand-0:#fffdf8; --sand-1:#f9f2e6; --sand-2:#f1e6d4; --sand-3:#e4d4bd;
+    --teal-900:#3a241a; --teal-800:#57301f; --teal-700:#8c4a32; --teal-600:#b4623a; --teal-300:#e2b79c; --teal-050:#fbeee4;
+    --clay:#bf6a44; --clay-soft:#e6b394;
+    --ink:#2e2521; --ink-2:#4b3e37; --muted:#82716a; --line:rgba(140,74,50,.16);
+    --accent:#b4623a; --accent-soft:#f8e8dc;
+    --serif:'Gowun Batang','Noto Serif KR',Georgia,serif;
+    --sans:'Noto Sans KR',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  body{margin:0;background:var(--sand-1);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.72;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:var(--teal-700)}
+  .wrap{max-width:900px;margin:0 auto;padding:0 18px 70px}
+
+  .topbar{padding:14px 0 0}
+  .back{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--teal-800);font-size:13px;font-weight:600;background:rgba(255,255,255,.7);border:1px solid var(--line);padding:6px 12px;border-radius:999px}
+  .hero .wrap{padding-bottom:0}
+  .hero{position:relative;overflow:hidden;background:radial-gradient(120% 90% at 100% 0%,#fbe6d6 0%,rgba(251,230,214,0) 55%),linear-gradient(180deg,#fdf8ee 0%,#f7efe2 100%);padding:18px 0 20px}
+  .eyebrow{font-size:11.5px;letter-spacing:.22em;color:var(--teal-600);font-weight:700;margin:12px 0 8px}
+  h1{font-family:var(--serif);font-weight:700;font-size:clamp(30px,9vw,46px);line-height:1.18;margin:0 0 4px;color:var(--teal-900);letter-spacing:-.01em}
+  .en{font-size:12px;letter-spacing:.2em;color:var(--teal-600);font-weight:600;margin:0 0 10px}
+  .lead{margin:0;color:var(--ink-2);font-size:15px;max-width:38em}
+  .chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+  .chip{display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,.75);border:1px solid var(--line);color:var(--teal-800);border-radius:999px;padding:5px 11px;font-size:12.5px;font-weight:500}
+
+  nav.jump{position:sticky;top:0;z-index:20;background:rgba(249,242,230,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  nav.jump .inner{display:flex;gap:6px;overflow-x:auto;padding:9px 18px;max-width:900px;margin:0 auto;scrollbar-width:none}
+  nav.jump .inner::-webkit-scrollbar{display:none}
+  nav.jump a{flex:0 0 auto;text-decoration:none;font-size:12.5px;font-weight:600;color:var(--teal-800);background:#fff;border:1px solid var(--sand-3);border-radius:999px;padding:6px 12px;white-space:nowrap}
+
+  section{margin-top:32px;scroll-margin-top:60px}
+  .sec-head{display:flex;align-items:baseline;gap:10px;margin:0 0 6px}
+  .sec-head .no{font-family:var(--serif);font-size:13px;color:var(--accent);font-weight:700}
+  .sec-head h2{font-family:var(--serif);font-size:22px;margin:0;color:var(--teal-900);letter-spacing:-.01em}
+  .sec-sub{margin:0 0 14px;font-size:13.5px;color:var(--muted)}
+
+  .card{background:var(--sand-0);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 6px 18px rgba(140,74,50,.05)}
+  .card + .card{margin-top:12px}
+  .card h3{font-family:var(--serif);font-size:17px;margin:0 0 6px;color:var(--teal-900)}
+  .card p{margin:0;font-size:14px;color:var(--ink-2)}
+  .muted{color:var(--muted)}
+  .small{font-size:12.5px}
+
+  .facts{display:grid;gap:10px;grid-template-columns:1fr 1fr}
+  @media(min-width:640px){.facts{grid-template-columns:repeat(4,1fr)}}
+  .fact{background:var(--sand-0);border:1px solid var(--line);border-radius:14px;padding:12px}
+  .fact .k{font-size:11.5px;color:var(--muted);font-weight:600}
+  .fact .v{font-family:var(--serif);font-size:15px;color:var(--teal-900);margin-top:2px;line-height:1.42}
+
+  .table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:16px;background:var(--sand-0)}
+  table{border-collapse:collapse;width:100%;min-width:470px;font-size:12.6px}
+  th,td{padding:9px 10px;text-align:left;border-bottom:1px solid var(--sand-2);vertical-align:top;line-height:1.55}
+  thead th{background:var(--sand-1);color:var(--teal-900);font-weight:700;font-size:12.5px;white-space:nowrap}
+  tbody th{font-weight:600;color:var(--ink-2);background:#fdfaf3;white-space:nowrap}
+  tbody tr:last-child th,tbody tr:last-child td{border-bottom:0}
+  td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+  tfoot td,tfoot th{background:var(--accent-soft);font-weight:700;color:var(--teal-900);border-bottom:0}
+  .sum{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+  .sumbox{flex:1 1 200px;background:var(--teal-700);color:#fdf6ec;border-radius:16px;padding:14px 16px}
+  .sumbox .k{font-size:11.5px;opacity:.85;letter-spacing:.04em}
+  .sumbox .v{font-family:var(--serif);font-size:21px;line-height:1.3;margin-top:2px}
+  .sumbox.alt{background:var(--sand-0);color:var(--teal-900);border:1px solid var(--line)}
+
+  .note{background:var(--teal-050);border-left:3px solid var(--accent);border-radius:0 12px 12px 0;padding:10px 13px;font-size:13px;color:var(--teal-800);margin:12px 0 0}
+  .note b{color:var(--teal-900)}
+  .warn{background:#fdf3e6;border-left:3px solid #c98a2e;border-radius:0 12px 12px 0;padding:10px 13px;font-size:13px;color:#7a5320;margin:12px 0 0}
+
+  .day{display:grid;grid-template-columns:46px 1fr;gap:12px;padding:14px 0;border-bottom:1px dashed var(--sand-3)}
+  .day:last-child{border-bottom:0}
+  .day .d{font-family:var(--serif);font-weight:700;color:var(--accent);font-size:15px;line-height:1.2}
+  .day .d small{display:block;font-family:var(--sans);font-size:10.5px;color:var(--muted);font-weight:500;margin-top:3px}
+  .day h4{font-family:var(--serif);margin:0 0 4px;font-size:16px;color:var(--teal-900)}
+  .day ul{margin:0;padding-left:16px}
+  .day li{font-size:13.5px;color:var(--ink-2);margin:2px 0}
+  .day li b{color:var(--teal-700)}
+
+  .row{padding:12px 0;border-bottom:1px dashed var(--sand-3)}
+  .row:last-child{border-bottom:0}
+  .row .t{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+  .row .t b{font-size:14.5px;color:var(--teal-900)}
+  .row .p{font-size:12px;color:var(--accent);font-weight:600;white-space:nowrap;text-align:right}
+  .row p{margin:3px 0 0;font-size:13px;color:var(--ink-2)}
+  .tag{display:inline-block;font-size:10.5px;color:var(--teal-700);background:var(--accent-soft);border-radius:6px;padding:1px 6px;margin-right:5px;font-weight:600}
+
+  .cols{display:grid;gap:12px}
+  @media(min-width:720px){.cols.two{grid-template-columns:1fr 1fr}}
+  .check{list-style:none;margin:0;padding:0}
+  .check li{position:relative;padding-left:22px;font-size:13.5px;margin:7px 0;color:var(--ink-2)}
+  .check li::before{content:"✓";position:absolute;left:0;top:0;color:var(--accent);font-weight:700}
+
+  table.cost{table-layout:fixed;min-width:100%}
+  table.cost th,table.cost td{padding:9px 8px}
+  table.cost thead th,table.cost tbody th{white-space:normal}
+  table.cost thead th:first-child{width:43%}
+  table.cost thead th:nth-child(2){width:29%}
+  table.cost thead th:nth-child(3){width:28%}
+  /* 모바일에서 표는 카드처럼 쌓기 (경비·입국 표는 그대로) */
+  @media(max-width:600px){
+    table:not(.cost):not(.fit){min-width:100%;font-size:13px}
+    table:not(.cost):not(.fit) thead{display:none}
+    table:not(.cost):not(.fit) tbody tr{display:block;border-bottom:1px solid var(--sand-2);padding:11px 2px}
+    table:not(.cost):not(.fit) tbody tr:last-child{border-bottom:0}
+    table:not(.cost):not(.fit) tbody th,table:not(.cost):not(.fit) tbody td{display:block;border:0;background:transparent;padding:2px 9px;white-space:normal}
+    table:not(.cost):not(.fit) tbody th{font-family:var(--serif);font-size:15px;color:var(--teal-900);margin-bottom:2px}
+    table:not(.cost):not(.fit) tbody td::before{content:attr(data-label);display:block;color:var(--muted);font-size:10.5px;font-weight:600;letter-spacing:.02em;margin:1px 0 1px}
+  }
+  .scrollhint{font-size:11.5px;color:var(--muted);margin:5px 2px 0;text-align:right}
+  .table-wrap th .memo{display:block;white-space:normal;font-weight:400;font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.45}
+  .foot{margin-top:40px;font-size:12px;color:var(--muted);line-height:1.7;border-top:1px dashed var(--sand-3);padding-top:16px}
+  .foot p{margin:0 0 6px}
+</style>
+</head>
+<body>
+
+<div class="wrap topbar"><a class="back" href="index.html">← 세 곳 비교로</a></div>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">HO CHI MINH · VIETNAM</p>
+    <h1>🍜 호치민</h1>
+    <p class="en">SAIGON · 3박 4일</p>
+    <p class="lead">다섯이 가장 부담 없이 움직일 수 있는 곳. 비행 5시간 반, 비자 없음, 1월은 비가 거의 없는 건기. 아침엔 쌀국수, 낮엔 걷고, 밤엔 루프탑에서 한잔.</p>
+    <div class="chips">
+      <span class="chip">✈️ 인천 직항 5시간 30분</span>
+      <span class="chip">🕐 시차 2시간 느림</span>
+      <span class="chip">🛂 무비자 45일</span>
+      <span class="chip">☀️ 1월은 건기</span>
+    </div>
+  </div>
+</header>
+
+<nav class="jump"><div class="inner">
+  <a href="#basic">기본 정보</a>
+  <a href="#plan">3박 4일</a>
+  <a href="#cost">경비</a>
+  <a href="#stay">숙소</a>
+  <a href="#food">먹거리</a>
+  <a href="#see">볼거리</a>
+  <a href="#move">교통</a>
+  <a href="#local">현지 사정</a>
+</div></nav>
+
+<main class="wrap">
+
+  <section id="basic">
+    <div class="sec-head"><span class="no">01</span><h2>가기 전에 알아 둘 것</h2></div>
+    <p class="sec-sub">이번 세 곳 중 입국이 제일 간단하다. 비자도, 관광세도 없다.</p>
+
+    <div class="card">
+      <h3>가는 길</h3>
+      <p>인천–떤선녓(SGN) 직항이 하루 12~29편. <b>대한항공·아시아나·베트남항공·비엣젯·진에어·에어프레미아·썬푸꾸옥항공</b>이 뜬다. 비행 5시간 30분~6시간. 아침 7시대 출발이 많아 <b>점심 전에 도착</b>할 수 있고, 밤 9시 30분 출발(다음 날 새벽 1시 15분 도착)도 있다.</p>
+      <p class="small muted" style="margin-top:8px">2026년 11월 기준. 진에어 인천–호치민이 2026년 12월 24일부터 매일 운항을 시작했다. 새벽 도착편이면 첫날 숙소를 '전날 날짜'로 예약해야 바로 쉴 수 있다.</p>
+    </div>
+
+    <div class="card">
+      <h3>입국</h3>
+      <p>한국 여권은 <b>무비자 45일</b>(2028년 3월 14일까지). 여권 유효기간 6개월 이상. 왕복 항공권만 있으면 된다.</p>
+      <p style="margin-top:8px" class="small">최근 <b>온라인 사전 입국신고(PAI)</b>가 공항별로 순차 시행되고 있다(호치민 2026년 4월부터). 출발 전 공식 안내에서 호치민 도착편에 해당하는지 확인하고, 해당되면 도착 3일 전부터 QR을 받아 두면 된다.</p>
+      <p class="warn" style="margin-top:10px"><b>도착 공항을 확인할 것.</b> 롱탄 국제공항이 2026년 12월부터 단계적으로 문을 연다는 보도가 있다. 2027년 1월 인천발 항공편이 떤선녓인지 롱탄인지 항공권에서 확인해야 한다. 롱탄이면 시내까지 거리·교통이 완전히 달라진다.</p>
+    </div>
+
+    <div class="facts" style="margin-top:12px">
+      <div class="fact"><div class="k">1월 낮 / 밤</div><div class="v">32℃ / 23℃</div></div>
+      <div class="fact"><div class="k">1월 비</div><div class="v">1~4일<br><span class="small muted">월 12~29mm</span></div></div>
+      <div class="fact"><div class="k">환율</div><div class="v">1만 동<br><span class="small muted">≈ 550~600원</span></div></div>
+      <div class="fact"><div class="k">전압</div><div class="v">220V<br><span class="small muted">A/C/F 혼용</span></div></div>
+    </div>
+
+    <p class="note"><b>1월이 호치민의 가장 좋은 달이다.</b> 12~4월이 건기인데, 1월은 비 오는 날이 한 달에 1~4일뿐이고 낮 최고 32도로 건기 중에서도 덜 덥다. 걷는 일정을 넣어도 무너질 확률이 낮다. 다만 1월 말부터 <b>뗏(음력 설, 2027년 2월 6일)</b> 준비가 시작돼 항공·숙소가 오르고 사람이 늘어난다. 1월 중순까지가 가장 편하다.</p>
+  </section>
+
+  <section id="plan">
+    <div class="sec-head"><span class="no">02</span><h2>3박 4일 일정</h2></div>
+    <p class="sec-sub" id="rangeLine">출발일을 정하면 1일차~4일차에 날짜가 들어간다.</p>
+
+    <div class="card">
+      <div class="day">
+        <div class="d">1일차<small data-day="1">날짜 미정</small></div>
+        <div>
+          <h4>도착, 시내 한 바퀴</h4>
+          <ul>
+            <li><b>낮</b> 떤선녓 도착 (아침 편이면 11시 전후) → 그랩으로 숙소</li>
+            <li><b>오후</b> 벤탄시장 → 동커이 거리 산책 → 응우옌후에 광장</li>
+            <li><b>저녁</b> 부이비엔 거리에서 첫 끼, 또는 루프탑 바에서 야경</li>
+          </ul>
+        </div>
+      </div>
+      <div class="day">
+        <div class="d">2일차<small data-day="2">날짜 미정</small></div>
+        <div>
+          <h4>역사, 그리고 도시</h4>
+          <ul>
+            <li><b>07:30</b> 전쟁박물관 (2시간) — 개장하자마자 가야 조용하다</li>
+            <li><b>10:30</b> 통일궁 (90분) — 박물관에서 걸어서 15분</li>
+            <li><b>12:30</b> 점심 반미·반쎄오 → 중앙우체국·성당 외관</li>
+            <li><b>오후</b> 카페 스어다 or 사이공 스카이덱 → <b>저녁</b> 해산물·옥 요리</li>
+          </ul>
+        </div>
+      </div>
+      <div class="day">
+        <div class="d">3일차<small data-day="3">날짜 미정</small></div>
+        <div>
+          <h4>근교 하루 — 하나만 고른다</h4>
+          <ul>
+            <li><b>07:15</b> 출발 — <b>메콩델타</b>(미토·벤째, 차 2시간) 또는 <b>꾸찌터널</b>(1시간 30분)</li>
+            <li><b>낮</b> 보트·과수원·터널 체험 + 현지식 점심</li>
+            <li><b>18:00</b> 시내 복귀 → 마사지 → 늦은 저녁</li>
+          </ul>
+        </div>
+      </div>
+      <div class="day">
+        <div class="d">4일차<small data-day="4">날짜 미정</small></div>
+        <div>
+          <h4>아침 쌀국수, 마지막 쇼핑</h4>
+          <ul>
+            <li><b>07:30</b> 포 한 그릇 (퍼레는 밤 12시까지 한다)</li>
+            <li><b>오전</b> 벤탄시장·동커이에서 커피·기념품</li>
+            <li><b>점심</b> 껌땀 or 반미 → 마사지 한 번 더</li>
+            <li><b>비행 3시간 전</b> 공항 (그랩 30~40분)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <p class="note"><b>5명 일정의 핵심.</b> 1군 관광지는 <b>벤탄–동커이–응우옌후에–통일궁–박물관</b>이 도보·그랩 10분 거리로 이어진다. 하루에 몰아 넣기보다 <b>오전 2곳 / 오후 1곳</b>이 다섯이 안 지치는 배분이다. 셋째 날 근교는 메콩과 꾸찌를 <b>둘 다 넣지 않는다</b> — 방향이 반대라 하루가 다 간다.</p>
+  </section>
+
+  <section id="cost">
+    <div class="sec-head"><span class="no">03</span><h2>5인 예상 경비</h2></div>
+    <p class="sec-sub">2027년 1월 기준 대략 · 2026년 11월 조사</p>
+
+    <div class="table-wrap">
+      <table class="cost">
+        <thead><tr><th>항목</th><th>5인 합계</th><th>1인</th></tr></thead>
+        <tbody>
+          <tr><th>항공권<span class="memo">LCC 왕복 30만원대 후반, 국적기 50~70만. 하루 편수가 많아 고르기 쉽다</span></th><td class="num">190~350만</td><td class="num">38~70만</td></tr>
+          <tr><th>숙소 3박<span class="memo">7군 아파트 3베드룸 3박 45~75만, 1군 4성 2실 3박 70~105만</span></th><td class="num">50~135만</td><td class="num">10~27만</td></tr>
+          <tr><th>식비<span class="memo">퍼·반미 3천~6천원, 레스토랑 1~2만원, 루프탑 칵테일 1잔 1~2만원</span></th><td class="num">40~100만</td><td class="num">1일 2~5만</td></tr>
+          <tr><th>교통<span class="memo">공항 왕복 + 나흘간 그랩 7인승</span></th><td class="num">15~30만</td><td class="num">3~6만</td></tr>
+          <tr><th>액티비티<span class="memo">근교 투어 1회, 입장료, 마사지</span></th><td class="num">35~75만</td><td class="num">7~15만</td></tr>
+          <tr><th>입국 비용<span class="memo">무비자·입국세 없음</span></th><td class="num">0</td><td class="num">0</td></tr>
+        </tbody>
+        <tfoot><tr><th>합계<span class="memo">세 곳 중 가장 낮은 폭</span></th><td class="num">330~690만</td><td class="num">66~138만</td></tr></tfoot>
+      </table>
+    </div>
+
+    <div class="sum">
+      <div class="sumbox"><div class="k">아껴 갈 때 · 5인</div><div class="v">약 330만원</div><div class="small" style="opacity:.85;margin-top:4px">LCC + 7군 아파트 + 노점·로컬식당</div></div>
+      <div class="sumbox alt"><div class="k">편하게 갈 때 · 5인</div><div class="v">약 690만원</div><div class="small muted" style="margin-top:4px">국적기 + 1군 호텔 2~3실 + 루프탑·마사지</div></div>
+    </div>
+    <p class="note">호치민은 <b>숙소와 식비에서 아끼는 폭이 크다.</b> 같은 5인 여행을 발리·푸켓보다 200~300만원 싸게 할 수 있고, 그 돈을 근교 투어나 마사지에 쓸 수 있다. 반대로 1군 5성 호텔에 루프탑 바를 즐기면 발리와 비슷해진다.</p>
+  </section>
+
+  <section id="stay">
+    <div class="sec-head"><span class="no">04</span><h2>숙소</h2></div>
+    <p class="sec-sub">호치민은 '동네'가 여행의 성격을 정한다. 관광이면 1군, 편하게 쉬려면 7군·3군.</p>
+
+    <div class="table-wrap">
+      <table class="stack">
+        <thead><tr><th>동네</th><th>성격</th><th>1박 1실 중간값</th><th>5인이라면</th></tr></thead>
+        <tbody>
+          <tr><th>1군 벤탄·동커이</th><td>벤탄시장·성당·응우옌후에가 도보. 처음 가면 가장 편하다</td><td class="num">4성 약 11.5만<br>5성 약 25만</td><td>2~3실. 관광 동선이 제일 짧다</td></tr>
+          <tr><th>1군 부이비엔</th><td>싼 숙소가 많고 밤늦게까지 시끄럽다</td><td class="num">3성 약 4만</td><td>가성비. 잠만 자고 나가면 OK</td></tr>
+          <tr><th>3군 다까오</th><td>1군 바로 옆인데 조용하고 2~3할 싸다. 카페 많음</td><td class="num">4성 약 8.7만</td><td>걸어서 관광은 조금 멀다</td></tr>
+          <tr><th>7군 푸미흥</th><td>한인타운. 넓은 길, 한국 식당·마트, 아파트형</td><td class="num">3성 약 4.3만</td><td>3베드룸 아파트 하나. 차로 1군 20~30분</td></tr>
+          <tr><th>타오디엔</th><td>강변·카페·서양식. 외국인이 사는 동네</td><td class="num">4성 약 12.7만</td><td>조용히 쉬는 쪽</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small muted" style="margin-top:6px">1박 1실 중간값은 2026년 11월 12일 아고다 자료(2인 1실, 세금·봉사료 별도)를 정리한 값. 실제 요금은 날짜·객실에 따라 다르다.</p>
+
+    <div class="cols two" style="margin-top:12px">
+      <div class="card">
+        <h3>① 1군 호텔 2~3객실</h3>
+        <p>조식·청소·프런트가 해결되고, 걸어서 관광하고 돌아와 씻고 나가기 좋다. 5인이면 2실(트리플 1 + 더블 1) 또는 커넥팅룸.</p>
+        <p class="small muted" style="margin-top:8px">단점: 같은 값이면 방이 좁고, 5인이 한 공간에 모이기 어렵다. '5인 1실'은 거의 없다.</p>
+      </div>
+      <div class="card">
+        <h3>② 아파트·레지던스 한 채</h3>
+        <p>2~3베드룸에 주방·세탁기·거실. 다섯이 아침을 같이 먹고 빨래를 돌릴 수 있다. 7군·2군·빈탄에 많다.</p>
+        <p class="small muted" style="margin-top:8px">단점: 1군까지 차로 20~30분, 프런트·청소가 없는 곳도 있다. 청소 주기·수건·출입 등록을 예약 전에 확인.</p>
+      </div>
+    </div>
+
+    <h3 style="font-family:var(--serif);font-size:17px;margin:20px 0 4px;color:var(--teal-900)">실제 후보 4곳</h3>
+    <p class="small muted" style="margin:0 0 6px">예약은 하지 않았다. 5인은 '2~3실' 또는 '3베드룸'으로 견적이 달라지니 날짜·인원을 넣어 확인할 것.</p>
+
+    <div class="card">
+      <div class="row">
+        <div class="t"><b>서머셋 호치민 시티</b><span class="p">1박 16만~21만원<br>(객실 기준)</span></div>
+        <p><span class="tag">1군</span> 레지던스형 4성. 주방·세탁기가 있는 객실이 많고 <b>최대 6인까지</b> 되는 타입이 있다. 야외 수영장·키즈 공간·조식. 동물원·성당·중앙우체국이 가깝다. 인테리어가 조금 오래됐다는 평은 감안.</p>
+      </div>
+      <div class="row">
+        <div class="t"><b>호텔 인디고 사이공</b><span class="p">1박 25만원대~<br>(1실, 시즌별)</span></div>
+        <p><span class="tag">1군</span> 커넥팅룸·스위트가 있고 야외 수영장이 있는 가족 친화 호텔. 성당·동물원·공원이 가깝다. 디자인이 좋아 '여행 온 느낌'이 나는 쪽. 5인이면 커넥팅룸을 미리 요청.</p>
+      </div>
+      <div class="row">
+        <div class="t"><b>오크우드 레지던스 사이공</b><span class="p">3베드룸<br>가격은 날짜별</span></div>
+        <p><span class="tag">7군 푸미흥</span> 스튜디오~3베드룸 아파트. 주방·세탁기·실내 키즈룸·야외 수영장이 있고 <b>SC 비보시티 몰과 바로 연결</b>. 조용한 주거 지역이라 다섯이 '사는 것처럼' 지내기 좋다. 대신 1군 관광은 차로.</p>
+      </div>
+      <div class="row">
+        <div class="t"><b>크레센트 레지던스 1</b><span class="p">아파트형<br>1박 10만~20만원대</span></div>
+        <p><span class="tag">7군 푸미흥</span> 크레센트 몰 바로 앞, 후기 1,300건대에 평점 9.2. 넓은 객실과 생활 편의가 강점. 한국 식당·마트가 걸어서고, 5인은 2~3베드룸으로 잡는다.</p>
+      </div>
+    </div>
+    <p class="note"><b>고를 때 하나만.</b> 이번 여행이 '관광'이면 <b>1군</b>, '쉬는 것'이면 <b>7군 아파트</b>다. 3박 4일이라면 1군 쪽이 낫다 — 이동 시간이 아깝다. 대신 5인이면 방 2개를 잡고, 한 방은 트리플(침대 3개)로.</p>
+  </section>
+
+  <section id="food">
+    <div class="sec-head"><span class="no">05</span><h2>먹거리</h2></div>
+    <p class="sec-sub">호치민은 세 곳 중 '먹는 재미'가 가장 확실하다. 값은 2026년 기준, 가게에서 먹을 때.</p>
+
+    <div class="card">
+      <h3>꼭 먹어볼 것</h3>
+      <div class="row">
+        <div class="t"><b>퍼 (쌀국수)</b><span class="p">4만~10만동</span></div>
+        <p>골목 식당 4만~5.5만동, 유명한 집 10만~12만동. 소고기(보)·닭고기(가) 중 고르고, 숟가락과 젓가락을 같이 쓴다. 아침에 먹는 게 현지 방식.</p>
+      </div>
+      <div class="row">
+        <div class="t"><b>반미 (바게트 샌드위치)</b><span class="p">1.8만~7.8만동</span></div>
+        <p>수레 1.8만~3.5만동, 유명한 후인호아 6.2만~7.8만동. <b>두 사람이 하나 나눠 먹을 만큼 크다.</b> 5명이면 3개 시켜 나눠 먹고 다른 걸 더 먹는 게 낫다.</p>
+      </div>
+      <div class="row">
+        <div class="t"><b>껌땀 (깨진 쌀밥 + 숯불 갈비)</b><span class="p">3.5만~11만동</span></div>
+        <p>남부식 돼지갈비 덮밥. 파기름·피시소스에 비벼 먹는다. 미쉐린 빕구르망에 오른 집은 갈비가 크고 값도 세다.</p>
+      </div>
+      <div class="row">
+        <div class="t"><b>반쎄오 (베트남식 부침개)</b><span class="p">11만~16만동</span></div>
+        <p>얇고 바삭한 반죽에 새우·콩나물·돼지고기. 상추·허브에 싸서 느억맘 소스에 찍어 손으로 먹는다. 5명이 한 판씩 나눠 먹기 좋다.</p>
+      </div>
+      <div class="row">
+        <div class="t"><b>분보후에 (매콤 소고기 국수)</b><span class="p">5만~5.5만동</span></div>
+        <p>레몬그라스 향이 나는 매콤한 국물. 퍼보다 진하고 향이 강하다. 호치민에서 후에 식당이 많다.</p>
+      </div>
+      <div class="row">
+        <div class="t"><b>분팃느엉 (비빔 쌀국수)</b><span class="p">4만~5만동</span></div>
+        <p>차가운 쌀국수에 숯불 돼지고기·야채·짜조를 얹고 느억맘에 비빈다. <b>한국 입맛에 가장 잘 맞는 축</b>이라 첫날 점심으로 무난.</p>
+      </div>
+      <div class="row">
+        <div class="t"><b>옥 (조개·달팽이 요리)</b><span class="p">한 접시 10만동 안팎</span></div>
+        <p>저녁에 맥주와 함께 먹는 남부식 안주. 빈칸 거리 일대에 전문점이 늘어서 있다. 5명이 여러 접시 시켜 나눠 먹기 좋다.</p>
+      </div>
+      <div class="row">
+        <div class="t"><b>카페 스어다 · 코코넛 커피</b><span class="p">2만~6만동</span></div>
+        <p>연유를 넣은 진한 커피. 더위를 피해 앉아 있기 좋고, 5명이 쉬어 가는 시간이 된다.</p>
+      </div>
+    </div>
+
+    <h3 style="font-family:var(--serif);font-size:17px;margin:20px 0 4px;color:var(--teal-900)">어디서 먹나</h3>
+    <div class="card">
+      <div class="row">
+        <div class="t"><b>반미 후인호아</b><span class="p">1군 26 Lê Thị Riêng</span></div>
+        <p>호치민에서 가장 유명한 반미. 6:00~22:00, 웨이팅 20~30분. 속이 꽉 차 있어 <b>5명이면 3개</b>면 충분. 같이 주는 초록 고추가 아주 매니 빼고 먹는다.</p>
+      </div>
+      <div class="row">
+        <div class="t"><b>껌땀 바기엔</b><span class="p">푸뉴언 84 Đặng Văn Ngữ</span></div>
+        <p>숯불 갈비가 큰 집. 8.5만~11만동, 9:00~21:30. 미쉐린 빕구르망. <b>점심 전에</b> 가야 줄이 짧다.</p>
+      </div>
+      <div class="row">
+        <div class="t"><b>반쎄오 46A</b><span class="p">1군 46 Đinh Công Tráng</span></div>
+        <p>70년 넘은 반쎄오 명가. 10:00~14:00 / 16:00~21:00 <b>(중간에 닫는다)</b>, 현금만. 기본 11만~13만동, 해산물 16만동. 에어컨 방이 따로 있다.</p>
+      </div>
+      <div class="row">
+        <div class="t"><b>벱메인 (Bếp Mẹ Ỉn)</b><span class="p">1군 136 Lê Thánh Tôn</span></div>
+        <p>3년 연속 미쉐린 빕구르망. 반쎄오 13.9만동, 분짜 17.9만동. 벤탄시장에서 도보 3분이고 <b>매장이 넓어 5명이 앉기 좋다</b>. 10:30~22:30, 브레이크 없음.</p>
+      </div>
+      <div class="row">
+        <div class="t"><b>퍼레 (Phở Lệ)</b><span class="p">5군 413-415 Nguyễn Trãi</span></div>
+        <p>밤 12시까지 해서 <b>늦은 도착 첫날</b>에 좋다. 한 그릇 10만동 안팎. 5명이면 택시로 10분.</p>
+      </div>
+    </div>
+
+    <h3 style="font-family:var(--serif);font-size:17px;margin:20px 0 4px;color:var(--teal-900)">한잔할 곳</h3>
+    <div class="card">
+      <div class="row">
+        <div class="t"><b>칠 스카이바 (Chill Skybar)</b><span class="p">AB타워 26층 · 칵테일 20만~35만동</span></div>
+        <p>1군을 360도로 내려다보는 루프탑. <b>VAT 10% + 서비스 5% 별도</b>, 슬리퍼·민소매는 입장이 막힌다. 17:30~01:30. 5명이면 테이블보다 바 쪽이 편하다.</p>
+      </div>
+      <div class="row">
+        <div class="t"><b>사이공 사이공 루프탑</b><span class="p">카라벨 호텔 9층 · 14만~28만동</span></div>
+        <p>오래된 루프탑에 <b>라이브 밴드</b>(20:00~22:30). 파티보다 음악과 대화. 오페라하우스가 내려다보인다.</p>
+      </div>
+      <div class="row">
+        <div class="t"><b>소셜 클럽 루프탑</b><span class="p">24층 · 14만~32만동</span></div>
+        <p>인피니티 풀과 아르데코 인테리어. <b>15:00~19:00 잔 음료 50% 할인</b>이라 일몰 시간에 가면 값이 절반. 1군에서 조금 벗어나 여유롭다.</p>
+      </div>
+      <div class="row">
+        <div class="t"><b>현지 크래프트 맥주</b><span class="p">1군·3군</span></div>
+        <p><b>Pasteur Street Brewing</b>(1군), <b>East West Brewing</b>(1군), <b>Heart of Darkness</b>(3군)가 대표. 베트남산 홉·과일을 쓴 맥주를 여러 잔 나눠 마시기 좋다. 영업·메뉴는 방문 전 확인.</p>
+      </div>
+    </div>
+    <p class="note"><b>술방 하는 사람의 눈으로.</b> 호치민은 <b>맥주·럼·칵테일이 모두 싸고 종류가 많다.</b> 루프탑은 값이 붙지만, 1군 골목의 크래프트 맥주집·칵테일 바는 잔당 1만원 안쪽인 곳도 많다. 다섯이면 '한 곳에서 오래'보다 <b>한 잔씩 두 곳</b>을 도는 게 이 도시 방식이다.</p>
+  </section>
+
+  <section id="see">
+    <div class="sec-head"><span class="no">06</span><h2>볼거리·즐길 것</h2></div>
+    <p class="sec-sub">입장료는 2026년 11월 공식 안내 기준. 5인 비용은 동 합계를 원화로 어림한 값.</p>
+
+    <div class="card">
+      <div class="row">
+        <div class="t"><b>전쟁박물관</b><span class="p">60,000동 · 2시간</span></div>
+        <p>07:30~17:30, 매표 17:00 마감. 베트남 전쟁을 사진·장비·고엽제 피해로 기록한 곳. <b>5인 30만동(약 1.7만원)</b>. 전시가 무거우니 마음의 준비를. 오전 일찍 가야 단체 관광객을 피한다.</p>
+      </div>
+      <div class="row">
+        <div class="t"><b>통일궁</b><span class="p">80,000동 · 90분</span></div>
+        <p>07:00~18:00. 1975년 전쟁이 끝난 그날의 모습이 남은 대통령궁. 지하 벙커와 옥상 헬기장. <b>5인 40만동(약 2.2만원)</b>. 반바지·민소매는 자제.</p>
+      </div>
+      <div class="row">
+        <div class="t"><b>중앙우체국 · 노트르담 성당</b><span class="p">무료 · 1시간</span></div>
+        <p>우체국은 지금도 운영하는 건물. 성당은 <b>보수 공사로 2027년 말까지 외관만</b> 볼 수 있다. 박물관·통일궁과 걸어서 이어진다. 5명 사진 찍기 좋은 코스.</p>
+      </div>
+      <div class="row">
+        <div class="t"><b>벤탄시장 · 동커이 거리</b><span class="p">무료 · 1~2시간</span></div>
+        <p>벤탄은 관광객 값이 붙으니 <b>흥정 전에 다른 집 값을 먼저</b> 본다. 동커이는 커피·기념품·옷가게. 더운 낮엔 실내 쇼핑몰(사이공 센터·다카시마야)로 피한다.</p>
+      </div>
+      <div class="row">
+        <div class="t"><b>사이공 스카이덱 (비텍스코 49층)</b><span class="p">입장료 현장 확인 · 1시간</span></div>
+        <p>262m 전망대. 5명이면 일몰 30분 전에 올라가 낮과 밤을 같이 본다. 바로 옆 50~52층 라운지에서 한잔해도 된다.</p>
+      </div>
+      <div class="row">
+        <div class="t"><b>부이비엔 거리</b><span class="p">무료 · 저녁</span></div>
+        <p>밤늦게까지 북적이는 여행자 거리. 5명이 가볍게 맥주 한잔하기 좋지만, <b>호객과 바가지</b>가 많으니 메뉴판 가격을 먼저 확인한다.</p>
+      </div>
+      <div class="row">
+        <div class="t"><b>메콩델타 당일 투어</b><span class="p">1인 80만~119만동 · 종일</span></div>
+        <p>미토·벤째로 차 2시간. 보트·과수원·코코넛 사탕 공방. <b>5인 400만~600만동(약 22만~33만원)</b>. 5명이면 조인 투어보다 <b>프라이빗 밴</b>이 일정·화장실·식사에서 편하다.</p>
+      </div>
+      <div class="row">
+        <div class="t"><b>꾸찌터널</b><span class="p">입장 135,000동 + 투어 · 반나절</span></div>
+        <p>벤즈억이 원형이 더 남아 있고 덜 붐빈다. 좁은 터널을 기어가는 구간이 있으니 편한 옷. <b>5인 입장 67.5만동 + 차량·가이드</b>. 메콩과 같은 날은 무리.</p>
+      </div>
+      <div class="row">
+        <div class="t"><b>마사지</b><span class="p">60분 45만~55만동</span></div>
+        <p>1군 스파 공식 가격표 기준. <b>5인 225만~300만동(약 12만~17만원)</b>. 팁 5만~10만동 별도. 5명이면 같은 시간에 받을 수 있는지 미리 전화.</p>
+      </div>
+      <div class="row">
+        <div class="t"><b>메트로 1호선</b><span class="p">하루권 40,000동</span></div>
+        <p>벤탄역에서 타서 도시를 가로지른다. 에어컨이 세고 빠르다. <b>5인 20만동(약 1.1만원)</b>. 더위에 지쳤을 때 이동 수단으로 쓸 만하다.</p>
+      </div>
+    </div>
+
+    <p class="note"><b>5명이라 이렇게 한다.</b> ① 박물관·통일궁·우체국은 <b>도보로 이어지는 한 덩어리</b>라 오전에 묶는다. ② 근교는 <b>프라이빗 밴</b> — 조인 투어는 5명이 흩어져 앉고 픽업도 여러 곳 돈다. ③ 마사지는 5인 동시 예약. ④ 루프탑은 복장 규정이 있으니 슬리퍼를 신고 가지 않는다.</p>
+  </section>
+
+  <section id="move">
+    <div class="sec-head"><span class="no">07</span><h2>이곳만의 것 — 교통</h2></div>
+    <p class="sec-sub">호치민은 앱 차량이 가장 쉽고 싸다. 다섯이면 7인승 하나로 하루가 해결된다.</p>
+
+    <div class="card">
+      <h3>공항에서 시내까지</h3>
+      <p class="small muted" style="margin-bottom:10px">한국발 직항은 <b>T2 국제선 터미널</b>에 내린다. T3는 국내선 전용.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>방법</th><th>1군까지</th><th>메모</th></tr></thead>
+          <tbody>
+            <tr><th>그랩 7인승</th><td class="num">15만~22만동<br><span class="small muted">약 8천~1.2만원</span></td><td>B레인 10~12번 기둥. 공항 진입료 1만~1.4만동 별도. 5명+짐이면 이게 답</td></tr>
+            <tr><th>그랩 4인승</th><td class="num">12만~20만동</td><td>25~40분. 짐 많으면 좁다</td></tr>
+            <tr><th>비나선·마이린 택시</th><td class="num">12만~18만동</td><td>공식 승강장에서만. 미터기 확인</td></tr>
+            <tr><th>152번 버스</th><td class="num">6,000동</td><td>T1/T2에서 벤탄 방면, 05:15~19:00. 짐 많으면 비추</td></tr>
+            <tr><th>109번 버스</th><td class="num">8,000~15,000동</td><td><b>T3 전용</b>(2025년 4월부터). T2면 무료 셔틀로 T3까지</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="warn">도착홀 안에서 "택시?" 하고 다가오는 사람은 <b>따라가지 않는다.</b> 공항 바가지는 대부분 여기서 시작된다. 앱에 뜬 차량 번호판과 실제 차를 맞춰 보고 탄다.</p>
+    </div>
+
+    <div class="card">
+      <h3>시내 이동</h3>
+      <ul class="check">
+        <li><b>그랩</b> — 차(4인승·7인승), 오토바이(1인), 음식 배달까지. 요금이 미리 확정돼 흥정이 없다</li>
+        <li><b>Xanh SM</b> — 빈패스트 전기택시. 그랩보다 2만~3만동 싼 경우가 많고 차가 새것</li>
+        <li><b>Be</b> — 베트남 토종 앱. 가끔 더 싸다. 고젝은 2024년 베트남에서 철수</li>
+        <li><b>메트로 1호선</b> — 벤탄역에서. 하루권 4만동, 에어컨이 좋다</li>
+        <li><b>버스</b> — 2026년 하반기 시내버스 무료 정책 시행 중(공항 노선 제외)</li>
+      </ul>
+      <p class="small muted" style="margin-top:8px">택시를 타야 하면 <b>비나선(흰색)·마이린(초록색)</b>만. 미터기가 출발부터 도는지 보고, 길에서 잡은 택시는 피한다.</p>
+    </div>
+
+    <div class="card">
+      <h3>5명이 함께 움직일 때</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>차종</th><th>요금</th><th>메모</th></tr></thead>
+          <tbody>
+            <tr><th>GrabCar 7</th><td class="num">기본 3만동 + 11,000동/km<br>시내 5~10km 8만~15만동</td><td>4~6명. 다섯이면 이거 하나. 캐리어 3개 이상이면 트렁크 확인</td></tr>
+            <tr><th>GrabCar 4 × 2대</th><td class="num">구간당 5만~9만동</td><td>짐이 많거나 목적지가 다를 때</td></tr>
+            <tr><th>하루 차량 대절</th><td class="num">100만~150만동<br><span class="small muted">약 5.5만~8만원</span></td><td>근교(메콩·꾸찌)나 시내 여러 곳. 기사·유류비 포함 확인</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note"><b>5명의 하루.</b> 공항 왕복 30만~40만동 + 나흘 시내 이동 20만~30만동 + 근교 대절 1회. 합쳐 <b>5인 25만~40만동(약 14만~22만원)</b>이면 충분하다. 호치민은 차가 싸서 교통비가 경비에서 차지하는 비중이 작다.</p>
+    </div>
+
+    <p class="warn"><b>길 건너기.</b> 오토바이가 인도로도 다닌다. <b>천천히 일정한 속도로</b> 걷고 갑자기 멈추거나 뛰지 않는다 — 오토바이는 예측 가능한 보행자를 피해 간다. 5명이면 한 명씩 끊어 건너지 말고 무리로 천천히.</p>
+  </section>
+
+  <section id="local">
+    <div class="sec-head"><span class="no">08</span><h2>이곳만의 것 — 문화와 생활</h2></div>
+    <p class="sec-sub">호치민은 관광지이면서 1,000만 명이 사는 도시다. 돈·옷·걸음이 조금 다르다.</p>
+
+    <div class="cols two">
+      <div class="card">
+        <h3>팁</h3>
+        <p>의무가 아니다. 마사지 <b>5만~10만동</b>, 벨보이·하우스키핑 2만동, 고급 식당 5~10%. 동전은 잘 안 쓰니 지폐로.</p>
+      </div>
+      <div class="card">
+        <h3>흥정</h3>
+        <p>시장·노점은 흥정한다. 부르는 값이 <b>1.5~2배</b>인 경우가 많다. 쇼핑몰·편의점·카페는 정찰제. 벤탄시장은 시작가가 특히 높다.</p>
+      </div>
+      <div class="card">
+        <h3>돈</h3>
+        <p>호텔·몰·카페는 카드, <b>노점·시장·택시는 현금</b>. ATM 수수료 4만 5천동. 50만동(파란색)과 2만동(역시 파란색)이 헷갈리니 <b>낼 때 금액을 말로</b> 한다.</p>
+      </div>
+      <div class="card">
+        <h3>인터넷</h3>
+        <p>Viettel이 커버리지 1위. 30일 무제한 현지 유심이 20만동 안팎, eSIM도 된다. 공항 무료 와이파이는 1시간 제한이라 <b>미리 eSIM</b>을 깔아 두면 편하다.</p>
+      </div>
+      <div class="card">
+        <h3>전기·물</h3>
+        <p>220V, A·C·F 혼용. 한국 플러그가 대체로 그대로 들어간다. <b>수돗물은 마시지 않는다</b> — 생수 500ml가 5,000~8,000동. 얼음은 큰 식당·카페 것만.</p>
+      </div>
+      <div class="card">
+        <h3>옷과 예절</h3>
+        <p>통일궁·사원은 <b>어깨·무릎을 가리는 옷</b>. 사원에서 신발을 벗고, 불상에 기대지 않는다. 사람 머리를 만지거나 발바닥을 사람 쪽으로 두지 않는다.</p>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:12px">
+      <h3>안전 — 이 도시에서 진짜 조심할 것</h3>
+      <ul class="check">
+        <li><b>오토바이 날치기</b>가 가장 흔하다. 길가에서 폰을 들고 걷지 않고, 가방은 몸 앞·차도 반대쪽으로. 낚아채이면 붙잡지 말고 놓는다</li>
+        <li><b>교통사고</b>가 실제 위험은 더 크다. 5명이면 무리로, 천천히 건넌다</li>
+        <li>지폐 바꿔치기·가짜 택시·씨클로 바가지 — 앱과 공식 승강장만 쓰면 대부분 피한다</li>
+        <li><b>전자담배는 반입·사용 금지.</b> 적발 시 300만~500만동 벌금에 기기 압수(2026년 5월부터 강화)</li>
+        <li>마약은 소지만으로도 중형. 모르는 사람이 준 음식·음료는 받지 않는다</li>
+        <li>여권은 숙소 금고에, 사본·사진을 폰에. 분실하면 일정이 통째로 날아간다</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>1월의 호치민 분위기</h3>
+      <p><b>건기 한복판, 일 년 중 가장 쾌적한 달.</b> 낮 32도, 밤 23도, 비는 거의 없다. 12~2월이 성수기라 관광지는 붐비지만 도시가 원래 붐비는 곳이라 체감 차이는 작다. 1월 말부터는 <b>뗏(2월 6일)</b> 준비로 응우옌후에 꽃길이 서고 분위기가 달아오른다. 다만 뗏 전후로 가족 운영 식당·노점이 며칠씩 문을 닫고 항공·숙소가 오르니, <b>1월 중순까지</b>가 가장 무난하다.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="no">09</span><h2>5명이라서 챙길 것</h2></div>
+    <div class="card">
+      <ul class="check">
+        <li><b>GrabCar 7을 기본으로.</b> 4인승은 다섯이 못 탄다. 앱에 7인승이 안 뜨면 2대로 나눈다</li>
+        <li><b>식당은 넓은 집으로.</b> 노점·작은 골목 식당은 5명이 앉기 어렵다. 벱메인·냐항응온처럼 테이블이 넓은 곳을 섞는다. 노점은 포장해서 숙소·공원에서</li>
+        <li><b>근교는 프라이빗 밴.</b> 조인 투어는 픽업이 여러 곳 돌고 5명이 흩어진다. 5인이면 밴 하나가 값도 비슷하다</li>
+        <li><b>마사지는 5인 동시 예약.</b> 인기 스파는 2~3인룸이 따로 있어 미리 전화해야 한다</li>
+        <li><b>숙소는 방 2개 + 트리플.</b> '5인 1실'은 없다. 커넥팅룸은 예약 시 요청</li>
+        <li><b>공항 터미널 확인.</b> T2(국제선)인지, 롱탄으로 바뀌었는지 항공권에서 확인</li>
+      </ul>
+    </div>
+  </section>
+
+  <div style="margin-top:30px;text-align:center">
+    <a href="index.html" style="display:inline-block;text-decoration:none;background:#fffdf8;border:1px solid var(--line);border-radius:999px;padding:11px 20px;font-size:13.5px;font-weight:600;color:var(--teal-800)">← 세 곳 비교로 돌아가기</a>
+  </div>
+
+  <div class="foot">
+    <p>가격·입장료·운항 시각은 2026년 11월 공개 자료 기준이며, 2027년 1월 실제와 다를 수 있다. 환율은 2026년 11월 무렵(1만동 ≈ 550~600원)으로 계산했다.</p>
+    <p>항공권·숙소·투어 예약은 하지 않았다. 후보와 가격대만 정리했다.</p>
+  </div>
+</main>
+
+<script>
+(function(){
+  var KEY='tripStartDate', W=['일','월','화','수','목','금','토'];
+  function parse(s){ if(!s) return null; var p=s.split('-'); if(p.length!==3) return null; var d=new Date(+p[0],+p[1]-1,+p[2]); return isNaN(d.getTime())?null:d; }
+  function fmt(d){ return (d.getMonth()+1)+'/'+d.getDate()+'('+W[d.getDay()]+')'; }
+  var v=null; try{ v=localStorage.getItem(KEY); }catch(e){}
+  var d=parse(v);
+  document.querySelectorAll('[data-day]').forEach(function(n){
+    var i=+n.getAttribute('data-day');
+    if(!d){ n.textContent='날짜 미정'; return; }
+    var x=new Date(d.getTime()); x.setDate(d.getDate()+i-1); n.textContent=fmt(x);
+  });
+  var r=document.getElementById('rangeLine');
+  if(r){
+    if(!d){ r.textContent='출발일을 정하면 1일차~4일차에 날짜가 들어간다.'; }
+    else{ var e=new Date(d.getTime()); e.setDate(d.getDate()+3); r.textContent=fmt(d)+' ~ '+fmt(e)+' · 3박 4일'; }
+  }
+  document.querySelectorAll('.table-wrap table:not(.cost):not(.fit)').forEach(function(t){
+    var hs=[].map.call(t.querySelectorAll('thead th'),function(h){return h.textContent.trim();});
+    [].forEach.call(t.querySelectorAll('tbody tr'),function(tr){
+      [].forEach.call(tr.children,function(c,i){ if(i>0 && hs[i]) c.setAttribute('data-label',hs[i]); });
+    });
+  });
+  document.querySelectorAll('.table-wrap').forEach(function(w){
+    if(w.scrollWidth > w.clientWidth + 4){
+      var p=document.createElement('div'); p.className='scrollhint';
+      p.textContent='← 옆으로 넘기면 전체가 보인다';
+      w.parentNode.insertBefore(p, w.nextSibling);
+    }
+  });
+})();
+</script>
+</body>
+</html>
