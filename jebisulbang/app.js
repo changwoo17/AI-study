@@ -87,7 +87,7 @@ check(){
  const box=(k,L)=>`<div class="card stack"><div class="row sp"><h2>${k}</h2><span class="chip ${S.chk[k].length===L.length?'g':''}">${S.chk[k].length}/${L.length}</span></div>
  ${L.map((t,i)=>`<button class="chk ${S.chk[k].includes(i)?'on':''}" data-k="${k}" data-i="${i}" aria-pressed="${S.chk[k].includes(i)}"><span class="bx">${S.chk[k].includes(i)?'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5"><path d="M4 12l5 5L20 6"/></svg>':''}</span><span>${t}</span></button>`).join('')}
  <button class="btn ${k==='CLOSE'?'r':''}" data-a="done" data-k="${k}">${k==='OPEN'?'오픈 완료 기록':'클로즈 완료 기록'}</button></div>`;
- return head('01 오픈 · 마감','체크리스트','마지막 3분 확인: 냉장고 · 화기 · 창문 · 화장실 · POS')+
+ return head('01 오픈 · 마감','체크리스트','마지막 3분 확인: 냉장고 · 화기 · 창문 · 화장실 · POS',`<div class="row"><span class="chip ${S.worker?'g':'r'}">${S.worker?esc(S.worker)+' 근무자':'근무자 미입력 · 홈에서 입력'}</span></div>`)+
  `<div class="stack"><div class="cols2">${box('OPEN',OPEN)}${box('CLOSE',CLOSE)}</div>
  <div class="card"><h2>완료 기록</h2><div style="margin-top:8px">${logList(S.logs.filter(l=>/완료/.test(l.kind)).slice(0,10))}</div></div></div>`},
 
