@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>제비술방 매장관리</title>
+<link rel="icon" href="img/logo.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<div class="app">
+  <aside class="side" id="side"></aside>
+  <div class="main">
+    <header class="top">
+      <button class="brand" data-tab="home" aria-label="홈으로"><img class="logo" src="img/logo.png" alt="제비술방 로고" width="52" height="52"><div><b>제비술방</b><small>SWALLOW LIQUOR SHOP · STAFF</small></div></button>
+      <button class="admin-top" data-tab="admin" aria-label="관리자 모드 열기"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.4-3 7.6-7 9-4-1.4-7-4.6-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg><span>관리자 모드</span></button>
+    </header>
+    <main id="view"></main>
+  </div>
+  <nav class="bottom" id="bottom"></nav>
+</div>
+<div id="sheet" class="sheet" hidden></div>
+<div id="toast" class="toast" hidden></div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body></html>
