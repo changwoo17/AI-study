@@ -42,11 +42,29 @@ const FOODS=[['meat','고기 · 구이 · 수육',/수육|돼지|갈비|한우|�
 const BUDGETS=[['u5','5만원 이하',0,50000],['5to10','5~10만원',50001,100000],['o10','10만원 이상',100001,Infinity]];
 const bandOf=k=>BUDGETS.find(b=>b[0]===k);
 const inBand=(price,b)=>price>=b[2]&&price<=b[3];
+/* 술 · 비품 위치 안내 (2026-12-03 사진 기준) */
+const LOCS=[
+ {id:'bar',title:'바 아래 수납장',img:'img/locations/loc-bar.jpg',zones:[
+  {label:'왼쪽 위',items:['홀짝세트']},
+  {label:'오른쪽 위',items:['바이알','양반탈','양초','안동소주']},
+  {label:'오른쪽 아래',items:['양반탈','도자기 박스']}]},
+ {id:'pos',title:'POS · 슬러시 데스크',img:'img/locations/loc-pos.jpg',zones:[
+  {label:'왼쪽 아래 수납',items:['화장지','포장지','방석']},
+  {label:'가운데 왼쪽 서랍',items:['현금','영수증']},
+  {label:'오른쪽 아래 (종이봉투 옆)',items:['포장지']}]},
+ {id:'fridge',title:'냉장고 · 벽면 수납장',img:'img/locations/loc-fridge.jpg',zones:[
+  {label:'왼쪽 위 상부장',items:['부직포','종이컵']},
+  {label:'오른쪽 위 상부장',items:['홀짝세트']},
+  {label:'가운데 냉장고',items:['약주','청주']},
+  {label:'오른쪽 수납장',items:['담요','감열지','과자','컵','모기약']}]}
+];
+const LOC_ITEMS=[...new Set(LOCS.flatMap(l=>l.zones.flatMap(z=>z.items)))];
+const ADMIN_PW='9999';
 
 const S={tab:'home',cat:{type:'전체',taste:null,q:'',stock:'전체'},
  stock:store.get('stock',{}),logs:store.get('logs',[]),events:store.get('events',[]),worker:store.get('worker',''),
  chk:Object.assign({OPEN:[],CLOSE:[]},store.get('chk',{})),
- guide:0,admin:{q:'',stock:'전체'},
+ guide:0,admin:{q:'',stock:'전체'},locq:'',unlocked:false,
  sales:{mode:null,foods:[],tastes:[],budget:null,age:null,gender:'무관',sbudget:null,instock:false,done:false}};
 const stockOf=id=>Number(S.stock[id])||0;
 const stockTotal=()=>PRODUCTS.reduce((s,p)=>s+stockOf(p.id),0);
@@ -68,6 +86,61 @@ function nav(){
  const at=$('.admin-top');if(at)at.classList.toggle('on',S.tab==='admin');
 }
 const head=(e,t,p,extra='')=>`<div class="pg-h"><div><div class="eyebrow">${e}</div><h1>${t}</h1><p>${p}</p></div>${extra}</div>`;
+
+/* ── 술 · 비품 위치 안내 ── */
+function locSection(){
+ const q=S.locq.trim().toLowerCase();
+ const hit=it=>!!q&&it.toLowerCase().includes(q);
+ const zoneHit=z=>!q||z.label.toLowerCase().includes(q)||z.items.some(hit);
+ const locHit=L=>!q||L.title.toLowerCase().includes(q)||L.zones.some(zoneHit);
+ const zonesHtml=L=>`<div class="loc-zones">${L.zones.map(z=>{
+  const zh=zoneHit(z);
+  return `<div class="loc-zone ${q?(zh?'hit':'dim'):''}"><span class="loc-lab">${esc(z.label)}</span><div class="loc-chips">${z.items.map(it=>`<span class="loc-chip ${hit(it)?'on':''}">${esc(it)}</span>`).join('')}</div></div>`;}).join('')}</div>`;
+ return `<div class="card stack locsec" id="locsec">
+  <div class="row sp"><h2>📍 술 · 비품 위치 안내</h2><span class="chip ${q?'t':''}">${q?'검색 중':'3개 구역'}</span></div>
+  <p class="pad">사진을 누르면 크게 볼 수 있어요. 찾는 물건 이름을 치거나 아래 태그를 누르면 해당 구역이 바로 표시됩니다.</p>
+  <input id="locq" type="search" placeholder="찾는 비품 · 술 이름 (예: 양반탈, 종이컵)" value="${esc(S.locq)}" aria-label="비품 위치 검색">
+  <div class="loc-tags">${LOC_ITEMS.map(it=>`<button class="fchip ${q&&it.toLowerCase()===q?'on':''}" data-locq="${esc(it)}">${esc(it)}</button>`).join('')}</div>
+  ${q&&!LOCS.some(locHit)?'<div class="empty">사진에 없는 이름입니다. 다른 이름으로 찾아보세요.</div>':''}
+  <div class="loc-grid">${LOCS.map(L=>{const ok=locHit(L);return `<article class="loc-card ${q?(ok?'hit':'dim'):''}">
+   <div class="row sp loc-hd"><b>${esc(L.title)}</b><span class="sub">${L.zones.length}구역</span></div>
+   <button class="loc-photo" data-locz="${L.id}" aria-label="${esc(L.title)} 사진 크게 보기"><img src="${L.img}" alt="${esc(L.title)} 수납 위치 일러스트" loading="lazy"><span class="loc-zoom">⌕ 크게 보기</span></button>
+   ${zonesHtml(L)}</article>`;}).join('')}</div>
+  <p class="pad">사진은 2026년 12월 3일 기준입니다.</p>
+ </div>`;
+}
+function sheetLoc(id){
+ const L=LOCS.find(x=>x.id===id);if(!L)return;const sh=$('#sheet');sh.hidden=false;
+ sh.innerHTML=`<div class="pn" role="dialog" aria-modal="true" aria-label="${esc(L.title)} 사진"><div class="row sp"><h2>${esc(L.title)}</h2><button class="btn o sm" data-close autofocus>닫기</button></div>
+ <img class="loc-zoomimg" src="${L.img}" alt="${esc(L.title)} 수납 위치 일러스트" style="margin-top:12px">
+ <div class="loc-zones" style="margin-top:14px">${L.zones.map(z=>`<div class="loc-zone"><span class="loc-lab">${esc(z.label)}</span><div class="loc-chips">${z.items.map(it=>`<span class="loc-chip">${esc(it)}</span>`).join('')}</div></div>`).join('')}</div></div>`;
+}
+
+/* ── 관리자 모드 잠금 (4자리 비밀번호) ── */
+function closeLock(){const el=$('#lock');if(el){el.hidden=true;el.innerHTML=''}}
+function lockModal(){
+ const el=$('#lock');if(!el)return;el.hidden=false;
+ el.innerHTML=`<div class="pn lock-pn" role="dialog" aria-modal="true" aria-label="관리자 비밀번호">
+  <div class="row sp"><div><div class="eyebrow">ADMIN</div><h2>관리자 모드</h2></div><button class="btn o sm" data-lk="close">닫기</button></div>
+  <p class="sub" style="margin-top:6px">4자리 비밀번호를 입력하세요.</p>
+  <input id="pwin" class="pwin" type="password" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="" aria-label="관리자 비밀번호 4자리">
+  <p class="lock-msg" id="lockmsg" role="status"></p>
+  <div class="keypad">${[1,2,3,4,5,6,7,8,9].map(n=>`<button data-lk="${n}">${n}</button>`).join('')}<button data-lk="del" aria-label="지우기">⌫</button><button data-lk="0">0</button><button data-lk="ok" class="ok">확인</button></div>
+ </div>`;
+ setTimeout(()=>{const i=$('#pwin');if(i)i.focus()},60);
+}
+function tryPw(){
+ const el=$('#lock'),inp=$('#pwin');if(!el||el.hidden||!inp)return;
+ if(inp.value.trim()===ADMIN_PW){closeLock();S.unlocked=true;S.tab='admin';render();scrollTo(0,0);toast('관리자 모드 열림');return}
+ inp.value='';inp.focus();
+ const m=$('#lockmsg');if(m){m.textContent='비밀번호가 맞지 않습니다. 다시 입력해 주세요.';m.classList.add('bad')}
+ const pn=el.querySelector('.pn');if(pn){pn.classList.remove('shake');void pn.offsetWidth;pn.classList.add('shake')}
+ try{if(navigator.vibrate)navigator.vibrate(60)}catch(e){}
+}
+function askAdmin(){
+ if(S.unlocked){S.tab='admin';render();scrollTo(0,0);return}
+ lockModal();
+}
 function toast(m){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>t.hidden=true,3200)}
 function addLog(kind,name,note=''){S.logs.unshift({at:new Date().toISOString(),kind,name,note});S.logs=S.logs.slice(0,500);store.set('logs',S.logs)}
 const logTxt=l=>`${stamp(new Date(l.at))}`;
@@ -89,20 +162,20 @@ check(){
  <button class="btn ${k==='CLOSE'?'r':''}" data-a="done" data-k="${k}">${k==='OPEN'?'오픈 완료 기록':'클로즈 완료 기록'}</button></div>`;
  return head('01 오픈 · 마감','체크리스트','마지막 3분 확인: 냉장고 · 화기 · 창문 · 화장실 · POS',`<div class="row"><span class="chip ${S.worker?'g':'r'}">${S.worker?esc(S.worker)+' 근무자':'근무자 미입력 · 홈에서 입력'}</span></div>`)+
  `<div class="stack"><div class="cols2">${box('OPEN',OPEN)}${box('CLOSE',CLOSE)}</div>
- <div class="card"><h2>완료 기록</h2><div style="margin-top:8px">${logList(S.logs.filter(l=>/완료/.test(l.kind)).slice(0,10))}</div></div></div>`},
+ <div class="card"><h2>완료 기록</h2><div style="margin-top:8px">${logList(S.logs.filter(l=>/완료/.test(l.kind)).slice(0,10))}</div></div>${locSection()}</div>`},
 
 pos(){
  const step=(arr)=>`<div class="step">${arr.map((s,i)=>`${i?'<span class="ar">→</span>':''}<span class="s">${s}</span>`).join('')}</div>`;
- return head('02 메뉴 · POS','메뉴 · POS','POS 사용법과 메뉴 제조 기준')+`<div class="stack">
+ return `<div class="poscreen"><button class="pos-hot" data-hot="admin" aria-label="관리자 모드 (왼쪽 윗부분 두 번 클릭)"></button>`+head('02 메뉴 · POS','메뉴 · POS','POS 사용법과 메뉴 제조 기준')+`<div class="stack">
  <div class="grid g3">
  <div class="card"><span class="chip g">POS</span><h2 style="margin:8px 0">POS 작동법</h2>${step(['전원 켜기','화면의 매장 아이콘 클릭'])}</div>
- <div class="card"><span class="chip t">관리자</span><h2 style="margin:8px 0">관리자모드</h2><div class="step"><span class="s">화면 왼쪽 윗부분 두 번 클릭</span></div></div>
+ <div class="card"><span class="chip t">관리자</span><h2 style="margin:8px 0">관리자모드</h2><div class="step"><span class="s">왼쪽 위 두 번 클릭</span></div><p class="sub" style="margin-top:8px">비밀번호 입력 후 관리자 모드</p></div>
  <div class="card"><span class="chip r">환불</span><h2 style="margin:8px 0">환불 · 반품</h2>${step(['관리자 모드','영수증 조회','결제건 확인','환불/반품'])}</div></div>
  <div class="tip warn"><h3>현금 결제도 POS 입력</h3><p>고객 현금 결제도 반드시 POS에 입력해 장부와 실제 잔액이 맞도록 합니다.</p></div>
  <div class="grid g3">
  <div class="card"><span class="chip t">어묵</span><h2 style="margin:8px 0">어묵 육수</h2><p>물 10L + 오뎅다시 250ml + 채소액 50ml</p><p class="sub" style="margin-top:8px">60℃ 유지 · 추가 어묵 3~4분</p></div>
- <div class="card"><span class="chip g">하이볼</span><h2 style="margin:8px 0">하이볼</h2><p>주류 30ml + 탄산수 또는 토닉워터</p><p class="sub" style="margin-top:8px">얼음과 탄산 비율을 일정하게 유지합니다.</p></div>
- <div class="card"><span class="chip r">잔술</span><h2 style="margin:8px 0">잔술</h2><p>한 잔 30ml 제공</p><p class="sub" style="margin-top:8px">HOT 잔술은 100ml 기준으로 가열합니다.</p></div></div></div>`},
+ <div class="card"><span class="chip g">하이볼</span><h2 style="margin:8px 0">하이볼</h2><p>주류 30ml + 건레몬 + 토닉</p><p class="sub" style="margin-top:8px">얼음과 탄산 비율을 일정하게 유지합니다.</p></div>
+ <div class="card"><span class="chip r">잔술</span><h2 style="margin:8px 0">잔술</h2><p>한 잔 30ml 제공</p><p class="sub" style="margin-top:8px">HOT 잔술은 100ml 기준으로 가열합니다.</p></div></div></div></div>`},
 
 guide(){
  const tips=[
@@ -175,7 +248,7 @@ admin(){
  const list=PRODUCTS.filter(p=>(!a.q||(p.name+p.cat).includes(a.q))&&(a.stock==='전체'||(a.stock==='품절'?stockOf(p.id)===0:stockOf(p.id)>0)));
  const tableHtml=PRODUCTS.length?`<div class="scrollx"><table class="inv"><thead><tr><th>술 이름</th><th>카테고리</th><th>도수/용량</th><th class="r-al">가격</th><th class="r-al">재고</th><th>상태</th><th class="c-al">수량</th></tr></thead><tbody>
  ${list.map(p=>{const q=stockOf(p.id);return `<tr class="${q===0?'out':''}"><td><button class="named" data-p="${p.id}">${esc(p.name)}</button></td><td><span class="chip">${p.cat}</span></td><td class="sub">${p.abv}도 · ${p.vol}ml</td><td class="r-al">${won(p.price)}</td><td class="r-al num">${q}</td><td>${q>0?'<span class="chip g">보유</span>':'<span class="chip r">품절</span>'}</td><td><span class="qty sm"><button data-q="${p.id}" data-d="-1" aria-label="${esc(label(p))} 수량 감소">−</button><input class="n" type="number" min="0" inputmode="numeric" data-qi="${p.id}" value="${q}" aria-label="수량 직접 입력"><button data-q="${p.id}" data-d="1" aria-label="${esc(label(p))} 수량 증가">+</button></span></td></tr>`}).join('')||'<tr><td colspan="7"><div class="empty">조건에 맞는 술이 없습니다.</div></td></tr>'}</tbody></table></div>`:'';
- return head('관리자 모드','관리자 모드','근무 기록과 전체 재고를 한눈에 확인합니다.')+`<div class="stack">
+ return head('관리자 모드','관리자 모드','근무 기록과 전체 재고를 한눈에 확인합니다.',`<div class="row"><button class="btn o sm" data-a="lock">🔒 상금</button></div>`)+`<div class="stack">
  <div class="grid g3 tiles">
   <div class="card tile"><span class="sub">총 재고</span><div class="big">${total}<small style="font-size:15px">병</small></div></div>
   <div class="card tile"><span class="sub">보유 품목</span><div class="big">${holds}<small style="font-size:15px"> / ${PRODUCTS.length}종</small></div></div>
@@ -239,18 +312,33 @@ function sheetProduct(id){
 }
 
 /* events */
+/* 관리자 모드 진입은 4자리 비밀번호를 거진다 */
 document.addEventListener('click',e=>{
- const t=e.target.closest('[data-tab],[data-k][data-i],[data-a],[data-type],[data-taste],[data-stockf],[data-astock],[data-p],[data-g],[data-q],[data-close],[data-s],[data-evt],[data-evd]');
+ const b=e.target.closest('#lock [data-lk]');
+ if(b){const k=b.dataset.lk,inp=$('#pwin');
+  if(k==='close'){closeLock();return}
+  if(k==='del'){if(inp){inp.value=inp.value.slice(0,-1);inp.focus()}return}
+  if(k==='ok'){tryPw();return}
+  if(inp&&inp.value.length<4){inp.value+=k;inp.focus();if(inp.value.length===4)setTimeout(tryPw,200)}
+  return}
+ if(e.target.id==='lock')closeLock();
+});
+let hotT=0;
+document.addEventListener('click',e=>{
+ const t=e.target.closest('[data-tab],[data-k][data-i],[data-a],[data-type],[data-taste],[data-stockf],[data-astock],[data-p],[data-g],[data-q],[data-close],[data-s],[data-evt],[data-evd],[data-hot],[data-locz],[data-locq]');
  if(!t){if(e.target.id==='sheet'){$('#sheet').hidden=true}return}
  const d=t.dataset;let keepScroll=false;
  if('close' in d){$('#sheet').hidden=true;return}
- if(d.tab){S.tab=d.tab;$('#sheet').hidden=true;scrollTo(0,0)}
+ if('hot' in d){const now=Date.now();if(now-hotT<650){hotT=0;e.preventDefault();askAdmin()}else hotT=now;return}
+ if(d.tab){if(d.tab==='admin'&&!S.unlocked){askAdmin();return}S.tab=d.tab;$('#sheet').hidden=true;scrollTo(0,0)}
  else if(d.k&&d.i!==undefined){const a=S.chk[d.k],i=+d.i;a.includes(i)?a.splice(a.indexOf(i),1):a.push(i);store.set('chk',S.chk);keepScroll=true}
  else if(d.type){S.cat.type=d.type;keepScroll=true}
  else if(d.taste){S.cat.taste=S.cat.taste===d.taste?null:d.taste;keepScroll=true}
  else if(d.stockf){S.cat.stock=d.stockf;keepScroll=true}
  else if(d.astock){S.admin.stock=d.astock;keepScroll=true}
  else if(d.p){sheetProduct(d.p);return}
+ else if(d.locz){sheetLoc(d.locz);return}
+ else if(d.locq!==undefined){S.locq=S.locq===d.locq?'':d.locq;keepScroll=true}
  else if(d.g!==undefined){S.guide=S.guide===+d.g+1?+d.g:+d.g+1;keepScroll=true}
  else if(d.q){const id=d.q;S.stock[id]=Math.max(0,stockOf(id)+ +d.d);store.set('stock',S.stock);keepScroll=true;if(!$('#sheet').hidden){sheetProduct(id)}}
  else if(d.s){const s=S.sales,k=d.s,v=d.v;keepScroll=true;
@@ -264,6 +352,7 @@ document.addEventListener('click',e=>{
  else if(d.a){const a=d.a;keepScroll=true;
   if(a==='open'){const w=$('#worker');const n=w.value.trim();if(!n){w.focus();toast('근무자 이름을 먼저 입력해 주세요');return}S.worker=n;store.set('worker',n);addLog('오픈 시작',n);toast(`${n} · ${stamp()} 저장됨`)}
   if(a==='done'){const k=d.k,L=k==='OPEN'?OPEN:CLOSE,miss=L.length-S.chk[k].length;addLog(k==='OPEN'?'오픈 완료':'클로즈 완료',S.worker,miss?`미확인 ${miss}개`:'전체 확인');S.chk[k]=[];store.set('chk',S.chk);toast(`${k==='OPEN'?'오픈':'클로즈'} 완료 · ${stamp()} 기록됨`)}
+  if(a==='lock'){S.unlocked=false;S.tab='home';toast('관리자 모드를 상갔습니다')}
   if(a==='recommend'){S.sales.res=recommend();S.sales.done=true}
   if(a==='logreset'){if(!S.logs.length){toast('지울 기록이 없습니다');return}if(!confirm(`근무 기록 ${S.logs.length}건을 모두 지울까요?\n지운 기록은 되돌릴 수 없습니다.`))return;S.logs=[];store.set('logs',[]);toast('근무 기록을 초기화했습니다')}
   if(a==='addev'){const title=$('#evt').value.trim(),type=$('#evy').value,val=$('#evv').value;if(!title){toast('이벤트 이름을 입력해 주세요');return}if(type!=='note'&&!(+val>0)){toast('할인 값을 입력해 주세요');return}
@@ -272,10 +361,12 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('input',e=>{
  if(e.target.id==='q'){S.cat.q=e.target.value.trim();const pos=e.target.selectionStart,y=scrollY;render();const q=$('#q');q.focus();q.setSelectionRange(pos,pos);scrollTo(0,y)}
+ if(e.target.id==='locq'){S.locq=e.target.value;const pos=e.target.selectionStart,y=scrollY;render();const q=$('#locq');if(q){q.focus();q.setSelectionRange(pos,pos)}scrollTo(0,y)}
+ if(e.target.id==='pwin'){const v=e.target.value.replace(/\D/g,'').slice(0,4);e.target.value=v;if(v.length===4)setTimeout(tryPw,200)}
  if(e.target.id==='aq'){S.admin.q=e.target.value.trim();const pos=e.target.selectionStart,y=scrollY;render();const q=$('#aq');q.focus();q.setSelectionRange(pos,pos);scrollTo(0,y)}
  if(e.target.id==='worker'){S.worker=e.target.value}
 });
 document.addEventListener('change',e=>{const qi=e.target.dataset&&e.target.dataset.qi;if(qi){S.stock[qi]=Math.max(0,Math.round(+e.target.value)||0);store.set('stock',S.stock);const y=scrollY,open=!$('#sheet').hidden;render();if(open)sheetProduct(qi);scrollTo(0,y);return}if(e.target.dataset&&e.target.dataset.s==='instock'){S.sales.instock=e.target.checked}});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#sheet').hidden=true});
-function render(){nav();$('#view').innerHTML=V[S.tab]()}
+document.addEventListener('keydown',e=>{if(e.target&&e.target.id==='pwin'&&e.key==='Enter'){e.preventDefault();tryPw();return}if(e.key==='Escape'){const lk=$('#lock');if(lk&&!lk.hidden){closeLock();return}$('#sheet').hidden=true}});
+function render(){if(S.tab==='admin'&&!S.unlocked)S.tab='home';nav();$('#view').innerHTML=V[S.tab]()}
 render();
