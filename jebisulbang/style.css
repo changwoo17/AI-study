@@ -181,10 +181,11 @@ table.inv tr.out td.num{color:var(--brick)}
  /* 재고 일람: 폰에서는 이름·카테고리·재고·상태·수량만 보이게 */
  table.inv{min-width:0}
  table.inv th:nth-child(3),table.inv td:nth-child(3),table.inv th:nth-child(4),table.inv td:nth-child(4){display:none}
- table.inv th,table.inv td{padding:8px 5px;font-size:12.5px}
- table.inv .qty.sm button{width:24px;height:24px;font-size:15px}
- table.inv .qty.sm .n{min-width:22px;font-size:13px}
- table.inv .qty.sm{padding:2px}
+ table.inv th,table.inv td{padding:7px 3px;font-size:12px}
+ table.inv .chip{font-size:10.5px;padding:3px 7px}
+ table.inv .qty.sm button{width:21px;height:21px;font-size:14px}
+ table.inv .qty.sm .n{min-width:18px;font-size:12px;padding:2px 0}
+ table.inv .qty.sm{padding:2px;gap:0}
 }
 @media(min-width:900px){.grid.g4.pg{grid-template-columns:repeat(4,1fr)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
