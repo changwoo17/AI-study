@@ -248,7 +248,7 @@ admin(){
  const list=PRODUCTS.filter(p=>(!a.q||(p.name+p.cat).includes(a.q))&&(a.stock==='전체'||(a.stock==='품절'?stockOf(p.id)===0:stockOf(p.id)>0)));
  const tableHtml=PRODUCTS.length?`<div class="scrollx"><table class="inv"><thead><tr><th>술 이름</th><th>카테고리</th><th>도수/용량</th><th class="r-al">가격</th><th class="r-al">재고</th><th>상태</th><th class="c-al">수량</th></tr></thead><tbody>
  ${list.map(p=>{const q=stockOf(p.id);return `<tr class="${q===0?'out':''}"><td><button class="named" data-p="${p.id}">${esc(p.name)}</button></td><td><span class="chip">${p.cat}</span></td><td class="sub">${p.abv}도 · ${p.vol}ml</td><td class="r-al">${won(p.price)}</td><td class="r-al num">${q}</td><td>${q>0?'<span class="chip g">보유</span>':'<span class="chip r">품절</span>'}</td><td><span class="qty sm"><button data-q="${p.id}" data-d="-1" aria-label="${esc(label(p))} 수량 감소">−</button><input class="n" type="number" min="0" inputmode="numeric" data-qi="${p.id}" value="${q}" aria-label="수량 직접 입력"><button data-q="${p.id}" data-d="1" aria-label="${esc(label(p))} 수량 증가">+</button></span></td></tr>`}).join('')||'<tr><td colspan="7"><div class="empty">조건에 맞는 술이 없습니다.</div></td></tr>'}</tbody></table></div>`:'';
- return head('관리자 모드','관리자 모드','근무 기록과 전체 재고를 한눈에 확인합니다.',`<div class="row"><button class="btn o sm" data-a="lock">🔒 상금</button></div>`)+`<div class="stack">
+ return head('관리자 모드','관리자 모드','근무 기록과 전체 재고를 한눈에 확인합니다.',`<div class="row"><button class="btn o sm" data-a="lock">🔒 잠금</button></div>`)+`<div class="stack">
  <div class="grid g3 tiles">
   <div class="card tile"><span class="sub">총 재고</span><div class="big">${total}<small style="font-size:15px">병</small></div></div>
   <div class="card tile"><span class="sub">보유 품목</span><div class="big">${holds}<small style="font-size:15px"> / ${PRODUCTS.length}종</small></div></div>
@@ -352,7 +352,7 @@ document.addEventListener('click',e=>{
  else if(d.a){const a=d.a;keepScroll=true;
   if(a==='open'){const w=$('#worker');const n=w.value.trim();if(!n){w.focus();toast('근무자 이름을 먼저 입력해 주세요');return}S.worker=n;store.set('worker',n);addLog('오픈 시작',n);toast(`${n} · ${stamp()} 저장됨`)}
   if(a==='done'){const k=d.k,L=k==='OPEN'?OPEN:CLOSE,miss=L.length-S.chk[k].length;addLog(k==='OPEN'?'오픈 완료':'클로즈 완료',S.worker,miss?`미확인 ${miss}개`:'전체 확인');S.chk[k]=[];store.set('chk',S.chk);toast(`${k==='OPEN'?'오픈':'클로즈'} 완료 · ${stamp()} 기록됨`)}
-  if(a==='lock'){S.unlocked=false;S.tab='home';toast('관리자 모드를 상갔습니다')}
+  if(a==='lock'){S.unlocked=false;S.tab='home';toast('관리자 모드를 잠갔습니다')}
   if(a==='recommend'){S.sales.res=recommend();S.sales.done=true}
   if(a==='logreset'){if(!S.logs.length){toast('지울 기록이 없습니다');return}if(!confirm(`근무 기록 ${S.logs.length}건을 모두 지울까요?\n지운 기록은 되돌릴 수 없습니다.`))return;S.logs=[];store.set('logs',[]);toast('근무 기록을 초기화했습니다')}
   if(a==='addev'){const title=$('#evt').value.trim(),type=$('#evy').value,val=$('#evv').value;if(!title){toast('이벤트 이름을 입력해 주세요');return}if(type!=='note'&&!(+val>0)){toast('할인 값을 입력해 주세요');return}
