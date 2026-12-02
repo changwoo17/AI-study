@@ -119,7 +119,7 @@ function sheetLoc(id){
 /* ── 관리자 모드 잠금 (4자리 비밀번호) ── */
 function closeLock(){const el=$('#lock');if(el){el.hidden=true;el.innerHTML=''}}
 function lockModal(){
- const el=$('#lock');if(!el)return;el.hidden=false;
+ let el=$('#lock');if(!el){el=document.createElement('div');el.id='lock';el.className='sheet';el.hidden=true;document.body.appendChild(el)}el.hidden=false;
  el.innerHTML=`<div class="pn lock-pn" role="dialog" aria-modal="true" aria-label="관리자 비밀번호">
   <div class="row sp"><div><div class="eyebrow">ADMIN</div><h2>관리자 모드</h2></div><button class="btn o sm" data-lk="close">닫기</button></div>
   <p class="sub" style="margin-top:6px">4자리 비밀번호를 입력하세요.</p>
