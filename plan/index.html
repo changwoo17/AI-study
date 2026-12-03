@@ -1,0 +1,1619 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2년 계획 · 서창우</title>
+<meta name="description" content="2026년 12월부터 2028년 11월까지 — 매장을 정리하고 '술에 관련된 사람'으로 서는 2년 계획. 목표·책·유튜브 소재를 한 곳에 모으고 고칠 수 있는 수첩.">
+<meta name="theme-color" content="#FAF6F0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23FAF6F0'/%3E%3Ccircle cx='32' cy='32' r='19' fill='none' stroke='%23B86E2A' stroke-width='2.5'/%3E%3Ccircle cx='32' cy='32' r='11' fill='none' stroke='%233E5641' stroke-width='2.5'/%3E%3Ccircle cx='32' cy='32' r='3.5' fill='%23B86E2A'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FAF6F0;
+    --card:#FFFFFF;
+    --ink:#231F20;
+    --ink-soft:#57504B;
+    --ink-faint:#8C837B;
+    --amber:#B86E2A;
+    --amber-deep:#98551C;
+    --amber-soft:#F3E2CE;
+    --amber-line:#E7C9A6;
+    --green:#3E5641;
+    --green-deep:#31452F;
+    --green-soft:#E9EFE7;
+    --green-line:#CBD8C7;
+    --line:#EADFCF;
+    --line-soft:#F1E9DD;
+    --danger:#A83A2B;
+    --danger-soft:#F8E6E2;
+    --serif:'Noto Serif KR','Nanum Myeongjo',Georgia,serif;
+    --sans:'Noto Sans KR',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+    --radius:16px;
+    --shadow:0 1px 2px rgba(35,31,32,.04),0 10px 28px rgba(35,31,32,.05);
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:var(--sans);font-size:15.5px;line-height:1.66;
+    overflow-x:hidden;-webkit-font-smoothing:antialiased;
+  }
+  body.modal-open{overflow:hidden}
+  h1,h2,h3,h4{margin:0;font-family:var(--serif);line-height:1.42;letter-spacing:-.01em}
+  p{margin:0}
+  ul,ol{margin:0;padding:0;list-style:none}
+  button{font-family:inherit;font-size:inherit;color:inherit;cursor:pointer;border:0;background:none}
+  input,textarea,select{font-family:inherit;font-size:inherit;color:inherit}
+  a{color:var(--amber);text-decoration:none}
+  ::selection{background:#F1D9BC}
+  :focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+
+  /* ---------- 상단 ---------- */
+  .top{position:sticky;top:0;z-index:40;background:rgba(250,246,240,.95);backdrop-filter:saturate(150%) blur(12px);border-bottom:1px solid var(--line)}
+  .topbar{max-width:920px;margin:0 auto;padding:10px 16px 8px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .brand{display:flex;align-items:center;gap:10px;min-width:0}
+  .brand-mark{width:38px;height:38px;flex:none;border-radius:12px;display:grid;place-items:center;font-size:19px;background:linear-gradient(150deg,#F5E7D4,#EBD6B8);border:1px solid #E4D0B3}
+  .brand-title{font-family:var(--serif);font-weight:700;font-size:17px;letter-spacing:.01em;white-space:nowrap}
+  .brand-sub{font-size:11px;color:var(--ink-faint);letter-spacing:.03em;white-space:nowrap}
+  .top-actions{display:flex;align-items:center;gap:6px;flex:none}
+  .save-pill{font-size:11px;color:var(--green);background:var(--green-soft);border:1px solid var(--green-line);border-radius:999px;padding:4px 9px;white-space:nowrap;transition:background .25s,color .25s}
+  .save-pill.flash{background:#D7E5D4;color:var(--green-deep)}
+  @media(max-width:560px){ .save-pill{display:none} }
+  .icon-btn{display:flex;align-items:center;gap:5px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:7px 10px;font-size:13px;color:var(--ink-soft);transition:border-color .2s}
+  .icon-btn:hover{border-color:var(--amber-line)}
+  .icon-btn .lbl{display:none}
+  @media(min-width:760px){ .icon-btn .lbl{display:inline} }
+  .tabs{max-width:920px;margin:0 auto;padding:0 16px 10px;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+  .tab{display:flex;align-items:center;justify-content:center;gap:6px;padding:9px 4px;border-radius:11px;border:1px solid transparent;font-size:13.5px;font-weight:500;color:var(--ink-soft);white-space:nowrap;overflow:hidden;transition:background .2s,color .2s}
+  .tab .t-short{display:none}
+  @media(max-width:600px){ .tab .t-long{display:none} .tab .t-short{display:inline} }
+  .tab.active{background:var(--green);color:#F7F3EA;box-shadow:0 2px 10px rgba(62,86,65,.22)}
+  .tab:not(.active){background:rgba(255,255,255,.66);border-color:var(--line-soft)}
+  .tab:not(.active):hover{background:#F5EDE0;border-color:var(--line)}
+
+  /* ---------- 본문 ---------- */
+  .wrap{max-width:920px;margin:0 auto;padding:16px 16px 90px}
+  .panel{display:none}
+  .panel.active{display:block;animation:fade .25s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 18px 20px;margin:0 0 14px;box-shadow:var(--shadow);scroll-margin-top:118px;min-width:0}
+  @media(min-width:640px){ .card{padding:22px 24px 24px} }
+  .card.flash{animation:flash 1.6s ease}
+  @keyframes flash{0%,100%{box-shadow:var(--shadow)}12%,60%{box-shadow:0 0 0 3px rgba(184,110,42,.35),var(--shadow)}}
+  .card-title{font-size:19px;font-weight:700;display:flex;align-items:center;gap:8px}
+  @media(min-width:640px){ .card-title{font-size:21px} }
+  .card-sub{margin-top:6px;color:var(--ink-soft);font-size:14px}
+  .kicker{font-size:11.5px;letter-spacing:.16em;color:var(--amber);font-weight:700}
+  .row-between{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+
+  /* hero */
+  .hero{background:linear-gradient(180deg,#FFFDF9,#FFF9F0);border-color:var(--amber-line)}
+  .goal-line{
+    margin:8px 0 0;padding:0 0 0 14px;border-left:3px solid var(--amber);
+    font-family:var(--serif);font-size:20px;line-height:1.5;font-weight:600;color:var(--ink);
+    letter-spacing:-.01em;word-break:keep-all;
+  }
+  @media(min-width:640px){ .goal-line{font-size:24px} }
+  .lede{margin-top:14px;color:var(--ink-soft);font-size:14.5px;word-break:keep-all}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
+  .stat{background:#FBF4EA;border:1px solid var(--line);border-radius:12px;padding:9px 8px;text-align:center;min-width:0}
+  .stat b{display:block;font-family:var(--serif);font-size:16px;color:var(--amber-deep);line-height:1.3}
+  .stat span{display:block;font-size:11px;color:var(--ink-faint);margin-top:2px}
+
+  /* 세 축 */
+  .grid-3{display:grid;grid-template-columns:1fr;gap:10px;margin-top:14px}
+  @media(min-width:720px){ .grid-3{grid-template-columns:repeat(3,1fr)} }
+  .axis{background:#FCF8F2;border:1px solid var(--line-soft);border-radius:12px;padding:14px}
+  .axis h3{font-size:15.5px;margin-bottom:6px;display:flex;gap:6px;align-items:baseline;color:var(--green-deep)}
+  .axis .no{color:var(--amber);font-family:var(--serif)}
+  .axis p{font-size:13.5px;color:var(--ink-soft);word-break:keep-all}
+
+  .cycle{margin-top:18px;padding-left:4px}
+  .cycle-step{position:relative;display:flex;align-items:baseline;gap:10px;padding:0 0 14px 30px;font-size:14px}
+  .cycle-step::before{content:'';position:absolute;left:9px;top:16px;bottom:0;width:2px;background:linear-gradient(180deg,var(--amber-line),var(--line))}
+  .cycle-step:last-of-type{padding-bottom:6px}
+  .cycle-step:last-of-type::before{display:none}
+  .cs-no{position:absolute;left:0;top:0;width:20px;height:20px;border-radius:50%;background:var(--amber-soft);border:1px solid var(--amber-line);color:var(--amber-deep);font-size:11px;font-weight:700;display:grid;place-items:center}
+  .cycle-step b{font-weight:700;font-size:14px}
+  .cycle-step em{font-style:normal;color:var(--ink-faint);font-size:12.5px}
+  .cycle-back{margin:6px 0 0 30px;font-size:12.5px;color:var(--green-deep);background:var(--green-soft);border:1px solid var(--green-line);border-radius:10px;padding:9px 12px;word-break:keep-all}
+
+  .note{margin-top:14px;font-size:13px;color:var(--ink-soft);background:#FBF6EE;border:1px dashed var(--line);border-radius:10px;padding:10px 12px;word-break:keep-all}
+  .ask{margin-top:10px;font-size:13px;color:var(--amber-deep);background:var(--amber-soft);border-radius:10px;padding:10px 12px;word-break:keep-all}
+  .ask span{display:inline-block;font-weight:700;margin-right:6px}
+  .warn{margin-top:10px;font-size:13px;color:#7A4A1E;background:#FBEDDD;border:1px solid #EFD3B2;border-radius:10px;padding:10px 12px;word-break:keep-all}
+
+  /* 로드맵 */
+  .stage{position:relative;border:1px solid var(--line);border-radius:14px;padding:15px 14px 14px;margin-top:12px;background:#FFFDFA}
+  .stage-head{display:flex;align-items:flex-start;gap:10px}
+  .stage-no{flex:none;width:26px;height:26px;border-radius:9px;background:var(--green);color:#F6F2E8;display:grid;place-items:center;font-size:13px;font-weight:700;font-family:var(--serif)}
+  .stage-head > div{flex:1;min-width:0}
+  .stage-period{font-size:11.5px;color:var(--amber);letter-spacing:.03em;font-weight:500}
+  .stage-title{font-size:16px;margin-top:1px;word-break:keep-all}
+  .stage-count{flex:none;font-size:11.5px;color:var(--green-deep);background:var(--green-soft);border:1px solid var(--green-line);border-radius:999px;padding:2px 8px;font-weight:700}
+  .task-list{margin-top:12px;display:grid;gap:6px}
+  .task-list li{display:grid;grid-template-columns:74px 1fr;gap:8px;font-size:13.5px;align-items:start}
+  .task-list b{color:var(--ink);font-weight:700;font-size:12.5px;padding-top:1px}
+  .task-list span{color:var(--ink-soft);word-break:keep-all}
+  @media(max-width:420px){ .task-list li{grid-template-columns:1fr;gap:1px} }
+  .cp-block{margin-top:14px;border-top:1px dashed var(--line);padding-top:12px}
+  .cp-label{font-size:11.5px;color:var(--ink-faint);letter-spacing:.04em;margin-bottom:7px}
+  .cp{display:flex;align-items:flex-start;gap:9px;width:100%;text-align:left;padding:7px 9px;border-radius:9px;font-size:13.5px;color:var(--ink-soft);line-height:1.5;transition:background .15s}
+  .cp:hover{background:#FAF4EA}
+  .cp .box{flex:none;width:18px;height:18px;margin-top:1px;border-radius:5px;border:1.5px solid #CFC3B2;background:#fff;display:grid;place-items:center;font-size:11px;color:#fff;line-height:1}
+  .cp.on{color:var(--green-deep)}
+  .cp.on .box{background:var(--green);border-color:var(--green)}
+  .cp.on span:last-child{text-decoration:line-through;text-decoration-color:rgba(62,86,65,.35)}
+  .cp:active{transform:scale(.995)}
+
+  /* 매장 정리 기준 */
+  .crit{margin-top:12px;display:grid;gap:8px}
+  .crit li{background:#FCF8F2;border:1px solid var(--line-soft);border-left:3px solid var(--amber);border-radius:10px;padding:10px 12px}
+  .crit b{display:block;font-size:14px;word-break:keep-all}
+  .crit span{display:block;font-size:12.5px;color:var(--ink-faint);margin-top:3px}
+
+  /* 정할 것 */
+  .decision{border:1px solid var(--line-soft);border-radius:12px;padding:13px 13px 11px;margin-top:10px;background:#FFFDFA}
+  .dec-top{display:flex;align-items:flex-start;gap:8px;flex-wrap:wrap}
+  .dec-no{flex:none;width:20px;height:20px;border-radius:50%;background:var(--amber-soft);color:var(--amber-deep);font-size:11px;font-weight:700;display:grid;place-items:center;margin-top:2px}
+  .dec-title{flex:1;min-width:0;font-size:15px;word-break:keep-all}
+  .dec-when{flex:none;font-size:11px;color:var(--ink-faint);background:#F6F0E6;border-radius:999px;padding:2px 8px;margin-top:2px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font-size:12.5px;color:var(--ink-soft);transition:.15s;max-width:100%}
+  .chip:hover{border-color:var(--amber-line)}
+  .chip.on{background:var(--green);border-color:var(--green);color:#F7F3EA;font-weight:500}
+  .memo, .input{
+    width:100%;margin-top:9px;border:1px solid var(--line);background:#fff;border-radius:10px;
+    padding:9px 11px;font-size:13px;line-height:1.55;resize:none;color:var(--ink);
+    transition:border-color .15s;
+  }
+  .memo::placeholder,.input::placeholder{color:#B3A79A}
+  .memo:focus,.input:focus{border-color:var(--amber);outline:none}
+  .count-badge{font-size:12px;color:var(--green-deep);background:var(--green-soft);border:1px solid var(--green-line);border-radius:999px;padding:3px 10px;font-weight:700;white-space:nowrap}
+
+  /* 목록·아이템 */
+  .list-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:16px;flex-wrap:wrap}
+  .filters{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
+  .fchip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 10px;font-size:12px;color:var(--ink-soft)}
+  .fchip.on{background:var(--amber-soft);border-color:var(--amber-line);color:var(--amber-deep);font-weight:700}
+  .item{border:1px solid var(--line-soft);border-radius:12px;padding:13px 13px 12px;margin-top:9px;background:#fff;scroll-margin-top:118px}
+  .item.flash{animation:flash 1.6s ease}
+  .item-head{display:flex;align-items:flex-start;gap:8px}
+  .item-title{font-size:15px;font-weight:700;flex:1;min-width:0;word-break:keep-all;overflow-wrap:break-word}
+  .item-tools{display:flex;gap:4px;flex:none}
+  .item-badges{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
+  .mini-btn{font-size:11.5px;color:var(--ink-faint);border:1px solid var(--line);border-radius:8px;padding:3px 8px;background:#fff;white-space:nowrap}
+  .mini-btn:hover{color:var(--ink);border-color:var(--amber-line)}
+  .mini-btn.danger{color:var(--danger);border-color:#E7C0B8;background:var(--danger-soft)}
+  .item-body{margin-top:7px;font-size:13.5px;color:var(--ink-soft);white-space:pre-wrap;word-break:keep-all}
+  .item-memo{margin-top:8px;font-size:12.5px;color:var(--amber-deep);background:#FBF3E7;border-radius:8px;padding:7px 10px;white-space:pre-wrap;word-break:keep-all}
+  .badge{flex:none;font-size:10.5px;letter-spacing:.02em;border-radius:6px;padding:2px 7px;background:var(--amber-soft);color:var(--amber-deep);font-weight:700;white-space:nowrap}
+  .badge.soft{background:#F3EEE6;color:var(--ink-faint);font-weight:500}
+  .badge.st-아이디어{background:#F1EDE6;color:#6E665D}
+  .badge.st-대본{background:#F6EBD9;color:#8A5A22}
+  .badge.st-촬영{background:#F3E0C8;color:#93501A}
+  .badge.st-완료{background:var(--green-soft);color:var(--green-deep)}
+  .empty{font-size:13px;color:var(--ink-faint);padding:14px 4px 4px}
+
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 14px;font-size:13.5px;color:var(--ink-soft);transition:.15s}
+  .btn:hover{border-color:var(--amber-line)}
+  .btn.primary{background:var(--amber);border-color:var(--amber);color:#fff;font-weight:700}
+  .btn.primary:hover{background:var(--amber-deep)}
+  .btn.green{background:var(--green);border-color:var(--green);color:#F7F3EA;font-weight:700}
+  .btn.danger{background:var(--danger);border-color:var(--danger);color:#fff;font-weight:700}
+  .btn.sm{padding:6px 11px;font-size:12.5px}
+  .btn:disabled{opacity:.45;cursor:default}
+  .edit-form{border:1px solid var(--amber-line);background:#FFFCF6;border-radius:12px;padding:14px;margin-top:10px}
+  .fl{display:block;font-size:12px;color:var(--ink-faint);margin-bottom:10px}
+  .fl .input,.fl .memo{margin-top:4px;font-size:13.5px}
+  .fl select.input{appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%238C837B' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 11px center;padding-right:30px}
+  .form-actions{display:flex;gap:7px;justify-content:flex-end;flex-wrap:wrap}
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  @media(max-width:520px){ .form-grid{grid-template-columns:1fr} }
+
+  /* 표 대신 쓰는 행 */
+  .rows{margin-top:12px;display:grid;gap:1px;background:var(--line-soft);border:1px solid var(--line-soft);border-radius:12px;overflow:hidden}
+  .row{display:grid;grid-template-columns:96px 1fr;gap:10px;background:#fff;padding:10px 12px;font-size:13.5px}
+  .row > b{font-size:12.5px;color:var(--amber-deep);font-weight:700;padding-top:1px}
+  .row span{word-break:keep-all}
+  .row > b{word-break:keep-all}
+  .row .r-sub{display:block;color:var(--ink-faint);font-size:12px;margin-top:2px}
+  .rows.wide .row{grid-template-columns:150px 1fr}
+  @media(max-width:600px){ .rows.wide .row{grid-template-columns:1fr} }
+  @media(max-width:460px){ .row{grid-template-columns:1fr;gap:2px} }
+
+  .two-col{display:grid;grid-template-columns:1fr;gap:10px;margin-top:12px}
+  @media(min-width:680px){ .two-col{grid-template-columns:1fr 1fr} }
+  .box{background:#FCF8F2;border:1px solid var(--line-soft);border-radius:12px;padding:13px}
+  .box h4{font-size:14px;color:var(--green-deep);margin-bottom:7px}
+  .box.use{border-color:var(--green-line);background:#F7FAF5}
+  .box.avoid{border-color:#EBD3CB;background:#FDF7F5}
+  .box.avoid h4{color:#8E3B2B}
+  .blist{display:grid;gap:5px}
+  .blist li{font-size:13px;color:var(--ink-soft);padding-left:12px;position:relative;word-break:keep-all}
+  .blist li::before{content:'';position:absolute;left:0;top:.62em;width:4px;height:4px;border-radius:50%;background:var(--amber)}
+  .box.avoid .blist li::before{background:#C08070}
+
+  .stat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:12px}
+  @media(min-width:620px){ .stat-grid{grid-template-columns:repeat(4,1fr)} }
+  .stat-grid .stat b{font-size:18px}
+  .stat-grid .stat span{font-size:11px}
+
+  .ep{margin-top:12px}
+  .ep-card{border:1px solid var(--line-soft);border-radius:12px;padding:13px;background:#FCF8F2;margin-top:8px}
+  .ep-card h4{font-size:14.5px;display:flex;gap:7px;align-items:baseline;flex-wrap:wrap}
+  .ep-card .ep-no{font-size:11px;color:#fff;background:var(--amber);border-radius:6px;padding:1px 7px;font-family:var(--sans);font-weight:700;flex:none}
+  .ep-card p{font-size:13px;color:var(--ink-soft);margin-top:5px;word-break:keep-all}
+  .ep-card .t{display:inline-block;margin-top:7px;font-size:11.5px;color:var(--ink-faint);background:#fff;border:1px solid var(--line);border-radius:999px;padding:2px 8px}
+
+  .qgroup{margin-top:14px}
+  .qgroup h4{font-size:13px;color:var(--amber-deep);letter-spacing:.02em;margin-bottom:6px}
+  .q{display:flex;align-items:flex-start;gap:8px;padding:8px 0;border-bottom:1px dashed var(--line-soft)}
+  .q:last-child{border-bottom:0}
+  .q > div{flex:1;min-width:0}
+  .q b{display:block;font-size:13.5px;font-weight:500;color:var(--ink);word-break:keep-all}
+  .q em{font-style:normal;display:block;font-size:12px;color:var(--ink-faint);margin-top:2px;word-break:keep-all}
+  .q .add{flex:none;font-size:11px;border:1px solid var(--amber-line);color:var(--amber-deep);border-radius:8px;padding:3px 8px;background:#fff;white-space:nowrap}
+  .q .add:hover{background:var(--amber-soft)}
+
+  .checklist{display:grid;gap:4px;margin-top:10px}
+  .firstweek .cp{background:#FCF8F2;margin-top:3px}
+
+  /* 검색 */
+  .overlay{position:fixed;inset:0;z-index:80;display:none;background:rgba(35,31,32,.42);backdrop-filter:blur(3px);padding:0}
+  .overlay.open{display:flex;align-items:flex-start;justify-content:center;animation:fade .15s ease}
+  .search-panel{width:100%;max-width:640px;margin:0 auto;background:var(--bg);height:100%;display:flex;flex-direction:column;padding:12px 14px 0}
+  @media(min-height:660px){ .search-panel{margin-top:5vh;height:auto;max-height:86vh;border-radius:18px;padding:14px 16px 0;box-shadow:0 20px 60px rgba(0,0,0,.25)} }
+  .search-top{display:flex;gap:8px;align-items:center}
+  .search-input{flex:1;min-width:0;border:1px solid var(--line);background:#fff;border-radius:12px;padding:12px 14px;font-size:15px}
+  .search-input:focus{outline:none;border-color:var(--amber)}
+  .search-close{flex:none;width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:#fff;display:grid;place-items:center;font-size:16px;color:var(--ink-soft)}
+  .search-meta{font-size:11.5px;color:var(--ink-faint);padding:9px 2px 6px}
+  .search-results{overflow-y:auto;-webkit-overflow-scrolling:touch;padding-bottom:24px;flex:1}
+  .sres{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--line-soft);border-radius:12px;padding:11px 12px;margin-top:8px}
+  .sres:hover{border-color:var(--amber-line)}
+  .sres .st{font-size:11px;color:var(--amber);font-weight:700;letter-spacing:.03em}
+  .sres .sn{font-size:13.5px;font-weight:700;margin-top:1px;word-break:keep-all}
+  .sres .sx{font-size:12.5px;color:var(--ink-soft);margin-top:3px;word-break:keep-all;line-height:1.55}
+  .sres mark{background:#F6DFC0;color:var(--ink);border-radius:3px;padding:0 1px}
+  .s-empty{font-size:13px;color:var(--ink-faint);padding:26px 4px;text-align:center}
+
+  /* 모달 */
+  .modal-wrap{position:fixed;inset:0;z-index:90;display:none;background:rgba(35,31,32,.45);backdrop-filter:blur(3px);align-items:center;justify-content:center;padding:16px}
+  .modal-wrap.open{display:flex;animation:fade .15s ease}
+  .modal{width:100%;max-width:440px;max-height:86vh;overflow-y:auto;background:var(--card);border-radius:18px;padding:20px 18px;box-shadow:0 24px 70px rgba(0,0,0,.3)}
+  .modal-title{font-size:18px;margin-bottom:6px}
+  .modal-sub{font-size:13px;color:var(--ink-soft);margin-bottom:14px;word-break:keep-all}
+  .menu{display:grid;gap:7px}
+  .menu-item{display:block;width:100%;text-align:left;border:1px solid var(--line);border-radius:12px;padding:11px 13px;background:#fff}
+  .menu-item:hover{border-color:var(--amber-line);background:#FFFCF6}
+  .menu-item b{display:block;font-size:14px;font-weight:700}
+  .menu-item span{display:block;font-size:12px;color:var(--ink-faint);margin-top:2px;word-break:keep-all}
+  .menu-item.danger{border-color:#EBD3CB;background:#FEFAF8}
+  .menu-item.danger b{color:var(--danger)}
+  .modal-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}
+  .dump{width:100%;height:220px;font-family:var(--sans);font-size:12.5px;line-height:1.6;border:1px solid var(--line);border-radius:12px;padding:11px;resize:none;background:#FCFAF6;color:var(--ink);white-space:pre;overflow:auto}
+
+  /* 토스트 */
+  .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,16px);z-index:100;background:#2C2724;color:#F8F3EA;font-size:13px;padding:10px 16px;border-radius:999px;opacity:0;pointer-events:none;transition:.25s;max-width:calc(100% - 32px);text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+  .foot{margin-top:22px;text-align:center;font-size:11.5px;color:#ADA296;line-height:1.7}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">🎯</span>
+      <div>
+        <div class="brand-title">2년 계획</div>
+        <div class="brand-sub">2026.12 – 2028.11 · 서창우</div>
+      </div>
+    </div>
+    <div class="top-actions">
+      <span class="save-pill" id="savePill">자동 저장</span>
+      <button class="icon-btn" id="btnSearch" aria-label="검색">🔍<span class="lbl">검색</span></button>
+      <button class="icon-btn" id="btnMore" aria-label="백업과 공유">⋯<span class="lbl">백업·공유</span></button>
+    </div>
+  </div>
+  <nav class="tabs" role="tablist" aria-label="2년 계획 갈래">
+    <button class="tab active" role="tab" aria-selected="true" data-tab="goal"><span aria-hidden="true">🎯</span><span class="t-long">2년간의 목표</span><span class="t-short">목표</span></button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="book"><span aria-hidden="true">📖</span><span class="t-long">책 집필 소재</span><span class="t-short">책</span></button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="yt"><span aria-hidden="true">🎬</span><span class="t-long">유튜브 소재</span><span class="t-short">유튜브</span></button>
+  </nav>
+</header>
+
+<main class="wrap">
+
+  <!-- ================= 목표 ================= -->
+  <section class="panel active" id="panel-goal" data-panel="goal">
+
+    <section class="card hero" id="card-goalline" data-sunit data-title="한 줄 목표">
+      <div class="row-between">
+        <span class="kicker">한 줄 목표</span>
+        <button class="mini-btn" data-act="edit-goalline">✏️ 고치기</button>
+      </div>
+      <div id="goalLineBox"></div>
+      <p class="lede">지금 두 가게(제비술방·사직터널 그집)를 하는 것 자체가 밑천이다. 사람들이 이미 “저 사람은 술 하는 사람”으로 봐 준다. 그 이름을 2년 동안 온라인에 쌓아서, 월세 없이도 먹고사는 구조를 만든다.</p>
+      <div class="stats" id="heroStats"></div>
+    </section>
+
+    <section class="card" data-sunit data-title="세 축과 순환 구조">
+      <h2 class="card-title">세 축과 순환 구조</h2>
+      <p class="card-sub">한 축이 끝나고 다음 축을 하는 게 아니라, 같은 재료(술 한 병, 양조장 한 곳)를 세 번 쓰는 구조다.</p>
+      <div class="grid-3">
+        <div class="axis">
+          <h3><span class="no">①</span> 유튜브 — 이름 쌓기</h3>
+          <p>얼굴 없이, 2~3분, 손님에게 술을 설명하던 그 말투로. 두 가게에서 매일 나오는 장면이 재료다. 편수가 쌓이면 “술 하는 사람”이 검색되고 기억된다. 유튜브는 당장 돈이 되는 축이 아니라, 다음 두 축이 서게 하는 바닥이다.</p>
+        </div>
+        <div class="axis">
+          <h3><span class="no">②</span> 책 — 깊이와 권위</h3>
+          <p>유튜브가 ‘지금 말하는 사람’이라면 책은 ‘정리해 둔 사람’이다. 양조장 100곳을 도는 과정 자체가 책의 재료이면서 유튜브 소재다. 책이 나오면 “그 사람이 쓴 책”이 되고, 그때부터 강연·인터뷰·회원 모집이 훨씬 쉬워진다.</p>
+        </div>
+        <div class="axis">
+          <h3><span class="no">③</span> 회원제·양조장 연결 — 수익</h3>
+          <p>회원에게 네 가지를 준다. 콘텐츠 · 모임 · 술에 대한 홍보 · 양조장과 직접 연결. 회원이 양조장 술을 사고, 양조장은 사람을 얻고, 그 사이에서 신뢰를 쌓는다. 이게 월세를 대신하는 돈이 된다.</p>
+        </div>
+      </div>
+      <div class="cycle">
+        <div class="cycle-step"><span class="cs-no">1</span><span><b>가게의 손님 장면</b> <em>— 매일 나오는 재료</em></span></div>
+        <div class="cycle-step"><span class="cs-no">2</span><span><b>유튜브</b> <em>— 이름이 쌓인다</em></span></div>
+        <div class="cycle-step"><span class="cs-no">3</span><span><b>사람들이 술과 양조장을 알게 됨</b></span></div>
+        <div class="cycle-step"><span class="cs-no">4</span><span><b>회원</b> <em>— 신뢰가 쌓이면 회원제</em></span></div>
+        <div class="cycle-step"><span class="cs-no">5</span><span><b>책·양조장 탐방</b> <em>— 다시 재료가 된다</em></span></div>
+        <div class="cycle-back">↺ 5에서 다시 1로. 한 번 취재하면 영상 한 편, 책 한 챕터, 회원에게 보낼 이야기 하나가 같이 나온다.</div>
+      </div>
+      <p class="note">유튜브 광고 수익은 기대하지 않는 게 낫다. 술 콘텐츠는 광고가 붙기 어렵다. 돈은 회원·책·양조장 연결에서 만들고, 광고는 덤으로 둔다.</p>
+    </section>
+
+    <section class="card" data-sunit data-title="24개월 5단계 로드맵">
+      <h2 class="card-title">24개월 5단계 로드맵</h2>
+      <p class="card-sub">단계마다 체크포인트를 눌러 두면 여기에 그대로 저장된다. 구독자 수는 3편으로는 아무것도 안 보이니 기준으로 삼지 않는다.</p>
+      <div id="stageList"></div>
+    </section>
+
+    <section class="card" data-sunit data-title="매장 정리 판단 기준">
+      <h2 class="card-title">매장 정리 판단 기준</h2>
+      <p class="card-sub">18~24개월에 이 세 가지를 보고 정한다. 세 개를 다 채우고 정리하는 게 안전하고, 하나라도 미달이면 6개월 더 끌고 가는 식이 낫다.</p>
+      <ol class="crit">
+        <li><b>온라인 수입이 매장 월세를 넘는 달이 3개월 이어졌다</b><span>월세가 제일 무거운 것이라, 이걸 대신하는 게 첫 조건</span></li>
+        <li><b>회원 대기 명단이 100명 이상</b><span>회원제가 열리면 바로 돈이 되는 최소 규모</span></li>
+        <li><b>매장에 안 나가도 한 달 콘텐츠가 나온다</b><span>매장을 정리해도 채널이 멈추지 않는다는 증거</span></li>
+      </ol>
+      <p class="ask"><span>✏️ 정할 것</span>이 기준을 어디까지 채울지 — 아래 ‘내가 정할 것’ 8번에서 고른다.</p>
+    </section>
+
+    <section class="card" data-sunit data-title="내가 정할 것 13가지">
+      <div class="row-between">
+        <h2 class="card-title">✏️ 내가 정할 것 13가지</h2>
+        <span class="count-badge" id="decCount">0 / 13</span>
+      </div>
+      <p class="card-sub">고르면 초록으로 남고, 메모는 바로 저장된다. 정하지 않은 것은 비워 두어도 된다.</p>
+      <div id="decList"></div>
+    </section>
+
+    <section class="card" data-sunit data-title="새 목표와 메모">
+      <div class="row-between">
+        <h2 class="card-title">새 목표 · 메모</h2>
+        <button class="btn sm" data-act="new-item" data-type="goals">＋ 추가</button>
+      </div>
+      <p class="card-sub">떠오른 목표나 기억할 것을 적어 두는 곳. 위 로드맵에 없는 내 계획도 여기에.</p>
+      <div id="goalList"></div>
+    </section>
+
+    <p class="foot">2026년 12월 3일 새벽 통화에서 정리한 2년 계획 틀을 앱으로 옮겼습니다.<br>고친 내용은 이 브라우저에 자동 저장됩니다. 기기를 바꾸면 ‘백업·공유’에서 JSON으로 옮겨 주세요.</p>
+  </section>
+
+  <!-- ================= 책 ================= -->
+  <section class="panel" id="panel-book" data-panel="book">
+
+    <section class="card hero" data-sunit data-title="좋은 술이란 무엇인가 — 책의 결">
+      <span class="kicker">책 집필 소재</span>
+      <h2 class="card-title" style="font-size:22px;margin-top:6px">『좋은 술이란 무엇인가』</h2>
+      <p class="lede">가르치는 책이 아니라, 양조장을 찾아다니며 같이 알아가는 책. 1부는 우리나라 술을 먼저 매듭짓고, 2부는 양조장 100곳을 돌며 쌓고, 3부는 대륙별로 세계의 술을 본다.</p>
+      <div class="stats">
+        <div class="stat"><b>3부</b><span>우리 술 · 양조장 · 세계</span></div>
+        <div class="stat"><b>100곳</b><span>양조장 (목표)</span></div>
+        <div class="stat"><b>2~3쪽</b><span>양조장 한 곳당</span></div>
+      </div>
+    </section>
+
+    <section class="card" data-sunit data-title="1부 우리나라 술">
+      <h2 class="card-title">1부 · 우리나라 술 <span class="badge soft">간단히 먼저</span></h2>
+      <p class="card-sub">2027년 안에 먼저 끝내는 부분. 답부터 쓰지 않고 질문부터 시작한다.</p>
+      <div class="rows" id="part1Rows"></div>
+      <p class="note">5장에 쓸 숫자는 확인된 것만 — 주류 제조면허 약 3,300개(탁주 1,070), 전통주 면허 약 1,900개, 2024년 전통주 출고액 1,374억 원(전년보다 6.9% 감소). “양조장이 2,000개 가까이”는 전통주 면허 1,900개와 맞는 숫자다.</p>
+    </section>
+
+    <section class="card" data-sunit data-title="2부 양조장 100곳">
+      <h2 class="card-title">2부 · 양조장 100곳에서 들은 이야기 <span class="badge soft">책의 몸통</span></h2>
+      <p class="card-sub">한 곳당 2~3쪽. 만난 사람, 만든 술, 한 잔 마셔 본 느낌, 어울리는 안주 하나.</p>
+      <div class="two-col">
+        <div class="box">
+          <h4>사람으로 묶기</h4>
+          <ul class="blist">
+            <li>3대째 이어 온 집</li>
+            <li>새로 시작한 젊은 양조장</li>
+            <li>겨울에만 빚는 집</li>
+            <li>문을 닫은 술</li>
+            <li>처음 문을 열어 준 집</li>
+          </ul>
+        </div>
+        <div class="box">
+          <h4>지역으로 묶기</h4>
+          <ul class="blist">
+            <li>수도권 · 강원</li>
+            <li>충청</li>
+            <li>전라</li>
+            <li>경상</li>
+            <li>제주</li>
+          </ul>
+        </div>
+      </div>
+      <p class="ask"><span>✏️ 정할 것</span>사람으로 묶을지 지역으로 묶을지. 사람 쪽이 읽기는 재밌고, 지역 쪽이 정리는 쉽다.</p>
+      <p class="warn">⚠️ 시점이 어긋난다. “내년에 책을 한 권”이라고 했는데 이 타임라인의 초고 완성은 2028년 상반기라 1년 늦다. 1부를 2027년 안에 먼저 끝내고 2부는 탐방하면서 쌓는 순서가 낫다.</p>
+    </section>
+
+    <section class="card" data-sunit data-title="3부 대륙별 세계의 술">
+      <h2 class="card-title">3부 · 대륙별로 보는 세계의 술</h2>
+      <p class="card-sub"><b>도입 장 — 왜 어떤 술만 유명해졌나.</b> 지금 유통되는 술은 제국주의 시대에 퍼진 와인·위스키가 유명해진 것이다. 술은 원래 사람들이 옛날부터 만들어 먹던 것이고 문화·역사·사람이 담겨 있는데, 지금은 가격으로만 매겨지는 것 같다. 이 문제의식이 3부의 문이다.</p>
+      <div class="rows" id="part3Rows"></div>
+      <p class="note">나라 하나당 세 줄로 끝낸다 — ① 술의 맛과 특징 ② 역사·문화(누가 언제 마셨나) ③ 어울리는 음식 한 접시. 중국·일본은 이미 아는 술이라 3부에서 뒤로 뺀다.</p>
+    </section>
+
+    <section class="card" data-sunit data-title="시장 수치">
+      <h2 class="card-title">시장 수치 — 확인된 것만</h2>
+      <p class="card-sub">책 5장과 강연에 쓸 숫자. 확인된 값만 쓰고, 추정은 쓰지 않는다.</p>
+      <div class="stat-grid">
+        <div class="stat"><b>3,300</b><span>주류 제조면허 (약)</span></div>
+        <div class="stat"><b>1,070</b><span>그중 탁주</span></div>
+        <div class="stat"><b>1,900</b><span>전통주 면허 (약)</span></div>
+        <div class="stat"><b>1,374억</b><span>2024 전통주 출고액 · ▼6.9%</span></div>
+      </div>
+      <p class="note">전통주 출고액은 전년보다 6.9% 감소한 값이다. “양조장이 2,000개 가까이”라는 말은 전통주 면허 1,900개와 맞는다.</p>
+    </section>
+
+    <section class="card" data-sunit data-title="양조장 참고 목록">
+      <h2 class="card-title">양조장 참고 목록 <span class="badge soft">2026-11-28 조사</span></h2>
+      <p class="card-sub">'좋은 술이란 무엇인가'를 찾아다니는 여행용 목록. 술을 빚는 법을 배우는 게 아니라, <b>빚는 사람을 만나고 그 술을 마셔 보는</b> 데 초점을 맞췄다.</p>
+      <div class="rows" id="brewRows"></div>
+      <p class="note">주말에 문을 닫는 곳이 많다. 양조장은 공장이라 주말 휴무가 흔하고, 찾아가는 양조장 프로그램은 10~15인 이상을 요구하는 곳이 절반이 넘는다.</p>
+      <h3 style="font-size:15px;margin:16px 0 2px">혼자·둘이 가도 되는 곳</h3>
+      <p class="card-sub">최소 인원 1~4인 기준. 숫자가 작다고 프로그램이 열린다는 뜻은 아니고, 4인 이상 모여야 개설되는 곳(술지움)은 따로 표시했다.</p>
+      <div class="rows" id="soloRows"></div>
+      <h3 style="font-size:15px;margin:16px 0 2px">방문 전 전화로 확인할 다섯 가지</h3>
+      <div class="rows" id="phoneRows"></div>
+    </section>
+
+    <section class="card" data-sunit data-title="내 책 소재">
+      <div class="row-between">
+        <h2 class="card-title">내 책 소재</h2>
+        <button class="btn sm" data-act="new-item" data-type="book">＋ 소재 추가</button>
+      </div>
+      <p class="card-sub">떠오른 문장, 양조장에서 들은 말, 문헌에서 본 것. 분류를 골라 두면 나중에 장으로 묶기 쉽다.</p>
+      <div class="filters" id="bookFilters"></div>
+      <div id="bookList"></div>
+    </section>
+
+    <p class="foot">양조장 전체 목록과 출처는 <code>brewery-visits/양조장-방문-목록.md</code>,<br>책 구상 원문은 <code>memory/topics/liquor-book/TOPIC.md</code>에 있습니다.</p>
+  </section>
+
+  <!-- ================= 유튜브 ================= -->
+  <section class="panel" id="panel-yt" data-panel="yt">
+
+    <section class="card hero" data-sunit data-title="유튜브 — 이름 쌓기">
+      <span class="kicker">유튜브 관련 소재</span>
+      <h2 class="card-title" style="font-size:22px;margin-top:6px">얼굴 없이, 2~3분, 주 1편</h2>
+      <p class="lede">손님에게 술을 설명하던 그 말투 그대로. 두 가게에서 매일 나오는 장면이 재료다. 첫 3편은 본인 목소리로, 첫 3개월은 0원으로 시작한다.</p>
+      <div class="stats">
+        <div class="stat"><b>2~3분</b><span>한 편 길이</span></div>
+        <div class="stat"><b>9:16</b><span>세로 · 폰 하나</span></div>
+        <div class="stat"><b>0원</b><span>첫 3개월 예산</span></div>
+      </div>
+    </section>
+
+    <section class="card" data-sunit data-title="시리즈 이름 후보">
+      <h2 class="card-title">시리즈 이름 후보</h2>
+      <p class="card-sub">하나 고르거나 직접 만들면 된다. 채널 이름은 시리즈 이름과 따로 정한다.</p>
+      <div class="rows wide" id="nameList"></div>
+    </section>
+
+    <section class="card" data-sunit data-title="2분 30초 구성">
+      <h2 class="card-title">회차 기본 구성 (2분 30초)</h2>
+      <p class="card-sub">술익는집(정보 3층), 지식한입(숫자·상황 훅), 박록담(질문형·한잔 권하는 리듬), 한술 도감(카드형 정보)에서 각각 하나씩 가져왔다.</p>
+      <div class="rows" id="structRows"></div>
+    </section>
+
+    <section class="card" data-sunit data-title="화면·자막·BGM 규칙">
+      <h2 class="card-title">얼굴 없이 가는 규칙</h2>
+      <div class="two-col">
+        <div class="box">
+          <h4>화면</h4>
+          <ul class="blist">
+            <li>얼굴은 안 나온다. <b>손 · 병 · 잔 · 라벨 클로즈업</b>이 기본</li>
+            <li>세로 9:16. 폰 하나로 찍는다</li>
+            <li><b>손님 얼굴과 목소리는 동의 없이 쓰지 않는다.</b> 손님 장면은 손과 잔만, 또는 재현 촬영</li>
+            <li>가게 간판·손님 신원이 드러나는 화면은 피한다</li>
+            <li>AI 컷은 한 편에 2~3장까지만. 더 넣으면 올드해 보이거나 가짜처럼 보인다</li>
+            <li>색은 따뜻한 등불 톤으로 통일. 자막은 흰색 + 검은 테두리</li>
+          </ul>
+        </div>
+        <div class="box">
+          <h4>자막 · BGM · 말투</h4>
+          <ul class="blist">
+            <li>자막: 화면 중앙 큰 글씨, 굵은 고딕 + 검은 외곽선, 한 줄 7~12자, 0.5~1초 단위 교체</li>
+            <li>정보 카드에는 출처 한 줄(양조장 이름·문헌)</li>
+            <li>말투: 반말 구어체, 문장 20자 이내</li>
+            <li>BGM은 낮게. 첫 10초는 무음 + 목소리만. 잔 따르는 소리·부딪히는 소리를 앞에</li>
+            <li>빠른 컷 편집보다 ‘한 잔 따르는 속도’의 리듬</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" data-sunit data-title="AI 영상 사용 범위">
+      <h2 class="card-title">AI 영상, 어디까지 쓸까</h2>
+      <div class="two-col">
+        <div class="box use">
+          <h4>쓸 곳</h4>
+          <ul class="blist">
+            <li>양조장·지역 배경컷 (직접 못 간 곳)</li>
+            <li>만드는 과정 개념컷 (누룩, 항아리, 증류기)</li>
+            <li>옛 이야기·역사 장면</li>
+            <li>썸네일·자막 배경</li>
+          </ul>
+        </div>
+        <div class="box avoid">
+          <h4>안 쓸 곳</h4>
+          <ul class="blist">
+            <li>실제 술병·라벨 (진짜를 보여야 신뢰가 생긴다)</li>
+            <li>가게 손님 장면</li>
+            <li>맛을 표현하는 컷 (가짜 병으로 만들면 오해를 산다)</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" data-sunit data-title="꼭 붙일 것">
+      <h2 class="card-title">꼭 붙일 것</h2>
+      <div class="rows">
+        <div class="row"><b>19세 경고</b><span>영상 하단에 19세 경고 문구 고정</span></div>
+        <div class="row"><b>AI 고지</b><span>AI로 만든 화면이 들어간 영상은 업로드할 때 ‘변경/합성된 콘텐츠’ 고지를 켜고, 설명란에도 “일부 화면은 AI로 만들었습니다” 한 줄</span></div>
+        <div class="row"><b>나레이션</b><span>첫 3편은 <b>본인 목소리</b>로(제안). 채널의 결이 말투라서, 목소리를 바꾸면 채널이 달라진다. 3편 해 보고 AI 더빙을 섞을지 정하자</span></div>
+      </div>
+    </section>
+
+    <section class="card" data-sunit data-title="첫 3편과 보너스">
+      <h2 class="card-title">첫 3편 + 보너스 1편</h2>
+      <p class="card-sub">순서는 <b>1 → 3 → 2</b>를 권한다. 1편이 화면 채우기가 제일 쉽고, 3편이 제일 짧아서 손에 익고, 2편(3종 비교)이 제일 손이 많이 간다.</p>
+      <div id="epList"></div>
+      <p class="warn">⚠️ 1편의 “왜 비싼가”는 추정으로 말하지 않는다. 양조장 공식 설명을 인용하거나, 직접 물어본 뒤에 쓴다. 3편에서 소분 판매 규정은 해설하지 않는다. “영업 이야기”로만. 규정은 아직 확정 전이다.</p>
+    </section>
+
+    <section class="card firstweek" data-sunit data-title="첫 주 체크리스트">
+      <div class="row-between">
+        <h2 class="card-title">첫 주 체크리스트</h2>
+        <span class="count-badge" id="fwCount">0 / 7</span>
+      </div>
+      <p class="card-sub">7일은 ‘첫 편이 나오는 데 걸리는 전체 시간’이지, 하루에 다 해야 한다는 뜻은 아니다. 못 하면 순서대로 밀면 된다.</p>
+      <div class="checklist" id="fwList"></div>
+    </section>
+
+    <section class="card" data-sunit data-title="장비와 AI 도구 예산">
+      <h2 class="card-title">장비 · AI 도구 예산</h2>
+      <p class="card-sub">사기 전에 확인하면 되는 대략의 값. 첫 3개월은 0원(무료 크레딧만) 전략으로 간다.</p>
+      <h3 style="font-size:14.5px;margin:14px 0 0">장비 (최소)</h3>
+      <div class="rows" id="gearRows"></div>
+      <h3 style="font-size:14.5px;margin:16px 0 0">AI 도구 (2026-12-03 확인 · 가격은 바뀔 수 있음)</h3>
+      <div class="rows" id="aiRows"></div>
+      <p class="note">시작 예산 제안 — 첫 3개월은 0원(무료 크레딧만) → 부족하면 구글 AI Plus 7,500원 → 그래도 부족하면 Kling Standard $10. 월 1만~2만 원대로 시작할 수 있다.</p>
+      <p class="warn">⚠️ 2026-12-05부터 Veo 3.1 Fast·Quality가 중단되고 Omni Flash 1.2 중심으로 바뀐다. 지금 결제하고 나중에 쓰임이 달라질 수 있으니, 첫 달은 무료로 해 보고 정하는 게 낫다. AI 더빙 도구(타입캐스트 등)는 아직 가격을 확인하지 않았다.</p>
+    </section>
+
+    <section class="card" data-sunit data-title="참고 채널 요약">
+      <h2 class="card-title">참고 채널 — 배울 점만</h2>
+      <p class="card-sub">2026-12-03에 직접 접속해 확인한 값. 구독자 규모가 아주 작은 채널은 ‘성공 사례’가 아니라 ‘포맷 참고’로만 쓴다.</p>
+      <div id="chList"></div>
+      <p class="note">인스타그램은 지금 안 한다. 유튜브 영상을 그대로 옮겨도 인스타는 따라오지 않는다 — 지식한입은 유튜브 147만인데 인스타는 1,250명이다. 유튜브가 자리 잡은 뒤에 따로 문법을 만들어야 한다.</p>
+    </section>
+
+    <section class="card" data-sunit data-title="손님이 물어볼 법한 질문 24개">
+      <h2 class="card-title">손님이 물어볼 법한 질문 24개</h2>
+      <p class="card-sub">사진 몇 장 + 나레이션으로 만들 소재. ‘＋ 소재로 담기’를 누르면 아래 내 유튜브 소재에 아이디어로 들어간다.</p>
+      <div id="qList"></div>
+    </section>
+
+    <section class="card" data-sunit data-title="내 유튜브 소재">
+      <div class="row-between">
+        <h2 class="card-title">내 유튜브 소재</h2>
+        <button class="btn sm" data-act="new-item" data-type="yt">＋ 소재 추가</button>
+      </div>
+      <p class="card-sub">제목·카테고리·진행상태로 정리한다. 아이디어 → 대본 → 촬영 → 완료.</p>
+      <div class="filters" id="ytFilters"></div>
+      <div class="filters" id="ytStatusFilters"></div>
+      <div id="ytList"></div>
+    </section>
+
+    <p class="foot">참고 채널 조사는 <code>youtube/유튜브-참고채널-조사.md</code>,<br>질문 소재는 <code>youtube/나레이션-소재-프롬프트.md</code>에서 가져왔습니다.</p>
+  </section>
+
+</main>
+
+<!-- ================= 검색 ================= -->
+<div class="overlay" id="searchOverlay" role="dialog" aria-modal="true" aria-label="검색">
+  <div class="search-panel">
+    <div class="search-top">
+      <input class="search-input" id="searchInput" type="search" placeholder="목표·책·유튜브 소재 찾기" autocomplete="off">
+      <button class="search-close" id="searchClose" aria-label="닫기">✕</button>
+    </div>
+    <div class="search-meta" id="searchMeta">세 탭의 모든 글과 내가 적은 메모를 한 번에 찾습니다.</div>
+    <div class="search-results" id="searchResults"></div>
+  </div>
+</div>
+
+<!-- ================= 모달 ================= -->
+<div class="modal-wrap" id="modalWrap" role="dialog" aria-modal="true" aria-label="백업과 공유">
+  <div class="modal" id="modalBox"></div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<input type="file" id="importFile" accept=".json,application/json" hidden>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ---------- 도우미 ---------- */
+  var $ = function(s,r){ return (r||document).querySelector(s); };
+  var $$ = function(s,r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
+  var esc = function(s){
+    return String(s==null?'':s).replace(/[&<>"']/g,function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  };
+  var uid = function(){ return Date.now().toString(36) + Math.random().toString(36).slice(2,6); };
+
+  /* ---------- 자료 ---------- */
+  var DEFAULT_GOAL = "2년 뒤, 매장을 정리하고 '술에 관련된 사람'으로 온라인에 서 있다.";
+
+  var STAGES = [
+    { id:'s1', range:'0~3개월', period:'2026.12 – 2027.02', title:'채널 세팅과 첫 3편',
+      tasks:[
+        ['채널 개설','유튜브 브랜드 채널 1개. 개인 계정과 분리'],
+        ['장비','폰 + 삼각대 + 마이크. 그 이상은 사지 않음'],
+        ['첫 3편','아래 후보 3편. 한 편씩 끝까지 올려 봄'],
+        ['규칙 정하기','화면·자막·BGM·제목 형식을 첫 3편에서 정하고 그대로 반복']
+      ],
+      cps:['3편이 실제로 업로드됐다','1편 만드는 시간이 처음보다 줄었다 (첫 편 하루 → 3편째 반나절)','얼굴 없이도 화면이 채워진다는 걸 확인했다'],
+      note:'구독자 수는 여기서 기준으로 삼지 않는다. 3편으로는 아무것도 안 보인다.',
+      ask:'업로드 주기 — 주 1편 / 2주 1편 중에 정하자. 가게 하는 중이라 주 1편이 빡빡하면 2주 1편으로 시작해도 된다.'
+    },
+    { id:'s2', range:'3~6개월', period:'2027.03 – 2027.05', title:'우리나라 편 시리즈',
+      tasks:[
+        ['시리즈','‘우리 술’만 12편 (주 1편이면 3개월에 12편)'],
+        ['소재','제비술방에 있는 술 55종이 그대로 소재 목록이다. 소주 32 · 약주 10 · 도자기 5 · 진 4 · 위스키 3 · 미드 1'],
+        ['형식','편마다 술 하나. 훅 → 손님 장면 → 술 정보 → 만드는 과정 → 웃음 한 줄 → 한 잔 권하기']
+      ],
+      cps:['12편 중 8편 이상이 예정대로 나갔다','“이 술 어디서 사요” 같은 문의·댓글이 3건 이상 붙었다','손님이 영상 보고 왔다고 말한 적이 1번 이상 있다']
+    },
+    { id:'s3', range:'6~12개월', period:'2027.06 – 2027.11', title:'양조장 탐방 시작',
+      tasks:[
+        ['탐방','월 2곳 × 6개월 = 12곳'],
+        ['기록','한 곳당 사진 10장, 녹음 5분, 메모 한 장 (사람·술·한 잔의 느낌)'],
+        ['영상','탐방한 곳 중 3곳 이상을 영상으로'],
+        ['참고','이미 조사해 둔 전국 양조장 목록에서 시작 (책 탭의 참고 목록)']
+      ],
+      cps:['방문 기록이 12곳분 쌓였다','그중 3곳 이상이 영상이 됐다','탐방 1회에 드는 시간과 돈이 숫자로 나왔다 (이게 다음 예산의 기준)'],
+      note:'양조장 상당수가 주말 휴무이고 10~15인 단체를 요구한다. 혼자·둘이 가도 되는 곳을 골라야 하고, 방문 전에 전화 확인이 필요하다.'
+    },
+    { id:'s4', range:'12~18개월', period:'2027.12 – 2028.05', title:'양조장 100곳과 책 초고',
+      tasks:[
+        ['양조장','누적 100곳 목표'],
+        ['책','1부(우리나라 술) + 2부(양조장 이야기) 초고 완성'],
+        ['유튜브','탐방 편을 시즌으로 묶어 ‘양조장 가는 길’ 시리즈']
+      ],
+      cps:['책 1·2부 초고가 파일로 있다 (분량 목표는 정할 것 12번)','양조장 기록이 40곳 이상 쌓였다','탐방 편이 시즌 하나로 묶여 있다'],
+      note:'숫자가 빡빡하다. 6~18개월 12개월 안에 100곳이면 한 달 8곳, 주 2곳이다. 가게 둘을 하면서는 무리일 수 있다. ① 100곳 시점을 24개월 끝으로 늘리기 ② 100곳 중 40곳은 직접 방문, 60곳은 전화·서면 취재 ③ 50곳으로 줄이고 책을 먼저 내기 — 정할 것 6번에서 고른다.'
+    },
+    { id:'s5', range:'18~24개월', period:'2028.06 – 2028.11', title:'해외 편 · 회원제 · 매장 정리 판단',
+      tasks:[
+        ['해외 편','대륙 하나당 1편, 6편 (남미·북미·유럽·아시아·아프리카·오세아니아)'],
+        ['책 3부','대륙별 원고'],
+        ['회원제','대기 명단 먼저 받고, 준비되면 연다'],
+        ['매장 정리','아래 세 가지 기준을 보고 판단']
+      ],
+      cps:['대륙 편 6편 중 4편 이상 나갔다','책 3부 초고가 있다','회원 대기 명단이 정한 숫자를 넘었다','매장 없이도 촬영이 된다 (양조장·집 촬영분이 절반 이상)']
+    }
+  ];
+
+  var DECISIONS = [
+    { id:'d1', n:1, title:'시리즈 이름', when:'채널 개설 전에', options:['「한 잔 하실래요?」','「이 술, 뭐예요?」','「술 한 병의 사정」','직접 만들기'], hint:'직접 만들었다면 그 이름을 여기에' },
+    { id:'d2', n:2, title:'채널 이름', when:'개설할 때', options:['본명을 건다','채널명만 쓴다'], hint:'채널명을 정했다면 여기에' },
+    { id:'d3', n:3, title:'첫 업로드 시점', when:'첫 주 체크리스트 시작일', options:['2026년 12월 중','2027년 1월'], hint:'날짜가 정해지면 여기에' },
+    { id:'d4', n:4, title:'업로드 주기', when:'3개월 계획이 여기서 갈린다', options:['주 1편','2주 1편'], hint:'' },
+    { id:'d5', n:5, title:'양조장 탐방 예산', when:'6개월 계획', options:['월 2곳','월 1곳','월 3곳','아직 모르겠다'], hint:'한 곳당 교통·시식비를 적어 두면 계산이 된다' },
+    { id:'d6', n:6, title:'양조장 100곳 시점', when:'12~18개월 계획', options:['18개월','24개월','50곳으로 줄이기'], hint:'' },
+    { id:'d7', n:7, title:'매장 정리 범위', when:'18~24개월 전에', options:['두 곳 다 정리','한 곳만 정리'], hint:'남긴다면 어느 쪽인지' },
+    { id:'d8', n:8, title:'매장 정리 판단 기준', when:'18~24개월', options:['세 가지 다 채우고','두 가지 채우면','한 가지만 채우면'], hint:'' },
+    { id:'d9', n:9, title:'책을 내는 시점', when:'타임라인이 여기서 갈린다', options:['2027년 안','2028년'], hint:'' },
+    { id:'d10', n:10, title:'회원제 가격', when:'18개월 뒤', options:['월 9,900원','월 19,000원','연 99,000원'], hint:'무엇을 주는지에 따라 달라진다' },
+    { id:'d11', n:11, title:'나레이션', when:'첫 3편 뒤', options:['본인 목소리','AI 더빙 섞기'], hint:'' },
+    { id:'d12', n:12, title:'책 분량', when:'12개월 뒤', options:['200쪽','250쪽','300쪽'], hint:'' },
+    { id:'d13', n:13, title:'촬영 시간', when:'첫 편 전에', options:['가게 열기 전 오전','손님 없는 오후'], hint:'' }
+  ];
+
+  var PART1 = [
+    { n:'1장', t:'좋은 술이란 무엇인가', b:'답부터 쓰지 않고 질문부터. 6년 반 장사하며 남은 질문' },
+    { n:'2장', t:'우리 술의 갈래', b:'탁주·약주·청주·증류식 소주. 이름만 다르고 같은 술인 것들' },
+    { n:'3장', t:'누룩과 물, 기다림', b:'만드는 과정보다 ‘기다리는 시간’에 대해' },
+    { n:'4장', t:'술방에서 손님이 물어온 것들', b:'손님이 실제로 물은 질문들로 한 장' },
+    { n:'5장', t:'지금 우리 술의 자리', b:'면허·출고액 숫자로 보는 현실' }
+  ];
+
+  var PART3 = [
+    { c:'남미', e:'페루(피스코) — 계기가 된 나라라 첫 장 · 브라질(카샤사) · 칠레 · 아르헨티나' },
+    { c:'북미', e:'멕시코(메스칼·풀케) · 캐나다 · 미국의 덜 알려진 것' },
+    { c:'유럽', e:'조지아(크베브리) · 발칸(라키야) · 북유럽(아퀴아비트) · 헝가리(팔린카)' },
+    { c:'아시아', e:'베트남(쩌우) · 몽골(아이락) · 터키(라크) · 인도(펜니) · 필리핀(람방)' },
+    { c:'아프리카', e:'에티오피아(텔라) · 남아공(우물콤보티) · 케냐(무라타나)' },
+    { c:'오세아니아', e:'피지·사모아(카바) — 술이 아니라 의례 음료. 비중을 줄이거나 빼도 된다' }
+  ];
+
+  var BREW_REGIONS = [
+    { r:'서울', n:'5곳', e:'삼해소주가(마포)·같이양조장(합정)·온지술도가(은평) 등. 차 없이 지하철로 반나절' },
+    { r:'경기·인천', n:'15곳', e:'산사원(포천)·금풍양조(강화)·인천탁주(부평)·술지움(가평) 등 당일 코스가 제일 두텁다' },
+    { r:'강원', n:'5곳', e:'예술주조(춘천)·두루미(철원)·국순당 주향로(횡성)·모월(원주)' },
+    { r:'충청', n:'7곳', e:'다농바이오(충주)·신평양조장(당진)·한산소곡주(서천)·화양(청주)' },
+    { r:'전라', n:'8곳', e:'추성고을(담양)·해창(해남)·전주이강주·태인합동주조장(정읍)' },
+    { r:'경상', n:'5곳', e:'안동소주 세 곳(명인·조옥화·밀과노닐다)·문경주조·솔송주(함양)' },
+    { r:'제주', n:'2곳', e:'제주고소리술익는집(서귀포)·제주샘주 — 비행기' }
+  ];
+
+  var SOLO = [
+    { r:'산사원', e:'포천 · 관람 제한 없음 · 박물관 + 자유 시음 4,000원' },
+    { r:'삼해소주가', e:'서울 마포 · 시음·강의 (전화 예약 필수)' },
+    { r:'예술주조', e:'춘천 · 1인 · 시음 티켓 15,000원(30분, 7종 중 4종)' },
+    { r:'두루미양조장', e:'철원 · 1인 · 견학+시음 15,000원~ · 주말 운영' },
+    { r:'한산소곡주', e:'서천 · 1인 · 빚기 시현·시음 150,000원' },
+    { r:'문경주조', e:'문경 · 1인 · 시음 10,000원(30분)' },
+    { r:'인천탁주', e:'부평 · 1인 · 막걸리 25,000원 / 증류 30,000원 · 가장 가깝다(차 49분)' },
+    { r:'금풍양조', e:'강화 · 2인 · 마스터 클래스 55,000원 / DIY 33,000원 · 주말에도 운영' },
+    { r:'제주고소리술익는집', e:'서귀포 · 2인 · 누룩+쉰다리 빚기 40,000원' },
+    { r:'신평양조장', e:'당진 · 2인 · 연잎주 빚기 30,000원' },
+    { r:'지시울', e:'춘천 · 4인 · 탁주 60,000원 / 증류 70,000원' },
+    { r:'술지움', e:'가평 · 4인 예약 시 개설 · 견학 10,000원 / 체험 30,000원' }
+  ];
+
+  var PHONE = [
+    { r:'여는지', e:'“그날 프로그램이 실제로 여는지” — 휴무가 유동적인 곳이 많다' },
+    { r:'인원', e:'“혼자(둘이) 예약이 되는지, 다른 팀에 합류하는 방식인지” — 최소 10인 이상인 곳이 흔하다' },
+    { r:'포함 범위', e:'“참가비에 시음과 빚은 술이 포함인지, 1인 기준인지 단체 기준인지”' },
+    { r:'돌아올 길', e:'“차를 두고 갈 수 있는지 / 대리운전이나 대중교통이 있는지”' },
+    { r:'가격', e:'“지금도 그 가격인지” — 2019~2021년 자료에서 가져온 값은 바뀌었을 수 있다' }
+  ];
+
+  var NAMES = [
+    { n:'「한 잔 하실래요?」', w:'손님에게 마지막에 하던 그 말. 매 편 같은 문장으로 끝나서 시그니처가 된다', r:'술 권하는 채널처럼 보일 수 있음' },
+    { n:'「이 술, 뭐예요?」', w:'손님이 가장 많이 하는 질문. 질문 하나씩 풀어가는 구조가 자연스럽다', r:'정보 채널처럼 보임 (나쁘진 않다)' },
+    { n:'「술 한 병의 사정」', w:'병 하나에 얽힌 사람·역사. 책의 결(좋은 술이란 무엇인가)과 제일 가깝다', r:'‘사정’이 무겁게 들릴 수 있음' },
+    { n:'「양조장 가는 길」', w:'탐방 시즌 전용 이름. 6개월 뒤부터 따로 묶는다', r:'본 시리즈 이름은 아님' }
+  ];
+
+  var STRUCT = [
+    { t:'0:00~0:07', e:'훅. 답을 숨긴 질문 한 문장 + 잔에 따르는 손 클로즈업' },
+    { t:'0:07~0:25', e:'손님 장면. “이거 뭐예요?” 한 마디와 잔을 받는 손. 설명보다 반응을 먼저' },
+    { t:'0:25~1:10', e:'술 소개. 이름·양조장·도수·한 줄 특징. 라벨 클로즈업 + 카드 자막' },
+    { t:'1:10~1:50', e:'만드는 과정. 누룩 → 빚기 → 숙성, 3단계 이하. AI 컷 2~3장 또는 양조장 사진' },
+    { t:'1:50~2:10', e:'웃음 한 줄. 손님의 엉뚱한 질문, 또는 자조 한 마디' },
+    { t:'2:10~2:30', e:'한 잔 권하기 + 다음 편 예고 한 문장' }
+  ];
+
+  var EPS = [
+    { no:'1편', t:'도자기 병에 담긴 안동소주, 왜 비쌀까', b:'조옥화 안동소주. 병·라벨 클로즈업 5컷, 따르는 장면 2컷, 손으로 병 드는 컷, 잔 2컷. AI 컷 2장(옹기·증류기)', m:'촬영 40분 + 나레이션 15분 + AI 30분 + 편집 3시간 = 하루' },
+    { no:'3편', t:'50ml 바이알에 담아 드리는 이유', b:'바이알에 채우는 손, 손님이 받아 가방에 넣는 컷, 집에서 마시는 한 잔. 소분 규정은 해설하지 않고 영업 이야기로만', m:'촬영 20~30분 + 편집 2시간 = 2~3시간 · 제일 짧아서 손에 익는다' },
+    { no:'2편', t:'첫 잔으로 뭘 드릴까', b:'고운달·홀·짝 소주 3종 비교. 3병 나란히, 각 따르는 컷, 잔 받는 손. 손님이 갈린 실제 반응 한 장면', m:'촬영 40~60분 + 편집 2~3시간 = 반나절 · 제일 손이 많이 간다' },
+    { no:'보너스', t:'중국 손님에게 우리 술을 설명해 봤다', b:'이미 만들어 둔 중국어 응대 카드를 그대로 소재로. 목소리 + 병 + 자막이면 되니 촬영 부담이 제일 적다', m:'촬영 거의 없음 · 자막·나레이션 중심' }
+  ];
+
+  var FIRSTWEEK = [
+    '1일 — 시리즈 이름 후보 중 하나 고르고, 채널 이름 정하고 개설',
+    '2일 — 첫 편 술(안동소주) 정하고, 병·라벨 사진 20장 미리 찍어 두기',
+    '3일 — 1편 나레이션 초안 (앵두가 도와줌. 말로 다듬기)',
+    '4일 — 가게 열기 전 30분에 손·따르는 컷 촬영',
+    '5일 — AI 컷 2장 만들기 (무료 크레딧)',
+    '6일 — CapCut으로 편집, 자막 넣기',
+    '7일 — 업로드. 19세 경고·AI 고지 켜기. 다음 편 소재 정하기'
+  ];
+
+  var GEAR = [
+    { r:'폰', e:'4K 세로 촬영 — 있음' },
+    { r:'삼각대·거치대', e:'살 것. 몇만 원대' },
+    { r:'마이크', e:'핀마이크 또는 무선 마이크. 가게 소음 때문에 폰 마이크로는 부족' },
+    { r:'조명', e:'가게 조명으로 시작. 어두우면 작은 LED 하나' },
+    { r:'편집', e:'CapCut 무료로 시작' }
+  ];
+
+  var AITOOLS = [
+    { r:'Google Flow (Veo)', e:'배경·개념컷 — 무료 하루 50크레딧 · AI Plus 7,500원(월 200) / Pro 29,000원(월 1,000)' },
+    { r:'Kling', e:'움직이는 컷 — Standard 월 $10(660크레딧) · Pro 월 $37(3,000)' },
+    { r:'Dreamina (CapCut)', e:'이미지·영상 — Basic 월 21,500원(1,575) · Standard 51,000원(3,885). 무료는 매일 크레딧 + 워터마크' }
+  ];
+
+  var CHANNELS = [
+    { n:'술익는집', s:'88.5만', w:'집에서 술 빚기·전통주 리뷰·숨겨진 술 이야기', l:'얼굴 없이 손·병·잔만으로 88만. 술 하나를 정보 + 직접 해보기 + 역사 3층으로 쌓는다' },
+    { n:'주류학개론', s:'38.9만', w:'술의 비하인드 스토리, 증류소·양조장 여행', l:'술을 사건·유행·밈으로 풀면 지식이 이야기가 된다. 여행 시리즈처럼 시즌제로 묶기' },
+    { n:'박록담의 우리 술방', s:'7.95천', w:'전통주 2,000병 복원 과정·술 문화 토크', l:'질문형 제목(“술은 취하려고 먹는 거 아닌가여?”). 어르신이 술 한잔 권하며 하는 얘기의 리듬' },
+    { n:'한술 HANSOOL', s:'소규모', w:'술 한 병씩 소개하는 10초 카드 쇼츠', l:'병 사진 + 정보 카드(맛 노트·안주·원료). 2~3분 영상의 ‘술 소개’ 파트를 이 카드로' },
+    { n:'정년까지 개발자', s:'17명', w:'40대 개발자의 1~3분 1인칭 에세이 + AI 작업 기록', l:'우리가 하려는 것과 형식이 거의 같은 표본(1~3분·얼굴 없음·AI 화면·1인칭). 다만 성공 사례는 아님' },
+    { n:'미국모텔사장 이야기', s:'3.91만', w:'미국에서 모텔·도넛샵 하는 40대 가장의 사연', l:'사연 제목 = 상황 + 감정 + 궁금증. 자영업 사장의 솔직한 이야기가 조회수를 만든다(최고 133만)' },
+    { n:'지식해적단', s:'141만', w:'역사·경제·상식을 웃기게 푸는 지식', l:'제목·섬네일 공식을 정해 매 편 반복하면 채널이 시리즈로 읽힌다. 정보는 정확하게, 말투는 장난스럽게' },
+    { n:'1분만', s:'116만', w:'1분 이내 상식·이슈 쇼츠', l:'결론을 숨긴 훅 제목. 30초 이하 호흡. 술병 라벨 규제 같은 술 소재도 이미 다룬다' }
+  ];
+
+  var QUESTIONS = [
+    { g:'A. 마시는 법 — 손님이 가장 많이 묻는 것', items:[
+      ['“막걸리 병 밑에 가라앉은 거, 흔들어서 마셔요?”','누룩·효모가 가라앉은 것. 가볍게 흔들어 섞는 게 본래 방식이고, 침전물에 감칠맛이 있다. 맑은 쪽만 마셔도 나쁘지 않다.'],
+      ['“막걸리 유통기한 지났는데 마셔도 돼요?”','유통기한과 맛이 변하는 시점은 다르다. 신맛이 확 올라오면 끝, 톡 쏘는 정도면 괜찮다.'],
+      ['“이 술 데워서 마셔도 돼요?”','청주·약주는 따뜻하게, 탁주는 차갑게. 온도에 따라 향이 어떻게 달라지는가.'],
+      ['“냉동실에 넣어 뒀는데 괜찮아요?”',''],
+      ['“잔은 어떤 걸로 드려요?”','잔 모양이 맛에 주는 차이.']
+    ]},
+    { g:'B. 고르는 법 — ‘좋은 술’이 뭔지', items:[
+      ['“좋은 막걸리는 어떻게 골라요?”',''],
+      ['“술병 라벨에서 뭘 봐야 해요?”','원료, 도수, 양조장, 감압·생막걸리 표기.'],
+      ['“비싼 술은 왜 비싸요?”','값이 아니라 무엇에 값을 치르는가.'],
+      ['“이름만 다르고 같은 술 아닌가요?”','탁주·막걸리·동동주, 약주·청주·정종.'],
+      ['“수입 술이랑 우리 술은 뭐가 달라요?”','']
+    ]},
+    { g:'C. 술 자체 — 사람들이 헷갈려 하는 것', items:[
+      ['“증류식 소주랑 일반 소주는 뭐가 달라요?”',''],
+      ['“25도랑 52도는 그냥 센 거예요?”','도수가 아니라 향과 마시는 방식의 문제.'],
+      ['“안동소주는 왜 그렇게 비싸요?”',''],
+      ['“증류주는 왜 물을 섞어 마셔요?”',''],
+      ['“술은 몇 도부터 독한 거예요?”','']
+    ]},
+    { g:'D. 안주와 자리', items:[
+      ['“이 술엔 뭐가 어울려요?”',''],
+      ['“안주 없이 마시면 안 되나요?”',''],
+      ['“혼자 와서 한 잔만 해도 돼요?”',''],
+      ['“잔술이 뭐예요?”','제비술방의 잔술이 무엇이고 왜 그렇게 하는가.']
+    ]},
+    { g:'E. 창우 님 개인 이야기 — 이게 제일 세다', items:[
+      ['“술방은 왜 하세요?”','사직터널 그집 6년 반, 제비술방 3년.'],
+      ['“좋은 술이란 뭐라고 생각하세요?”','책으로 구상 중인 질문 그대로.'],
+      ['“손님이 이 술을 처음 마실 때 뭐라고 하세요?”','실제 반응들.'],
+      ['“술을 많이 마시는 사람과 좋아하는 사람은 뭐가 달라요?”',''],
+      ['“3년 동안 가장 기억에 남는 손님은?”','']
+    ]}
+  ];
+
+  var BOOK_CATS = ['전체','1부','2부','3부','양조장','문장'];
+  var YT_CATS = ['전체','첫 시리즈','우리 술','양조장','해외 술','가게 에피소드'];
+  var YT_ST = ['전체','아이디어','대본','촬영','완료'];
+
+  /* ---------- 상태 ---------- */
+  var KEY = 'changwoo-plan-2y-v1';
+
+  function fresh(){
+    return {
+      v:1,
+      goalLine: DEFAULT_GOAL,
+      decisions:{}, cp:{}, firstWeek:{},
+      goals:[
+        { id:uid(), builtin:true, title:'책 1부는 2027년 안에 끝내기', body:'통화에서는 “내년에 책을 한 권”이라고 했다. 2부는 탐방하면서 쌓고, 1부를 먼저 매듭짓는 순서.' },
+        { id:uid(), builtin:true, title:'“한 곳만 남기는 안”도 계산해 두기', body:'두 곳 다 정리인지, 한 곳은 남기는 그림인지 — 월세를 얼마나 대체해야 하는지가 여기서 갈린다.' }
+      ],
+      book:[
+        { id:uid(), builtin:true, cat:'문장', title:'3부의 문 — 왜 어떤 술만 유명해졌나', body:'지금 유통되는 술은 제국주의 시대에 퍼진 와인·위스키가 유명해진 것이다. 술은 원래 사람들이 옛날부터 만들어 먹던 것이고 문화·역사·사람이 담겨 있는데, 지금은 가격으로만 매겨지는 것 같다.', memo:'3부 도입 장으로' },
+        { id:uid(), builtin:true, cat:'1부', title:'1장 — 좋은 술이란 무엇인가', body:'답부터 쓰지 않고 질문부터. 6년 반 장사하며 남은 질문.', memo:'' },
+        { id:uid(), builtin:true, cat:'양조장', title:'산사원(배상면주가) — 포천', body:'예약 없이 20여 종 시음, 박물관 전시품 2,000점, 400여 개 술독. 입장 4,000원에 시음 포함.', memo:'가양주 빚기 체험은 4인 이상·1주일 전 예약' }
+      ],
+      yt:[
+        { id:uid(), builtin:true, cat:'첫 시리즈', status:'아이디어', title:'도자기 병에 담긴 안동소주, 왜 비쌀까', body:'조옥화 안동소주. 병·라벨 클로즈업 5컷, 따르는 장면 2컷, 잔 2컷, AI 컷 2장(옹기·증류기). 촬영 40분 + 편집 3시간.' },
+        { id:uid(), builtin:true, cat:'첫 시리즈', status:'아이디어', title:'50ml 바이알에 담아 드리는 이유', body:'바이알에 채우는 손, 손님이 받아 가방에 넣는 컷, 집에서 마시는 한 잔. 가장 짧게 만들 수 있어 두 번째로.' },
+        { id:uid(), builtin:true, cat:'첫 시리즈', status:'아이디어', title:'첫 잔으로 뭘 드릴까', body:'고운달·홀·짝 소주 3종 비교. 3병 나란히, 각 따르는 컷, 손님이 갈린 실제 반응. 셋 중 손이 제일 많이 간다.' },
+        { id:uid(), builtin:true, cat:'가게 에피소드', status:'아이디어', title:'중국 손님에게 우리 술을 설명해 봤다 (보너스)', body:'이미 만들어 둔 중국어 응대 카드를 그대로 소재로. 목소리 + 병 + 자막이면 되니 촬영 부담이 제일 적다.' }
+      ]
+    };
+  }
+
+  var S;
+  try{
+    var raw = localStorage.getItem(KEY);
+    var d = fresh();
+    if(raw){
+      var o = JSON.parse(raw);
+      if(o && typeof o === 'object'){
+        if(typeof o.goalLine === 'string') d.goalLine = o.goalLine;
+        if(o.decisions && typeof o.decisions === 'object') d.decisions = o.decisions;
+        if(o.cp && typeof o.cp === 'object') d.cp = o.cp;
+        if(o.firstWeek && typeof o.firstWeek === 'object') d.firstWeek = o.firstWeek;
+        if(Array.isArray(o.goals)) d.goals = o.goals;
+        if(Array.isArray(o.book)) d.book = o.book;
+        if(Array.isArray(o.yt)) d.yt = o.yt;
+      }
+    }
+    S = d;
+  }catch(e){ S = fresh(); }
+
+  var canStore = true;
+  var saveTimer = null;
+
+  function save(now){
+    if(saveTimer){ clearTimeout(saveTimer); saveTimer = null; }
+    var write = function(){
+      try{
+        localStorage.setItem(KEY, JSON.stringify(S));
+        canStore = true;
+        var p = $('#savePill');
+        p.textContent = '저장됨 ✓';
+        p.classList.add('flash');
+        setTimeout(function(){ p.textContent='자동 저장'; p.classList.remove('flash'); }, 1400);
+      }catch(err){
+        canStore = false;
+        $('#savePill').textContent = '저장 안 됨';
+        toast('이 브라우저에서는 자동 저장이 안 됩니다. 백업·공유에서 JSON으로 보관해 주세요.');
+      }
+    };
+    if(now){ write(); } else { saveTimer = setTimeout(write, 260); }
+  }
+
+  /* ---------- 화면 상태 ---------- */
+  var edit = null;
+  var delArm = null;
+  var delTimer = null;
+  var filter = { book:'전체', yt:'전체', ytStatus:'전체' };
+
+  function clearDel(){
+    delArm = null;
+    if(delTimer){ clearTimeout(delTimer); delTimer = null; }
+  }
+
+  /* ---------- 렌더 ---------- */
+  function renderGoalLine(){
+    var box = $('#goalLineBox');
+    if(edit && edit.type === 'goalline'){
+      box.innerHTML = '<textarea class="input" id="glInput" rows="3" style="font-family:var(--serif);font-size:16px;line-height:1.6">' + esc(S.goalLine) + '</textarea>'
+        + '<div class="form-actions" style="margin-top:8px">'
+        + '<button class="btn sm" data-act="cancel-edit">취소</button>'
+        + '<button class="btn primary sm" data-act="save-goalline">저장</button></div>';
+      var t = $('#glInput'); t.focus(); t.setSelectionRange(t.value.length,t.value.length);
+    }else{
+      box.innerHTML = '<blockquote class="goal-line">' + esc(S.goalLine) + '</blockquote>';
+    }
+  }
+
+  function totalCp(){ return STAGES.reduce(function(a,s){ return a + s.cps.length; },0); }
+  function doneCp(){ return STAGES.reduce(function(a,s){ return a + s.cps.filter(function(_,j){ return !!S.cp[s.id+':'+j]; }).length; },0); }
+  function doneDec(){ return DECISIONS.filter(function(d){ return (S.decisions[d.id]||{}).choice; }).length; }
+  function doneFw(){ return FIRSTWEEK.filter(function(_,i){ return !!S.firstWeek['f'+i]; }).length; }
+
+  function renderHeroStats(){
+    $('#heroStats').innerHTML =
+      '<div class="stat"><b>' + doneCp() + '/' + totalCp() + '</b><span>체크포인트</span></div>' +
+      '<div class="stat"><b>' + doneDec() + '/13</b><span>내가 정할 것</span></div>' +
+      '<div class="stat"><b>' + doneFw() + '/7</b><span>첫 주 할 일</span></div>';
+  }
+
+  function renderStages(){
+    $('#stageList').innerHTML = STAGES.map(function(s,i){
+      var done = s.cps.filter(function(_,j){ return !!S.cp[s.id+':'+j]; }).length;
+      var cp = s.cps.map(function(c,j){
+        var on = !!S.cp[s.id+':'+j];
+        return '<button class="cp' + (on?' on':'') + '" role="checkbox" aria-checked="' + on + '" data-act="cp" data-id="' + s.id + ':' + j + '">'
+          + '<span class="box" aria-hidden="true">' + (on?'✓':'') + '</span><span>' + esc(c) + '</span></button>';
+      }).join('');
+      var tasks = s.tasks.map(function(t){
+        return '<li><b>' + esc(t[0]) + '</b><span>' + esc(t[1]) + '</span></li>';
+      }).join('');
+      return '<article class="stage" id="stage-' + s.id + '" data-sunit data-title="' + esc(s.range + ' · ' + s.title) + '">'
+        + '<div class="stage-head"><span class="stage-no">' + (i+1) + '</span>'
+        + '<div><div class="stage-period">' + esc(s.range) + ' · ' + esc(s.period) + '</div><h3 class="stage-title">' + esc(s.title) + '</h3></div>'
+        + '<span class="stage-count">' + done + '/' + s.cps.length + '</span></div>'
+        + '<ul class="task-list">' + tasks + '</ul>'
+        + '<div class="cp-block"><div class="cp-label">체크포인트 — 해낸 것을 눌러 두세요</div>' + cp + '</div>'
+        + (s.note ? '<p class="note">' + esc(s.note) + '</p>' : '')
+        + (s.ask ? '<p class="ask"><span>✏️ 정할 것</span>' + esc(s.ask) + '</p>' : '')
+        + '</article>';
+    }).join('');
+  }
+
+  function renderDecisions(){
+    $('#decList').innerHTML = DECISIONS.map(function(d){
+      var cur = S.decisions[d.id] || {};
+      var chips = d.options.map(function(o){
+        var on = cur.choice === o;
+        return '<button class="chip' + (on?' on':'') + '" data-act="dec" data-id="' + d.id + '" data-val="' + esc(o) + '" aria-pressed="' + on + '">' + esc(o) + '</button>';
+      }).join('');
+      return '<div class="decision" id="dec-' + d.id + '" data-sunit data-title="' + esc(d.title) + '">'
+        + '<div class="dec-top"><span class="dec-no">' + d.n + '</span><h3 class="dec-title">' + esc(d.title) + '</h3>'
+        + '<span class="dec-when">' + esc(d.when) + '</span></div>'
+        + '<div class="chips">' + chips + '</div>'
+        + '<textarea class="memo" rows="1" data-act="dec-memo" data-id="' + d.id + '" placeholder="' + esc(d.hint || '메모 (선택)') + '">' + esc(cur.memo || '') + '</textarea>'
+        + '</div>';
+    }).join('');
+    $('#decCount').textContent = doneDec() + ' / 13';
+  }
+
+  /* 목록 공통 */
+  function itemForm(type, it){
+    var v = it || { title:'', body:'', memo:'', cat:'', status:'' };
+    var head = '<div class="form-grid">'
+      + '<label class="fl">제목<input class="input" id="f-title" value="' + esc(v.title) + '" placeholder="' + (type==='yt' ? '예: 첫 잔으로 뭘 드릴까' : type==='book' ? '예: 양조장에서 들은 한마디' : '예: 3월까지 12편 채우기') + '"></label>';
+    if(type === 'book'){
+      head += '<label class="fl">분류<select class="input" id="f-cat">' + ['1부','2부','3부','양조장','문장'].map(function(c){
+        return '<option' + (v.cat===c?' selected':'') + '>' + c + '</option>'; }).join('') + '</select></label>';
+    }
+    if(type === 'yt'){
+      head += '<label class="fl">카테고리<select class="input" id="f-cat">' + ['첫 시리즈','우리 술','양조장','해외 술','가게 에피소드'].map(function(c){
+        return '<option' + (v.cat===c?' selected':'') + '>' + c + '</option>'; }).join('') + '</select></label>';
+      head += '<label class="fl">진행상태<select class="input" id="f-status">' + ['아이디어','대본','촬영','완료'].map(function(c){
+        return '<option' + (v.status===c?' selected':'') + '>' + c + '</option>'; }).join('') + '</select></label>';
+    }
+    head += '</div>';
+    var bodyLabel = type==='yt' ? '내용 (무엇을 보여줄지, 걸리는 시간)' : type==='book' ? '내용' : '내용';
+    return '<div class="edit-form" data-sunit data-title="' + esc(v.title || '새로 적기') + '">' + head
+      + '<label class="fl">' + bodyLabel + '<textarea class="input" id="f-body" rows="3" placeholder="' + (type==='yt'?'촬영·편집에 얼마나 걸리는지도 적어 두면 좋아요':'') + '">' + esc(v.body) + '</textarea></label>'
+      + (type==='book' ? '<label class="fl">메모<textarea class="input" id="f-memo" rows="2" placeholder="왜 이 소재를 담아 두는지">' + esc(v.memo || '') + '</textarea></label>' : '')
+      + '<div class="form-actions"><button class="btn sm" data-act="cancel-edit">취소</button>'
+      + '<button class="btn primary sm" data-act="save-item" data-type="' + type + '">저장</button></div></div>';
+  }
+
+  function itemCard(type, it){
+    var del = delArm === type + ':' + it.id;
+    var tools = '<div class="item-tools">'
+      + '<button class="mini-btn" data-act="edit-item" data-type="' + type + '" data-id="' + it.id + '">수정</button>'
+      + '<button class="mini-btn' + (del?' danger':'') + '" data-act="del-item" data-type="' + type + '" data-id="' + it.id + '">' + (del?'정말 삭제?':'삭제') + '</button>'
+      + '</div>';
+    var badges = '';
+    if(type === 'book') badges = '<span class="badge">' + esc(it.cat) + '</span>';
+    if(type === 'yt') badges = '<span class="badge">' + esc(it.cat) + '</span><span class="badge st-' + esc(it.status) + '">' + esc(it.status) + '</span>';
+    if(it.builtin) badges += '<span class="badge soft">기본</span>';
+    return '<article class="item" id="item-' + it.id + '" data-sunit data-title="' + esc(it.title) + '">'
+      + '<div class="item-head"><h4 class="item-title">' + esc(it.title) + '</h4>' + tools + '</div>'
+      + (badges ? '<div class="item-badges">' + badges + '</div>' : '')
+      + (it.body ? '<p class="item-body">' + esc(it.body) + '</p>' : '')
+      + (type === 'book' && it.memo ? '<p class="item-memo">메모 · ' + esc(it.memo) + '</p>' : '')
+      + '</article>';
+  }
+
+  function renderList(type, boxSel, emptyText){
+    var box = $(boxSel);
+    var editingNew = edit && edit.type === 'item' && edit.list === type && edit.id === 'new';
+    var arr = S[type].filter(function(it){
+      if(type === 'book') return filter.book === '전체' || it.cat === filter.book;
+      if(type === 'yt'){
+        var c = filter.yt === '전체' || it.cat === filter.yt;
+        var s = filter.ytStatus === '전체' || it.status === filter.ytStatus;
+        return c && s;
+      }
+      return true;
+    });
+    var html = '';
+    if(editingNew) html += itemForm(type, null);
+    if(!arr.length && !editingNew) html += '<p class="empty">' + emptyText + '</p>';
+    arr.forEach(function(it){
+      if(edit && edit.type === 'item' && edit.list === type && edit.id === it.id){ html += itemForm(type, it); }
+      else { html += itemCard(type, it); }
+    });
+    box.innerHTML = html;
+  }
+
+  function renderFilters(){
+    $('#bookFilters').innerHTML = BOOK_CATS.map(function(c){
+      return '<button class="fchip' + (filter.book===c?' on':'') + '" data-act="filter" data-kind="book" data-val="' + esc(c) + '">' + esc(c) + '</button>';
+    }).join('');
+    $('#ytFilters').innerHTML = YT_CATS.map(function(c){
+      return '<button class="fchip' + (filter.yt===c?' on':'') + '" data-act="filter" data-kind="yt" data-val="' + esc(c) + '">' + esc(c) + '</button>';
+    }).join('');
+    $('#ytStatusFilters').innerHTML = YT_ST.map(function(c){
+      return '<button class="fchip' + (filter.ytStatus===c?' on':'') + '" data-act="filter" data-kind="ytStatus" data-val="' + esc(c) + '">' + esc(c) + '</button>';
+    }).join('');
+  }
+
+  function renderFirstWeek(){
+    $('#fwList').innerHTML = FIRSTWEEK.map(function(t,i){
+      var on = !!S.firstWeek['f'+i];
+      return '<button class="cp' + (on?' on':'') + '" role="checkbox" aria-checked="' + on + '" data-act="fw" data-id="f' + i + '">'
+        + '<span class="box" aria-hidden="true">' + (on?'✓':'') + '</span><span>' + esc(t) + '</span></button>';
+    }).join('');
+    $('#fwCount').textContent = doneFw() + ' / 7';
+  }
+
+  function renderStatic(){
+    $('#part1Rows').innerHTML = PART1.map(function(c){
+      return '<div class="row"><b>' + esc(c.n) + '</b><span>' + esc(c.t) + '<span class="r-sub">' + esc(c.b) + '</span></span></div>';
+    }).join('');
+    $('#part3Rows').innerHTML = PART3.map(function(c){
+      return '<div class="row"><b>' + esc(c.c) + '</b><span>' + esc(c.e) + '</span></div>';
+    }).join('');
+    $('#brewRows').innerHTML = BREW_REGIONS.map(function(c){
+      return '<div class="row"><b>' + esc(c.r) + '</b><span>' + esc(c.n) + ' — ' + esc(c.e) + '</span></div>';
+    }).join('');
+    $('#soloRows').innerHTML = SOLO.map(function(c){
+      return '<div class="row"><b>' + esc(c.r) + '</b><span>' + esc(c.e) + '</span></div>';
+    }).join('');
+    $('#phoneRows').innerHTML = PHONE.map(function(c){
+      return '<div class="row"><b>' + esc(c.r) + '</b><span>' + esc(c.e) + '</span></div>';
+    }).join('');
+    $('#nameList').innerHTML = NAMES.map(function(c){
+      return '<div class="row"><b>' + esc(c.n) + '</b><span>' + esc(c.w) + '<span class="r-sub">걸리는 점 · ' + esc(c.r) + '</span></span></div>';
+    }).join('');
+    $('#structRows').innerHTML = STRUCT.map(function(c){
+      return '<div class="row"><b>' + esc(c.t) + '</b><span>' + esc(c.e) + '</span></div>';
+    }).join('');
+    $('#epList').innerHTML = EPS.map(function(c){
+      return '<div class="ep-card" data-sunit data-title="' + esc(c.t) + '"><h4><span class="ep-no">' + esc(c.no) + '</span>' + esc(c.t) + '</h4>'
+        + '<p>' + esc(c.b) + '</p><span class="t">' + esc(c.m) + '</span></div>';
+    }).join('');
+    $('#gearRows').innerHTML = GEAR.map(function(c){
+      return '<div class="row"><b>' + esc(c.r) + '</b><span>' + esc(c.e) + '</span></div>';
+    }).join('');
+    $('#aiRows').innerHTML = AITOOLS.map(function(c){
+      return '<div class="row"><b>' + esc(c.r) + '</b><span>' + esc(c.e) + '</span></div>';
+    }).join('');
+    $('#chList').innerHTML = CHANNELS.map(function(c){
+      return '<div class="row"><b>' + esc(c.n) + '<span class="r-sub">' + esc(c.s) + '</span></b><span>' + esc(c.w) + '<span class="r-sub">배울 점 · ' + esc(c.l) + '</span></span></div>';
+    }).join('');
+    $('#qList').innerHTML = QUESTIONS.map(function(g){
+      return '<div class="qgroup"><h4>' + esc(g.g) + '</h4>' + g.items.map(function(q,i){
+        return '<div class="q" data-sunit data-title="' + esc(q[0]) + '"><div><b>' + esc(q[0]) + '</b>' + (q[1] ? '<em>' + esc(q[1]) + '</em>' : '') + '</div>'
+          + '<button class="add" data-act="q-to-yt" data-q="' + esc(q[0]) + '" data-hint="' + esc(q[1] || '') + '">＋ 소재</button></div>';
+      }).join('') + '</div>';
+    }).join('');
+  }
+
+  function autoGrow(el){
+    el.style.height = 'auto';
+    el.style.height = Math.min(el.scrollHeight, 220) + 'px';
+  }
+
+  function renderAll(){
+    renderGoalLine();
+    renderHeroStats();
+    renderStages();
+    renderDecisions();
+    renderFilters();
+    renderList('goals', '#goalList', '아직 적어 둔 목표가 없습니다. ＋ 추가로 하나 적어 보세요.');
+    renderList('book', '#bookList', '아직 담아 둔 책 소재가 없습니다. ＋ 소재 추가로 하나 담아 보세요.');
+    renderList('yt', '#ytList', '아직 담아 둔 유튜브 소재가 없습니다. ＋ 소재 추가, 또는 위 질문에서 담아 보세요.');
+    renderFirstWeek();
+    $$('.memo').forEach(function(t){ if(t.value) autoGrow(t); });
+  }
+
+  /* ---------- 탭 ---------- */
+  function setTab(tab, push){
+    var ok = ['goal','book','yt'];
+    if(ok.indexOf(tab) < 0) tab = 'goal';
+    $$('.tab').forEach(function(b){
+      var on = b.dataset.tab === tab;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    $$('.panel').forEach(function(p){ p.classList.toggle('active', p.dataset.panel === tab); });
+    if(push !== false){
+      try{ history.replaceState(null,'','#' + tab); }catch(e){}
+    }
+    window.scrollTo({ top:0, behavior:'auto' });
+  }
+
+  /* ---------- 토스트 ---------- */
+  var toastTimer = null;
+  function toast(msg){
+    var t = $('#toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    if(toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ t.classList.remove('show'); }, 2400);
+  }
+
+  /* ---------- 모달 ---------- */
+  var modalOpen = false;
+  function openModal(html){
+    $('#modalBox').innerHTML = html;
+    $('#modalWrap').classList.add('open');
+    document.body.classList.add('modal-open');
+    modalOpen = true;
+  }
+  function closeModal(){
+    $('#modalWrap').classList.remove('open');
+    document.body.classList.remove('modal-open');
+    modalOpen = false;
+  }
+
+  function moreMenu(){
+    openModal(
+      '<h2 class="modal-title">백업 · 공유</h2>'
+      + '<p class="modal-sub">고친 내용을 파일로 보관하거나, 채팅으로 보내기 좋게 글로 복사합니다. 모든 내용은 이 브라우저에 자동 저장됩니다.</p>'
+      + '<div class="menu">'
+      + '<button class="menu-item" data-act="export"><b>JSON으로 내보내기</b><span>모든 내용과 체크 상태를 파일 하나로 저장</span></button>'
+      + '<button class="menu-item" data-act="import"><b>JSON 불러오기</b><span>내보낸 파일로 되돌리기 (지금 내용을 덮어씁니다)</span></button>'
+      + '<button class="menu-item" data-act="copydump"><b>수정 내용 텍스트로 복사</b><span>앵두에게 채팅으로 붙여 넣기 좋은 글로 복사</span></button>'
+      + '<button class="menu-item danger" data-act="reset"><b>기본값으로 되돌리기</b><span>내가 고친 내용이 모두 사라집니다</span></button>'
+      + '</div>'
+      + '<div class="modal-actions"><button class="btn" data-act="close">닫기</button></div>'
+    );
+  }
+
+  function dumpText(){
+    var L = [];
+    var now = new Date();
+    var pad = function(n){ return (n<10?'0':'')+n; };
+    L.push('2년 계획 — 창우 님이 고친 내용');
+    L.push('(' + now.getFullYear() + '-' + pad(now.getMonth()+1) + '-' + pad(now.getDate()) + ' ' + pad(now.getHours()) + ':' + pad(now.getMinutes()) + ' 저장분)');
+    L.push('');
+    L.push('■ 한 줄 목표');
+    L.push(S.goalLine);
+    L.push('');
+    var cps = [];
+    STAGES.forEach(function(s,i){
+      var on = s.cps.filter(function(_,j){ return !!S.cp[s.id+':'+j]; });
+      if(on.length){
+        cps.push((i+1) + '단계 ' + s.title);
+        s.cps.forEach(function(c,j){ if(S.cp[s.id+':'+j]) cps.push('  ✓ ' + c); });
+      }
+    });
+    if(cps.length){ L.push('■ 해낸 체크포인트'); L = L.concat(cps); L.push(''); }
+    var fw = FIRSTWEEK.filter(function(_,i){ return !!S.firstWeek['f'+i]; });
+    if(fw.length){ L.push('■ 첫 주 할 일'); fw.forEach(function(t){ L.push('  ✓ ' + t); }); L.push(''); }
+    var dec = [];
+    DECISIONS.forEach(function(d){
+      var cur = S.decisions[d.id] || {};
+      if(cur.choice || cur.memo){
+        dec.push(d.n + '. ' + d.title + ' — ' + (cur.choice || '(아직 안 고름)'));
+        if(cur.memo) dec.push('   메모: ' + cur.memo.replace(/\n/g,' / '));
+      }
+    });
+    if(dec.length){ L.push('■ 내가 정한 것'); L = L.concat(dec); L.push(''); }
+    if(S.goals.length){
+      L.push('■ 새 목표·메모');
+      S.goals.forEach(function(g){ L.push('- ' + g.title + (g.body ? '\n  ' + g.body.replace(/\n/g,' / ') : '')); });
+      L.push('');
+    }
+    if(S.book.length){
+      L.push('■ 책 소재 (' + S.book.length + '개)');
+      S.book.forEach(function(b){ L.push('- [' + b.cat + '] ' + b.title + (b.body ? '\n  ' + b.body.replace(/\n/g,' / ') : '') + (b.memo ? '\n  메모: ' + b.memo.replace(/\n/g,' / ') : '')); });
+      L.push('');
+    }
+    if(S.yt.length){
+      L.push('■ 유튜브 소재 (' + S.yt.length + '개)');
+      S.yt.forEach(function(y){ L.push('- [' + y.cat + ' / ' + y.status + '] ' + y.title + (y.body ? '\n  ' + y.body.replace(/\n/g,' / ') : '')); });
+      L.push('');
+    }
+    return L.join('\n');
+  }
+
+  function copyText(text){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ toast('복사했어요. 채팅에 붙여 넣으면 됩니다.'); }, function(){ legacyCopy(text); });
+    }else{ legacyCopy(text); }
+  }
+  function legacyCopy(text){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try{ document.execCommand('copy'); toast('복사했어요. 채팅에 붙여 넣으면 됩니다.'); }
+    catch(e){ toast('복사가 안 됐어요. 긴 글을 길게 눌러 복사해 주세요.'); }
+    document.body.removeChild(ta);
+  }
+
+  function doExport(){
+    var payload = { app:'changwoo-plan-2y', v:1, exportedAt:new Date().toISOString(), data:S };
+    var blob = new Blob([JSON.stringify(payload, null, 2)], { type:'application/json' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    var now = new Date();
+    var pad = function(n){ return (n<10?'0':'')+n; };
+    a.href = url;
+    a.download = '2년계획-' + now.getFullYear() + pad(now.getMonth()+1) + pad(now.getDate()) + '.json';
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 3000);
+    toast('파일로 내려받았습니다.');
+  }
+
+  /* ---------- 검색 ---------- */
+  function openSearch(){
+    $('#searchOverlay').classList.add('open');
+    document.body.classList.add('modal-open');
+    var i = $('#searchInput');
+    i.value = '';
+    $('#searchMeta').textContent = '세 탭의 모든 글과 내가 적은 메모를 한 번에 찾습니다.';
+    $('#searchResults').innerHTML = '<p class="s-empty">찾고 싶은 낱말을 적어 보세요. 예: 양조장, 안동소주, 주 1편</p>';
+    setTimeout(function(){ i.focus(); }, 40);
+  }
+  function closeSearch(){
+    $('#searchOverlay').classList.remove('open');
+    document.body.classList.remove('modal-open');
+  }
+  var searchTimer = null;
+  function search(q){
+    q = (q || '').trim();
+    var box = $('#searchResults');
+    if(!q){
+      $('#searchMeta').textContent = '세 탭의 모든 글과 내가 적은 메모를 한 번에 찾습니다.';
+      box.innerHTML = '<p class="s-empty">찾고 싶은 낱말을 적어 보세요. 예: 양조장, 안동소주, 주 1편</p>';
+      return;
+    }
+    var units = [];
+    $$('[data-sunit]').forEach(function(el,i){
+      if(!el.id) el.id = 'su-' + i;
+      var panel = el.closest('.panel');
+      units.push({
+        id: el.id,
+        tab: panel ? panel.dataset.panel : 'goal',
+        title: el.getAttribute('data-title') || '',
+        text: (el.textContent || '').replace(/\s+/g,' ').trim()
+      });
+    });
+    var ql = q.toLowerCase();
+    var hits = [];
+    units.forEach(function(u){
+      if(u.text.toLowerCase().indexOf(ql) >= 0) hits.push(u);
+    });
+    $('#searchMeta').textContent = hits.length ? (hits.length + '곳에서 찾았습니다') : '찾은 것이 없습니다';
+    if(!hits.length){
+      box.innerHTML = '<p class="s-empty">‘' + esc(q) + '’이(가) 들어간 곳이 없습니다. 다른 낱말로 해 보세요.</p>';
+      return;
+    }
+    var tabName = { goal:'목표', book:'책', yt:'유튜브' };
+    box.innerHTML = hits.slice(0,40).map(function(u){
+      var idx = u.text.toLowerCase().indexOf(ql);
+      var from = Math.max(0, idx - 34), to = Math.min(u.text.length, idx + q.length + 60);
+      var pre = (from > 0 ? '…' : '') + esc(u.text.slice(from, idx));
+      var mid = '<mark>' + esc(u.text.slice(idx, idx + q.length)) + '</mark>';
+      var post = esc(u.text.slice(idx + q.length, to)) + (to < u.text.length ? '…' : '');
+      return '<button class="sres" data-act="jump" data-target="' + u.id + '">'
+        + '<span class="st">' + (tabName[u.tab] || '') + '</span>'
+        + '<div class="sn">' + esc(u.title) + '</div>'
+        + '<div class="sx">' + pre + mid + post + '</div></button>';
+    }).join('');
+  }
+
+  function jump(id){
+    var el = document.getElementById(id);
+    closeSearch();
+    if(!el) return;
+    var panel = el.closest('.panel');
+    if(panel) setTab(panel.dataset.panel, true);
+    setTimeout(function(){
+      el.scrollIntoView({ behavior:'smooth', block:'start' });
+      el.classList.add('flash');
+      setTimeout(function(){ el.classList.remove('flash'); }, 1700);
+    }, 80);
+  }
+
+  /* ---------- 저장/편집 동작 ---------- */
+  function saveItem(type){
+    var titleEl = $('#f-title');
+    var title = titleEl ? titleEl.value.trim() : '';
+    if(!title){ toast('제목을 적어 주세요.'); titleEl.focus(); return; }
+    var bodyEl = $('#f-body');
+    var catEl = $('#f-cat');
+    var stEl = $('#f-status');
+    var memoEl = $('#f-memo');
+    var item = { id: edit.id === 'new' ? uid() : edit.id, title:title, body: bodyEl ? bodyEl.value.trim() : '' };
+    if(type === 'book'){ item.cat = catEl ? catEl.value : '1부'; item.memo = memoEl ? memoEl.value.trim() : ''; }
+    if(type === 'yt'){ item.cat = catEl ? catEl.value : '첫 시리즈'; item.status = stEl ? stEl.value : '아이디어'; }
+    var arr = S[type];
+    var idx = arr.map(function(x){ return x.id; }).indexOf(edit.id);
+    if(idx >= 0){ arr[idx] = item; } else { arr.push(item); }
+    edit = null;
+    save(); renderAll();
+    toast('저장했습니다.');
+  }
+
+  /* ---------- 이벤트 ---------- */
+  document.addEventListener('click', function(e){
+    var tabBtn = e.target.closest('.tab');
+    if(tabBtn){ setTab(tabBtn.dataset.tab); return; }
+
+    var el = e.target.closest('[data-act]');
+    if(!el){
+      if(delArm){ clearDel(); renderAll(); }
+      return;
+    }
+    var act = el.dataset.act;
+
+    /* 체크포인트 */
+    if(act === 'cp'){
+      var k = el.dataset.id;
+      if(S.cp[k]) delete S.cp[k]; else S.cp[k] = true;
+      save(); renderStages(); renderHeroStats();
+      return;
+    }
+    if(act === 'fw'){
+      var f = el.dataset.id;
+      if(S.firstWeek[f]) delete S.firstWeek[f]; else S.firstWeek[f] = true;
+      save(); renderFirstWeek(); renderHeroStats();
+      return;
+    }
+    /* 정할 것 */
+    if(act === 'dec'){
+      var id = el.dataset.id, val = el.dataset.val;
+      var cur = S.decisions[id] || {};
+      if(cur.choice === val){ delete cur.choice; } else { cur.choice = val; }
+      S.decisions[id] = cur;
+      save(); renderDecisions(); renderHeroStats();
+      return;
+    }
+    /* 목표 문장 */
+    if(act === 'edit-goalline'){ clearDel(); edit = { type:'goalline' }; renderGoalLine(); return; }
+    if(act === 'save-goalline'){
+      var v = $('#glInput').value.trim();
+      if(!v){ toast('문장을 적어 주세요.'); return; }
+      S.goalLine = v; edit = null; save(); renderGoalLine(); toast('목표 문장을 고쳤습니다.');
+      return;
+    }
+    if(act === 'cancel-edit'){ edit = null; clearDel(); renderAll(); return; }
+    /* 아이템 */
+    if(act === 'new-item'){
+      clearDel(); edit = { type:'item', list: el.dataset.type, id:'new' }; renderAll();
+      setTimeout(function(){
+        var box = el.dataset.type === 'book' ? '#bookList' : el.dataset.type === 'yt' ? '#ytList' : '#goalList';
+        var t = $(box + ' #f-title'); if(t) t.focus();
+      }, 30);
+      return;
+    }
+    if(act === 'edit-item'){ clearDel(); edit = { type:'item', list: el.dataset.type, id: el.dataset.id }; renderAll(); return; }
+    if(act === 'save-item'){ saveItem(el.dataset.type); return; }
+    if(act === 'del-item'){
+      var key = el.dataset.type + ':' + el.dataset.id;
+      if(delArm !== key){
+        clearDel(); delArm = key; renderAll();
+        delTimer = setTimeout(function(){ if(delArm === key){ clearDel(); renderAll(); } }, 4000);
+        return;
+      }
+      var type = el.dataset.type, tid = el.dataset.id;
+      S[type] = S[type].filter(function(x){ return x.id !== tid; });
+      clearDel(); save(); renderAll(); toast('지웠습니다.');
+      return;
+    }
+    if(act === 'filter'){
+      var kind = el.dataset.kind;
+      filter[kind] = el.dataset.val;
+      renderFilters(); renderAll();
+      return;
+    }
+    if(act === 'q-to-yt'){
+      S.yt.push({ id:uid(), cat:'가게 에피소드', status:'아이디어', title: el.dataset.q, body: el.dataset.hint || '' });
+      save(); renderAll();
+      toast('유튜브 소재에 담았어요. 유튜브 탭에서 볼 수 있습니다.');
+      return;
+    }
+    /* 검색 결과로 이동 */
+    if(act === 'jump'){ jump(el.dataset.target); return; }
+    /* 백업·공유 */
+    if(act === 'close'){ closeModal(); return; }
+    if(act === 'export'){ doExport(); return; }
+    if(act === 'import'){ closeModal(); $('#importFile').value = ''; $('#importFile').click(); return; }
+    if(act === 'copydump'){
+      var text = dumpText();
+      openModal('<h2 class="modal-title">수정 내용 텍스트</h2>'
+        + '<p class="modal-sub">아래 글이 그대로 복사됩니다. 앵두에게 채팅으로 붙여 넣으면 이 내용을 읽고 도와줍니다.</p>'
+        + '<textarea class="dump" id="dumpArea" readonly>' + esc(text) + '</textarea>'
+        + '<div class="modal-actions"><button class="btn" data-act="close">닫기</button>'
+        + '<button class="btn primary" data-act="copy-dump">복사</button></div>');
+      return;
+    }
+    if(act === 'copy-dump'){
+      var area = $('#dumpArea');
+      area.select();
+      copyText(area.value);
+      return;
+    }
+    if(act === 'reset'){
+      openModal('<h2 class="modal-title">기본값으로 되돌릴까요?</h2>'
+        + '<p class="modal-sub">지금까지 고른 것, 체크한 것, 적어 둔 메모와 소재가 <b>모두 사라지고</b> 처음 상태로 돌아갑니다. 되돌릴 수 없습니다.</p>'
+        + '<div class="modal-actions"><button class="btn" data-act="close">취소</button>'
+        + '<button class="btn danger" data-act="reset2">계속</button></div>');
+      return;
+    }
+    if(act === 'reset2'){
+      openModal('<h2 class="modal-title">정말 되돌립니다</h2>'
+        + '<p class="modal-sub">실수로 누르는 일이 없도록, 아래 칸에 <b>초기화</b>라고 적어 주세요.</p>'
+        + '<input class="input" id="resetWord" placeholder="초기화" autocomplete="off">'
+        + '<div class="modal-actions"><button class="btn" data-act="close">취소</button>'
+        + '<button class="btn danger" id="resetGo" data-act="reset3" disabled>되돌리기</button></div>');
+      var w = $('#resetWord');
+      w.addEventListener('input', function(){ $('#resetGo').disabled = (w.value.trim() !== '초기화'); });
+      setTimeout(function(){ w.focus(); }, 50);
+      return;
+    }
+    if(act === 'reset3'){
+      S = fresh();
+      edit = null; clearDel();
+      filter = { book:'전체', yt:'전체', ytStatus:'전체' };
+      save(true); renderAll(); closeModal(); toast('처음 상태로 되돌렸습니다.');
+      return;
+    }
+  });
+
+  /* 메모·입력 */
+  document.addEventListener('input', function(e){
+    var t = e.target;
+    if(t.dataset && t.dataset.act === 'dec-memo'){
+      var id = t.dataset.id;
+      var cur = S.decisions[id] || {};
+      cur.memo = t.value;
+      S.decisions[id] = cur;
+      save();
+      autoGrow(t);
+    }
+  });
+
+  /* 키보드 */
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape'){
+      if($('#searchOverlay').classList.contains('open')) closeSearch();
+      else if(modalOpen) closeModal();
+    }
+    if((e.metaKey || e.ctrlKey) && e.key === 'k'){ e.preventDefault(); openSearch(); }
+  });
+
+  $('#btnSearch').addEventListener('click', openSearch);
+  $('#searchClose').addEventListener('click', closeSearch);
+  $('#searchOverlay').addEventListener('click', function(e){ if(e.target === this) closeSearch(); });
+  $('#btnMore').addEventListener('click', moreMenu);
+  $('#modalWrap').addEventListener('click', function(e){ if(e.target === this) closeModal(); });
+  $('#searchInput').addEventListener('input', function(e){
+    var q = e.target.value;
+    if(searchTimer) clearTimeout(searchTimer);
+    searchTimer = setTimeout(function(){ search(q); }, 120);
+  });
+
+  /* 불러오기 */
+  $('#importFile').addEventListener('change', function(e){
+    var file = e.target.files && e.target.files[0];
+    if(!file) return;
+    var reader = new FileReader();
+    reader.onload = function(){
+      try{
+        var o = JSON.parse(reader.result);
+        var data = (o && o.data) ? o.data : o;
+        if(!data || typeof data !== 'object' || typeof data.goalLine !== 'string'){ throw new Error('format'); }
+        openModal('<h2 class="modal-title">이 파일로 불러올까요?</h2>'
+          + '<p class="modal-sub">지금 이 브라우저에 있는 내용을 <b>덮어씁니다</b>. 먼저 ‘JSON으로 내보내기’로 지금 것을 저장해 두면 안전합니다.</p>'
+          + '<div class="modal-actions"><button class="btn" data-act="close">취소</button>'
+          + '<button class="btn primary" id="doImport">불러오기</button></div>');
+        $('#doImport').addEventListener('click', function(){
+          var nd = fresh();
+          if(typeof data.goalLine === 'string') nd.goalLine = data.goalLine;
+          if(data.decisions && typeof data.decisions === 'object') nd.decisions = data.decisions;
+          if(data.cp && typeof data.cp === 'object') nd.cp = data.cp;
+          if(data.firstWeek && typeof data.firstWeek === 'object') nd.firstWeek = data.firstWeek;
+          if(Array.isArray(data.goals)) nd.goals = data.goals;
+          if(Array.isArray(data.book)) nd.book = data.book;
+          if(Array.isArray(data.yt)) nd.yt = data.yt;
+          S = nd; edit = null; clearDel();
+          save(true); renderAll(); closeModal();
+          toast('불러왔습니다.');
+        });
+      }catch(err){
+        toast('이 파일은 2년 계획 백업 파일이 아닙니다.');
+      }
+    };
+    reader.readAsText(file);
+  });
+
+  /* 탭 해시 */
+  window.addEventListener('hashchange', function(){
+    var h = (location.hash || '').replace('#','');
+    if(['goal','book','yt'].indexOf(h) >= 0) setTab(h, false);
+  });
+
+  /* 시작 */
+  renderStatic();
+  renderAll();
+  var startTab = (location.hash || '').replace('#','');
+  if(['goal','book','yt'].indexOf(startTab) >= 0) setTab(startTab, false);
+})();
+</script>
+</body>
+</html>
