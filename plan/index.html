@@ -1159,10 +1159,20 @@
     }
     S = d;
     if(!S.brewMigrated){
+      var have = {};
+      (S.brewLog || []).forEach(function(x){ have[(x.title || '').trim()] = 1; });
       (S.book || []).forEach(function(b){
-        if(b.cat === '양조장'){
+        if(b.cat === '양조장' && !have[(b.title || '').trim()]){
           S.brewLog.push({ id:b.id || uid(), title:b.title || '', body:b.body || '', memo:b.memo || '', region:'', status:'가고 싶음', builtin:!!b.builtin });
         }
+      });
+      var seenB = {};
+      S.brewLog = (S.brewLog || []).filter(function(x){
+        if(!x.builtin) return true;
+        var k = (x.title || '').trim();
+        if(seenB[k]) return false;
+        seenB[k] = 1;
+        return true;
       });
       S.book = (S.book || []).filter(function(b){ return b.cat !== '양조장'; });
       S.brewMigrated = true;
@@ -1408,7 +1418,7 @@
     }
     box.innerHTML = arr.map(function(b){
       var v = brewVisit(b.n);
-      var minBadge = b.solo ? '혼자·둘 가능' : ((b.m === '확인 필요' || b.m === '문의' || b.m === '교육 과정') ? b.m : '최소 ' + b.m);
+      var minBadge = b.solo ? '혼자·둘 가능' : (['확인 필요','문의','교육 과정','개별 시음'].indexOf(b.m) >= 0 ? b.m : '최소 ' + b.m);
       var link = b.u ? '<a class="brew-link" href="' + esc(b.u) + '" target="_blank" rel="noopener noreferrer">홈페이지 열기 ↗</a>' : '';
       return '<article class="brew' + (v.done ? ' done' : '') + '" data-sunit data-title="' + esc(b.n + ' · ' + b.a) + '">'
         + '<div class="brew-head"><div class="brew-name">' + esc(b.n) + '<span class="brew-area">' + esc(b.a) + '</span></div>'
