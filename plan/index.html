@@ -1166,18 +1166,18 @@
           S.brewLog.push({ id:b.id || uid(), title:b.title || '', body:b.body || '', memo:b.memo || '', region:'', status:'가고 싶음', builtin:!!b.builtin });
         }
       });
-      var seenB = {};
-      S.brewLog = (S.brewLog || []).filter(function(x){
-        if(!x.builtin) return true;
-        var k = (x.title || '').trim();
-        if(seenB[k]) return false;
-        seenB[k] = 1;
-        return true;
-      });
       S.book = (S.book || []).filter(function(b){ return b.cat !== '양조장'; });
       S.brewMigrated = true;
       try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e2){}
     }
+    var seenB = {};
+    S.brewLog = (S.brewLog || []).filter(function(x){
+      if(!x.builtin) return true;
+      var k = (x.title || '').trim();
+      if(seenB[k]) return false;
+      seenB[k] = 1;
+      return true;
+    });
   }catch(e){ S = fresh(); }
 
   var canStore = true;
