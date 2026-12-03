@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>2년 계획 · 서창우</title>
-<meta name="description" content="2026년 12월부터 2028년 11월까지 — 매장을 정리하고 '술에 관련된 사람'으로 서는 2년 계획. 목표·책·유튜브 소재를 한 곳에 모으고 고칠 수 있는 수첩.">
+<meta name="description" content="2026년 12월부터 2028년 11월까지 — 매장을 정리하고 '술에 관련된 사람'으로 서는 2년 계획. 목표·책·양조장·유튜브 소재를 한 곳에 모으고 고칠 수 있는 수첩.">
 <meta name="theme-color" content="#FAF6F0">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23FAF6F0'/%3E%3Ccircle cx='32' cy='32' r='19' fill='none' stroke='%23B86E2A' stroke-width='2.5'/%3E%3Ccircle cx='32' cy='32' r='11' fill='none' stroke='%233E5641' stroke-width='2.5'/%3E%3Ccircle cx='32' cy='32' r='3.5' fill='%23B86E2A'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -66,10 +66,11 @@
   .icon-btn:hover{border-color:var(--amber-line)}
   .icon-btn .lbl{display:none}
   @media(min-width:760px){ .icon-btn .lbl{display:inline} }
-  .tabs{max-width:920px;margin:0 auto;padding:0 16px 10px;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+  .tabs{max-width:920px;margin:0 auto;padding:0 16px 10px;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
   .tab{display:flex;align-items:center;justify-content:center;gap:6px;padding:9px 4px;border-radius:11px;border:1px solid transparent;font-size:13.5px;font-weight:500;color:var(--ink-soft);white-space:nowrap;overflow:hidden;transition:background .2s,color .2s}
   .tab .t-short{display:none}
-  @media(max-width:600px){ .tab .t-long{display:none} .tab .t-short{display:inline} }
+  @media(max-width:600px){ .tab .t-long{display:none} .tab .t-short{display:inline} .tabs{gap:5px} .tab{padding:8px 2px;font-size:12.5px;gap:4px;letter-spacing:-.03em} }
+  @media(max-width:380px){ .tab{font-size:12px;padding:8px 1px;gap:3px} }
   .tab.active{background:var(--green);color:#F7F3EA;box-shadow:0 2px 10px rgba(62,86,65,.22)}
   .tab:not(.active){background:rgba(255,255,255,.66);border-color:var(--line-soft)}
   .tab:not(.active):hover{background:#F5EDE0;border-color:var(--line)}
@@ -190,6 +191,39 @@
   .mini-btn.danger{color:var(--danger);border-color:#E7C0B8;background:var(--danger-soft)}
   .item-body{margin-top:7px;font-size:13.5px;color:var(--ink-soft);white-space:pre-wrap;word-break:keep-all}
   .item-memo{margin-top:8px;font-size:12.5px;color:var(--amber-deep);background:#FBF3E7;border-radius:8px;padding:7px 10px;white-space:pre-wrap;word-break:keep-all}
+
+  /* 양조장 */
+  .brew{border:1px solid var(--line-soft);border-radius:12px;padding:12px 13px 11px;margin-top:9px;background:#fff;scroll-margin-top:118px;transition:border-color .15s,background .15s}
+  .brew.done{border-color:var(--green-line);background:#FBFCF8}
+  .brew-head{display:flex;align-items:flex-start;gap:8px}
+  .brew-name{flex:1;min-width:0;font-size:15px;font-weight:700;word-break:keep-all;overflow-wrap:break-word}
+  .brew-area{display:block;font-size:11.5px;color:var(--ink-faint);font-weight:500;margin-top:2px}
+  .brew-tools{flex:none;display:flex;flex-direction:column;gap:4px;align-items:flex-end}
+  .visit-btn{font-size:11.5px;border:1px solid var(--line);border-radius:8px;padding:4px 8px;background:#fff;color:var(--ink-faint);white-space:nowrap}
+  .visit-btn.on{background:var(--green);border-color:var(--green);color:#F7F3EA;font-weight:700}
+  .brew-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
+  .brew-line{display:flex;gap:7px;font-size:12.5px;color:var(--ink-soft);margin-top:5px;word-break:keep-all}
+  .brew-line > b{flex:none;min-width:38px;font-size:11px;font-weight:700;color:var(--amber-deep);padding-top:2px}
+  .brew-tip{margin-top:7px;font-size:12.5px;color:var(--ink-soft);background:#FBF6EE;border-radius:8px;padding:7px 10px;word-break:keep-all}
+  .brew-memo{margin-top:8px;font-size:12.5px;line-height:1.6;min-height:36px;border-color:#EFE2D0}
+  .brew-link{display:inline-block;margin-top:7px;font-size:11.5px;color:var(--amber);border-bottom:1px solid var(--amber-line)}
+
+  /* 양조장 지도 */
+  .map-wrap{margin-top:12px;background:linear-gradient(180deg,#F8F2E7,#FCF8F2);border:1px solid var(--line-soft);border-radius:14px;padding:6px 4px 2px}
+  .kr-map{display:block;width:100%;max-width:340px;height:auto;margin:0 auto;font-family:var(--sans);-webkit-tap-highlight-color:transparent}
+  .map-g{cursor:pointer;outline:none}
+  .map-region{fill:#EFE7D8;stroke:#FAF6F0;stroke-width:2.5;stroke-linejoin:round;transition:fill .18s}
+  .map-g:hover .map-region{fill:#E6D6BE}
+  .map-g.on .map-region{fill:var(--green)}
+  .map-g.on .map-name{fill:#FFFFFF}
+  .map-g.on .map-pill{fill:rgba(255,255,255,.24);stroke:none}
+  .map-g.on .map-count{fill:#F3F0E6}
+  .map-g:focus-visible .map-region{stroke:var(--amber);stroke-width:3.5}
+  .map-name{fill:var(--ink-soft);font-size:13px;font-weight:700;text-anchor:middle;pointer-events:none}
+  .map-count{fill:var(--ink-faint);font-size:10px;font-weight:700;text-anchor:middle;pointer-events:none}
+  .map-pill{fill:#F7F1E6;stroke:rgba(35,31,32,.05);pointer-events:none}
+  .map-hint{margin-top:10px;font-size:12.5px;color:var(--ink-soft);background:#FBF6EE;border:1px dashed var(--line);border-radius:10px;padding:9px 11px;word-break:keep-all}
+  .mini-btn.on{background:var(--green);border-color:var(--green);color:#F7F3EA;font-weight:700}
   .badge{flex:none;font-size:10.5px;letter-spacing:.02em;border-radius:6px;padding:2px 7px;background:var(--amber-soft);color:var(--amber-deep);font-weight:700;white-space:nowrap}
   .badge.soft{background:#F3EEE6;color:var(--ink-faint);font-weight:500}
   .badge.st-아이디어{background:#F1EDE6;color:#6E665D}
@@ -324,6 +358,7 @@
   <nav class="tabs" role="tablist" aria-label="2년 계획 갈래">
     <button class="tab active" role="tab" aria-selected="true" data-tab="goal"><span aria-hidden="true">🎯</span><span class="t-long">2년간의 목표</span><span class="t-short">목표</span></button>
     <button class="tab" role="tab" aria-selected="false" data-tab="book"><span aria-hidden="true">📖</span><span class="t-long">책 집필 소재</span><span class="t-short">책</span></button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="brew"><span aria-hidden="true">🍶</span><span class="t-long">양조장</span><span class="t-short">양조장</span></button>
     <button class="tab" role="tab" aria-selected="false" data-tab="yt"><span aria-hidden="true">🎬</span><span class="t-long">유튜브 소재</span><span class="t-short">유튜브</span></button>
   </nav>
 </header>
@@ -456,6 +491,7 @@
         </div>
       </div>
       <p class="ask"><span>✏️ 정할 것</span>사람으로 묶을지 지역으로 묶을지. 사람 쪽이 읽기는 재밌고, 지역 쪽이 정리는 쉽다.</p>
+      <p class="note">어느 양조장을 언제 갈지는 <b>🍶 양조장</b> 탭에 모았습니다 — 지역별 목록, 방문 체크, 다녀온 기록까지. <button class="mini-btn" data-act="goto-brew">양조장 탭 열기 →</button></p>
       <p class="warn">⚠️ 시점이 어긋난다. “내년에 책을 한 권”이라고 했는데 이 타임라인의 초고 완성은 2028년 상반기라 1년 늦다. 1부를 2027년 안에 먼저 끝내고 2부는 탐방하면서 쌓는 순서가 낫다.</p>
     </section>
 
@@ -478,18 +514,6 @@
       <p class="note">전통주 출고액은 전년보다 6.9% 감소한 값이다. “양조장이 2,000개 가까이”라는 말은 전통주 면허 1,900개와 맞는다.</p>
     </section>
 
-    <section class="card" data-sunit data-title="양조장 참고 목록">
-      <h2 class="card-title">양조장 참고 목록 <span class="badge soft">2026-11-28 조사</span></h2>
-      <p class="card-sub">'좋은 술이란 무엇인가'를 찾아다니는 여행용 목록. 술을 빚는 법을 배우는 게 아니라, <b>빚는 사람을 만나고 그 술을 마셔 보는</b> 데 초점을 맞췄다.</p>
-      <div class="rows" id="brewRows"></div>
-      <p class="note">주말에 문을 닫는 곳이 많다. 양조장은 공장이라 주말 휴무가 흔하고, 찾아가는 양조장 프로그램은 10~15인 이상을 요구하는 곳이 절반이 넘는다.</p>
-      <h3 style="font-size:15px;margin:16px 0 2px">혼자·둘이 가도 되는 곳</h3>
-      <p class="card-sub">최소 인원 1~4인 기준. 숫자가 작다고 프로그램이 열린다는 뜻은 아니고, 4인 이상 모여야 개설되는 곳(술지움)은 따로 표시했다.</p>
-      <div class="rows" id="soloRows"></div>
-      <h3 style="font-size:15px;margin:16px 0 2px">방문 전 전화로 확인할 다섯 가지</h3>
-      <div class="rows" id="phoneRows"></div>
-    </section>
-
     <section class="card" data-sunit data-title="내 책 소재">
       <div class="row-between">
         <h2 class="card-title">내 책 소재</h2>
@@ -500,7 +524,128 @@
       <div id="bookList"></div>
     </section>
 
-    <p class="foot">양조장 전체 목록과 출처는 <code>brewery-visits/양조장-방문-목록.md</code>,<br>책 구상 원문은 <code>memory/topics/liquor-book/TOPIC.md</code>에 있습니다.</p>
+    <p class="foot">책 구상 원문은 <code>memory/topics/liquor-book/TOPIC.md</code>에 있습니다.<br>양조장 전체 목록·주소·출처는 <b>🍶 양조장</b> 탭에서 봅니다.</p>
+  </section>
+
+  <!-- ================= 양조장 ================= -->
+  <section class="panel" id="panel-brew" data-panel="brew">
+
+    <section class="card hero" data-sunit data-title="양조장 탐방 — 빚는 사람을 만나다">
+      <span class="kicker">양조장 탐방</span>
+      <h2 class="card-title" style="font-size:22px;margin-top:6px">빚는 사람을 만나고, 그 술을 마셔 본다</h2>
+      <p class="lede">술을 빚는 법을 배우는 여행이 아니라, <b>빚는 사람을 만나고 그 술을 마셔 보는</b> 여행. 2026-11-28에 조사해 둔 전국 양조장을 지역별로 골라 보고, 다녀온 곳은 체크와 메모를 남긴다.</p>
+      <div class="stats">
+        <div class="stat"><b id="brewTotal">47</b><span>정리한 양조장</span></div>
+        <div class="stat"><b id="brewSolo">12</b><span>혼자·둘이 가도 되는 곳</span></div>
+        <div class="stat"><b id="brewDone">0</b><span>방문 완료</span></div>
+      </div>
+    </section>
+
+    <section class="card" data-sunit data-title="탐방 전에 알아 둘 세 가지">
+      <h2 class="card-title">탐방 전에 알아 둘 세 가지</h2>
+      <p class="card-sub">목록보다 먼저 이 세 가지가 발목을 잡는다. 여기서 걸러야 헛걸음이 없다.</p>
+      <ol class="crit">
+        <li><b>주말에 문을 닫는 곳이 많다</b><span>양조장은 공장이라 주말 휴무가 흔하다. 국순당 주향로(일·월), 전주이강주(토·일), 추성고을(토·일), 술아원(토·일), 모월(토·일), 문배주(토·일)가 그렇다. 토요일 낮이 기본이라면 산사원·금풍양조·다농바이오·두루미·양평맑은술도가 쪽이 현실적이다.</span></li>
+        <li><b>최소 인원이 발목을 잡는다</b><span>찾아가는 양조장 프로그램은 10~15인 이상을 요구하는 곳이 절반이 넘는다. 혼자나 둘이 갈 계획이면 아래 ‘혼자·둘이 가도 되는 곳 12곳’을 먼저 본다.</span></li>
+        <li><b>마시고 어떻게 돌아올지가 숙제다</b><span>양조장은 대부분 대중교통이 불편한 곳에 있어 시음 뒤 운전 문제가 생긴다. 차를 두고 가는 코스이거나, 술은 사서 집에서 마시는 방식이 안전하다.</span></li>
+      </ol>
+    </section>
+
+    <section class="card" id="brewMapCard" data-sunit data-title="양조장 지도 — 지역 고르기">
+      <div class="row-between">
+        <h2 class="card-title">지도에서 지역 고르기</h2>
+        <button class="mini-btn" data-act="map-all" id="mapAllBtn" aria-pressed="true">전체 보기</button>
+      </div>
+      <p class="card-sub">지역을 누르면 그 지역의 양조장과 대표 술만 아래 목록에 나타납니다. 같은 지역을 한 번 더 누르면 전체로 돌아옵니다.</p>
+      <div class="map-wrap">
+        <svg class="kr-map" viewBox="0 0 360 500" role="group" aria-label="대한민국 양조장 지도 — 지역을 눌러 고르기">
+          <g class="map-g" data-region="경기·인천" role="button" tabindex="0" aria-pressed="false" aria-label="경기·인천">
+            <path class="map-region" d="M78,120 L150,95 L195,84 L208,122 L204,158 L196,186 L150,190 L100,186 L84,186 L72,168 L82,150 L70,138 Z"/>
+            <text class="map-name" x="150" y="106">경기·인천</text>
+            <rect class="map-pill" x="131" y="112" width="38" height="16" rx="8"/>
+            <text class="map-count" x="150" y="124">15곳</text>
+          </g>
+          <g class="map-g" data-region="서울" role="button" tabindex="0" aria-pressed="false" aria-label="서울">
+            <circle class="map-region" cx="126" cy="158" r="24"/>
+            <text class="map-name" x="126" y="155">서울</text>
+            <text class="map-count" x="126" y="169">5곳</text>
+          </g>
+          <g class="map-g" data-region="강원" role="button" tabindex="0" aria-pressed="false" aria-label="강원">
+            <path class="map-region" d="M195,84 L245,72 L285,86 L292,132 L296,156 L300,178 L294,200 L296,222 L258,208 L212,190 L196,186 L204,158 L208,122 Z"/>
+            <text class="map-name" x="250" y="120">강원</text>
+            <rect class="map-pill" x="232" y="126" width="36" height="16" rx="8"/>
+            <text class="map-count" x="250" y="138">5곳</text>
+          </g>
+          <g class="map-g" data-region="충청" role="button" tabindex="0" aria-pressed="false" aria-label="충청">
+            <path class="map-region" d="M196,186 L212,190 L258,208 L262,242 L246,264 L206,270 L166,262 L128,258 L98,252 L84,252 L66,238 L82,222 L72,205 L84,186 L100,186 L150,190 Z"/>
+            <text class="map-name" x="178" y="218">충청</text>
+            <rect class="map-pill" x="159" y="224" width="38" height="16" rx="8"/>
+            <text class="map-count" x="178" y="236">7곳</text>
+          </g>
+          <g class="map-g" data-region="전라" role="button" tabindex="0" aria-pressed="false" aria-label="전라">
+            <path class="map-region" d="M128,258 L166,262 L206,270 L210,310 L214,344 L206,358 L192,370 L176,378 L160,368 L144,376 L128,366 L110,372 L96,362 L76,348 L84,330 L70,318 L86,305 L78,286 L92,268 L84,252 L98,252 Z"/>
+            <text class="map-name" x="140" y="304">전라</text>
+            <rect class="map-pill" x="121" y="310" width="38" height="16" rx="8"/>
+            <text class="map-count" x="140" y="322">8곳</text>
+          </g>
+          <g class="map-g" data-region="경상" role="button" tabindex="0" aria-pressed="false" aria-label="경상">
+            <path class="map-region" d="M258,208 L296,222 L294,244 L298,266 L292,288 L288,310 L292,330 L280,348 L268,360 L252,368 L240,356 L222,364 L206,358 L214,344 L210,310 L206,270 L246,264 L262,242 Z"/>
+            <text class="map-name" x="256" y="268">경상</text>
+            <rect class="map-pill" x="237" y="274" width="38" height="16" rx="8"/>
+            <text class="map-count" x="256" y="286">5곳</text>
+          </g>
+          <g class="map-g" data-region="제주" role="button" tabindex="0" aria-pressed="false" aria-label="제주">
+            <path class="map-region" d="M162,450 C166,436 192,430 214,436 C232,442 242,454 236,466 C226,482 188,486 172,474 C162,467 160,458 162,450 Z"/>
+            <text class="map-name" x="200" y="456">제주</text>
+            <rect class="map-pill" x="181" y="460" width="38" height="15" rx="7.5"/>
+            <text class="map-count" x="200" y="471">2곳</text>
+          </g>
+        </svg>
+      </div>
+      <p class="map-hint" id="mapHint">7개 권역 · 47곳 — 지역을 눌러 보세요.</p>
+    </section>
+
+    <section class="card" id="brewListCard" data-sunit data-title="지역별 양조장 목록">
+      <div class="row-between">
+        <h2 class="card-title">지역별 양조장 목록</h2>
+        <span class="count-badge" id="brewCount">0 / 47곳</span>
+      </div>
+      <p class="card-sub">지역과 방문 상태로 골라 본다. 다녀온 곳은 <b>방문 완료</b>를 눌러 두고, 그 아래 칸에 감상이나 물어볼 것을 적어 두면 된다.</p>
+      <div class="filters" id="brewRegionFilters"></div>
+      <div class="filters" id="brewStateFilters"></div>
+      <div id="brewList"></div>
+      <p class="note">가격·운영시간은 바뀐다. 2019~2021년 자료에서 가져온 값은 특히 확인이 필요하다. 방문 전에 아래 다섯 가지를 전화로 물어본다.</p>
+    </section>
+
+    <section class="card" data-sunit data-title="혼자·둘이 가도 되는 곳 12곳">
+      <h2 class="card-title">혼자·둘이 가도 되는 곳 <span class="badge soft">12곳</span></h2>
+      <p class="card-sub">최소 인원 1~4인 기준. 숫자가 작다고 프로그램이 열린다는 뜻은 아니고, 4인 이상 모여야 개설되는 곳(술지움)은 따로 표시했다.</p>
+      <div class="rows" id="soloRows"></div>
+    </section>
+
+    <section class="card" data-sunit data-title="방문 전 전화로 확인할 다섯 가지">
+      <h2 class="card-title">방문 전 전화로 확인할 다섯 가지</h2>
+      <p class="card-sub">예약을 잡을 때 이 다섯 개를 한 번에 물으면 된다.</p>
+      <div class="rows" id="phoneRows"></div>
+    </section>
+
+    <section class="card" data-sunit data-title="묶어서 다니기 좋은 조합">
+      <h2 class="card-title">묶어서 다니기 좋은 조합</h2>
+      <p class="card-sub">한 번 나가면 두 곳을 보는 편이 낫다. 이미 확인해 둔 조합이다.</p>
+      <div class="rows" id="courseRows"></div>
+    </section>
+
+    <section class="card" data-sunit data-title="내 양조장 기록·메모">
+      <div class="row-between">
+        <h2 class="card-title">내 양조장 기록 · 메모</h2>
+        <button class="btn sm" data-act="new-brewlog">＋ 기록 추가</button>
+      </div>
+      <p class="card-sub">가고 싶은 곳, 다녀온 곳의 감상, 만난 사람의 말. 위 목록에 없는 곳도 여기에 적어 둘 수 있다.</p>
+      <div class="filters" id="brewLogFilters"></div>
+      <div id="brewLogList"></div>
+    </section>
+
+    <p class="foot">전체 조사 원문·주소·출처는 <code>brewery-visits/양조장-방문-목록.md</code>(2026-11-28 조사)에 있습니다.<br>여기서 체크하고 적은 내용은 이 브라우저에 자동 저장됩니다.</p>
   </section>
 
   <!-- ================= 유튜브 ================= -->
@@ -648,10 +793,10 @@
 <div class="overlay" id="searchOverlay" role="dialog" aria-modal="true" aria-label="검색">
   <div class="search-panel">
     <div class="search-top">
-      <input class="search-input" id="searchInput" type="search" placeholder="목표·책·유튜브 소재 찾기" autocomplete="off">
+      <input class="search-input" id="searchInput" type="search" placeholder="목표·책·양조장·유튜브 소재 찾기" autocomplete="off">
       <button class="search-close" id="searchClose" aria-label="닫기">✕</button>
     </div>
-    <div class="search-meta" id="searchMeta">세 탭의 모든 글과 내가 적은 메모를 한 번에 찾습니다.</div>
+    <div class="search-meta" id="searchMeta">네 탭의 모든 글과 내가 적은 메모를 한 번에 찾습니다.</div>
     <div class="search-results" id="searchResults"></div>
   </div>
 </div>
@@ -764,15 +909,7 @@
     { c:'오세아니아', e:'피지·사모아(카바) — 술이 아니라 의례 음료. 비중을 줄이거나 빼도 된다' }
   ];
 
-  var BREW_REGIONS = [
-    { r:'서울', n:'5곳', e:'삼해소주가(마포)·같이양조장(합정)·온지술도가(은평) 등. 차 없이 지하철로 반나절' },
-    { r:'경기·인천', n:'15곳', e:'산사원(포천)·금풍양조(강화)·인천탁주(부평)·술지움(가평) 등 당일 코스가 제일 두텁다' },
-    { r:'강원', n:'5곳', e:'예술주조(춘천)·두루미(철원)·국순당 주향로(횡성)·모월(원주)' },
-    { r:'충청', n:'7곳', e:'다농바이오(충주)·신평양조장(당진)·한산소곡주(서천)·화양(청주)' },
-    { r:'전라', n:'8곳', e:'추성고을(담양)·해창(해남)·전주이강주·태인합동주조장(정읍)' },
-    { r:'경상', n:'5곳', e:'안동소주 세 곳(명인·조옥화·밀과노닐다)·문경주조·솔송주(함양)' },
-    { r:'제주', n:'2곳', e:'제주고소리술익는집(서귀포)·제주샘주 — 비행기' }
-  ];
+  var BREW_REGIONS = ['서울','경기·인천','강원','충청','전라','경상','제주'];
 
   var SOLO = [
     { r:'산사원', e:'포천 · 관람 제한 없음 · 박물관 + 자유 시음 4,000원' },
@@ -795,6 +932,80 @@
     { r:'포함 범위', e:'“참가비에 시음과 빚은 술이 포함인지, 1인 기준인지 단체 기준인지”' },
     { r:'돌아올 길', e:'“차를 두고 갈 수 있는지 / 대리운전이나 대중교통이 있는지”' },
     { r:'가격', e:'“지금도 그 가격인지” — 2019~2021년 자료에서 가져온 값은 바뀌었을 수 있다' }
+  ];
+
+  var COURSES = [
+    { r:'강화 하루', e:'금풍양조(오전 마스터클래스) + 연미정 와이너리(오후 와인투어). 한 번 건너가면 두 곳을 봅니다.' },
+    { r:'충주 하루', e:'다농바이오(오전 투어) + 중원당(14~17시). 투어 시작 시간은 예약할 때 확인.' },
+    { r:'안동 1박', e:'조옥화 안동소주(시내) + 명인안동소주(풍산) + 밀과노닐다(도산). 하루에 몰면 체험이 겹칩니다.' },
+    { r:'가평 평일 오후', e:'술지움 10시 → 우리술 14시. 둘 다 5인 안팎 인원 조건을 확인.' },
+    { r:'서울 반나절', e:'삼해소주가(마포) + 같이양조장(합정) 또는 온지술도가(은평). 지하철로 이어집니다.' }
+  ];
+
+  var BREW_REGION_INFO = {
+    '서울':'차 없이 지하철로 반나절. 삼해소주가·같이양조장·온지술도가 같은 도심 소규모 양조장과 교육기관이 있습니다.',
+    '경기·인천':'당일 코스가 제일 두텁습니다. 산사원(포천)·금풍양조(강화)·인천탁주(부평)·술지움(가평) 등 15곳.',
+    '강원':'예술주조(춘천)·두루미(철원)·국순당 주향로(횡성)·모월(원주). 차로 2시간이 넘는 곳이 많습니다.',
+    '충청':'다농바이오(충주)·신평양조장(당진)·한산소곡주(서천)·화양(청주). 누룩을 보러 가는 곳이 있습니다.',
+    '전라':'추성고을(담양)·해창(해남)·전주이강주·태인합동주조장(정읍). 1박이 필요한 거리입니다.',
+    '경상':'안동소주 세 곳(명인·조옥화·밀과노닐다)·문경주조·솔송주(함양). 안동은 1박이 자연스럽습니다.',
+    '제주':'제주고소리술익는집(서귀포)·제주샘주 — 비행기로 가는 곳입니다. 제주 술의 원형을 만납니다.'
+  };
+
+  var BREWERIES = [
+    { n:'삼해소주가', r:'서울', a:'서울 마포', sool:'삼해주 · 삼해소주', h:'예약(전화)', p:'시음·강의 10,000원~ (2019년 기준, 확인 필요)', m:'확인 필요', d:'지하철 36분', t:'010-5216-8093', u:'https://samhaesoju.com/', tip:'가장 가까운 양조장. 10~16시, 화·수 휴무라 전화 예약이 필수입니다. 작은 공방이라 이야기 나누기 좋습니다.', solo:1 },
+    { n:'같이양조장', r:'서울', a:'서울 마포 합정', sool:'연희 시리즈(가향주)', h:'예약', p:'막걸리 클래스 49,000원(1시간 30분~2시간)', m:'확인 필요', d:'지하철 39분', t:'0507-1493-9991', u:'', tip:'옛 문헌의 술을 현대적으로 다시 빚는 팀. 수~토만 열고, 클래스 뒤 칵테일 바 시음으로 이어집니다.' },
+    { n:'온지술도가', r:'서울', a:'서울 은평', sool:'서촌막걸리 · 월간온지', h:'예약', p:'견학·시음 (가격 확인 필요)', m:'확인 필요', d:'지하철 21분', t:'02-737-1819', u:'http://www.onzi.kr/', tip:'매달 다른 누룩과 부재료로 약주를 빚는 곳이라 갈 때마다 다른 술을 만납니다. 주말 운영은 확인이 필요합니다.' },
+    { n:'한강주조', r:'서울', a:'서울 성수', sool:'나루 생막걸리', h:'문의', p:'정기 견학 없음', m:'문의', d:'지하철 63분', t:'070-8836-1115', u:'https://hangangbrewery.com/', tip:'서울에서 재배한 경복궁쌀 100%로 무첨가 막걸리를 빚습니다. 견학은 문의가 필요합니다.' },
+    { n:'서울양조장 · 한국가양주연구소', r:'서울', a:'서울 서초 방배', sool:'서울 청주 · 서울골드', h:'교육 과정', p:'정규강좌 (별도 문의)', m:'교육 과정', d:'지하철 42분', t:'02-583-5225', u:'https://suldoc.com/', tip:'빚는 법을 배우려면 교과서 같은 곳. 술을 가르치는 사람들의 언어를 들을 수 있습니다.' },
+
+    { n:'산사원(배상면주가)', r:'경기·인천', a:'경기 포천', sool:'느린마을 막걸리', h:'상시 관람', p:'시음 포함 4,000원 / 빚기 30,000·45,000원(2시간)', m:'관람 무관', d:'차 1시간 35분', t:'031-531-9300', u:'https://www.soolsool.co.kr/', tip:'박물관 전시품 2,000점과 400여 개 술독. 예약 없이 20여 종을 시음할 수 있습니다. 빚기 체험은 4인 이상·1주일 전 예약.', solo:1 },
+    { n:'술빚는 전가네', r:'경기·인천', a:'경기 포천 산정호수', sool:'산정호수 동정춘 막걸리', h:'예약', p:'단양주 빚기 30,000원(1시간)', m:'5인', d:'차 1시간 53분', t:'010-5245-9708', u:'https://www.sooldoga.com/home', tip:'산정호수와 묶어 반나절 코스가 됩니다. 휴무가 유동적이라 사전 문의가 필요합니다.' },
+    { n:'우리술', r:'경기·인천', a:'경기 가평', sool:'화로 17 · 가평소주', h:'예약', p:'견학 10,000원 / 빚기 30,000원', m:'5인', d:'차 1시간 44분', t:'031-585-8525', u:'http://www.woorisool.kr', tip:'하루 10만 L 규모. 월~금 14시만 운영하고 5인 이상이라 혼자면 문이 좁습니다. 규모의 양조를 비교할 기준점.' },
+    { n:'술지움', r:'경기·인천', a:'경기 가평', sool:'가평 쌀 막걸리', h:'예약', p:'견학 10,000원 / 체험 30,000원', m:'4인', d:'차 1시간 39분', t:'031-582-4780', u:'https://sooljium.gp.go.kr', tip:'화~토 10시·14시, 4인 예약이 차야 열립니다. 증류 체험처럼 한 자리에서 공정을 통째로 훑을 수 있습니다.', solo:1 },
+    { n:'양평맑은술도가', r:'경기·인천', a:'경기 양평', sool:'겨울아이 동국이', h:'예약', p:'막걸리 빚기 30,000~40,000원', m:'8인', d:'차 1시간 52분', t:'0507-1473-8878', u:'https://blog.naver.com/malgunsooldoga', tip:'100% 양평 쌀과 직접 재배한 겨울국화로 빚습니다. 2,000평 정원이 붙어 있습니다.' },
+    { n:'술샘', r:'경기·인천', a:'경기 용인', sool:'술취한 원숭이 · 미르40', h:'상시', p:'시음 20,000원 / 시음+빚기 40,000원', m:'10인', d:'차 1시간 25분', t:'010-2250-3431', u:'http://www.sulseam.com', tip:'1층 시음장이 상시 열려 있어 술만 사러 들르기 좋습니다.' },
+    { n:'배혜정도가', r:'경기·인천', a:'경기 화성', sool:'우곡생주 · 호랑이생막걸리', h:'예약', p:'시음 무료 / 술빚기 40,000원(1시간)', m:'10인', d:'차 1시간 26분', t:'031-354-9376', u:'http://www.baedoga.co.kr/', tip:'주말이 더 넉넉한 드문 곳(토·일 09~18시). 막걸리 고급화를 표방한 회사입니다.' },
+    { n:'오산양조', r:'경기·인천', a:'경기 오산 오색시장', sool:'산수화 · 독산53', h:'예약', p:'일일체험 40,000원(1시간 30분) / 견학 200,000원(8인 미만)', m:'4인', d:'차 1시간 20분', t:'031-374-2139', u:'https://www.osansool.com/', tip:'시장 안 마을기업. 일요일 체험은 하지 않고 당일 예약이 안 됩니다.' },
+    { n:'좋은술', r:'경기·인천', a:'경기 평택', sool:'천비향 약주', h:'상시·예약', p:'막걸리 만들기 30,000원(1시간)', m:'10인', d:'차 1시간 38분', t:'010-7667-7767', u:'https://jsul.modoo.at/', tip:'약주 중심이라 막걸리 일변도에서 벗어나고 싶을 때 좋습니다.' },
+    { n:'호랑이배꼽양조장', r:'경기·인천', a:'경기 평택', sool:'호랑이배꼽 막걸리 · 소호소주', h:'예약', p:'시음 20,000원 / 빚기 30,000~50,000원', m:'10인', d:'차 1시간 51분', t:'031-683-0981', u:'https://www.instagram.com/tigercalyx/', tip:'넓은 마당에서 음악회가 열리고 옛 가옥이 함께 있습니다. 영어 안내가 됩니다.' },
+    { n:'술아원', r:'경기·인천', a:'경기 여주', sool:'경성과하주 · 복단지', h:'예약', p:'막걸리 40,000원 / 시음 20,000원', m:'10인', d:'차 1시간 49분', t:'010-9971-1670', u:'http://soolawon.co.kr/', tip:'토·일 휴무. 옛 술을 복원하는 팀이라 제품 구성이 넓습니다.' },
+    { n:'금풍양조', r:'경기·인천', a:'인천 강화', sool:'금학탁주 블랙·골드', h:'예약', p:'마스터클래스 55,000원(90분) / DIY 33,000원', m:'2인', d:'차 1시간 33분', t:'070-4400-1931', u:'', tip:'100년 강화 대표 양조장. 도슨트가 포함된 몇 안 되는 곳이고 주말에도 운영합니다.', solo:1 },
+    { n:'연미정 와이너리', r:'경기·인천', a:'인천 강화', sool:'연미정 가을 · 노을', h:'예약(전화)', p:'와인투어 30,000원(90분)', m:'6인', d:'차 1시간 35분', t:'010-5337-1708', u:'', tip:'강화도 유일의 와이너리. 금풍양조와 같은 날 묶을 수 있습니다.' },
+    { n:'인천탁주', r:'경기·인천', a:'인천 부평', sool:'인천생소성주', h:'예약(전화)', p:'막걸리 25,000원 / 증류 30,000원', m:'1인', d:'차 49분', t:'010-6662-5759', u:'http://sosungju.modoo.at/', tip:'수도권에서 가장 가까운 공장급 양조장. 혼자 가기 가장 쉬운 곳 중 하나입니다.', solo:1 },
+    { n:'문배주양조원', r:'경기·인천', a:'경기 김포', sool:'문배술 23·40도', h:'조건부(행사)', p:'공개행사 때 시연·시음', m:'문의', d:'차 1시간 8분', t:'031-989-9333', u:'https://www.moonbaejumall.com/', tip:'정기 견학은 없습니다. 이기춘 명인의 공개행사 일정을 잡아 두는 방식이 현실적입니다.' },
+
+    { n:'국순당 주향로', r:'강원', a:'강원 횡성', sool:'백세주', h:'예약(온라인)', p:'견학 무료(1시간 30분)', m:'10인', d:'차 2시간 28분', t:'033-340-4325', u:'http://drink.ksdb.co.kr/', tip:'화~토 10:30·14:30. 혼자면 다른 사람들과 묶여 진행됩니다. 국내 최대 규모 전통주 양조장.' },
+    { n:'예술주조', r:'강원', a:'강원 춘천', sool:'동몽 · 무작53', h:'예약', p:'시음 15,000원(30분) / 빚기 60,000원', m:'1인', d:'차 2시간 1분', t:'033-261-1525', u:'http://www.ye-sul.co.kr', tip:'시음 티켓이 1인부터 되는 드문 곳. 혼자 술만 마셔 보기 좋습니다.', solo:1 },
+    { n:'지시울', r:'강원', a:'강원 춘천', sool:'화전일취 12·38·52', h:'예약', p:'탁주 60,000원 / 증류 70,000원', m:'4인', d:'차 2시간 17분', t:'010-4011-8743', u:'', tip:'물·쌀·전통누룩만으로 항아리 장기 발효. 소주고리로 내리는 증류 체험을 가져갑니다.', solo:1 },
+    { n:'두루미양조장', r:'강원', a:'강원 철원', sool:'대관람차 · 오래된노래', h:'예약', p:'견학 15,000~35,000원', m:'1인', d:'차 2시간 13분', t:'1899-7190', u:'http://두루미양조장.kr', tip:'철원 오대쌀로 빚고 주말에도 엽니다. 제품 이름과 라벨이 젊은 층에서 인기.', solo:1 },
+    { n:'모월', r:'강원', a:'강원 원주', sool:'모월 인 · 로 · 연', h:'예약', p:'시음+견학 30,000원(2시간)', m:'6인', d:'차 2시간 33분', t:'033-748-8008', u:'http://www.mowall.co.kr/', tip:'토·일 휴무. 2020년 대통령상 모월인을 포함해 6종을 시음하고 핑거푸드가 나옵니다.' },
+
+    { n:'다농바이오', r:'충청', a:'충북 충주', sool:'가무치소주 25·43', h:'예약(온라인)', p:'증류소 투어 50,000원', m:'확인 필요', d:'차 2시간 28분', t:'0507-1370-9954', u:'https://danongbio.co.kr/', tip:'금·토·일 생산자 투어. 캐스크에서 시음하는 위스키식 증류소 투어를 하는 거의 유일한 곳입니다.' },
+    { n:'중원당', r:'충청', a:'충북 충주', sool:'청명주', h:'예약', p:'청명주 빚기 30,000원(1시간)', m:'5인', d:'차 2시간 23분', t:'043-842-5005', u:'http://www.청명주.com/', tip:'청명주를 4대째 빚습니다. 14~17시만 운영하고 탄금대와 붙어 있어 반나절 코스.' },
+    { n:'대강양조장', r:'충청', a:'충북 단양', sool:'대강 막걸리', h:'예약(당일 가능)', p:'막걸리 빚기(가격 확인 필요)', m:'6인', d:'차 2시간 52분', t:'010-6228-4406', u:'http://www.krwine.com', tip:'단양강을 끼고 있는 마을 양조장. 영어 안내가 됩니다.' },
+    { n:'신평양조장', r:'충청', a:'충남 당진', sool:'백련막걸리 · 고마소주', h:'예약', p:'연잎주 30,000원(1시간 20분)', m:'2인', d:'차 2시간 12분', t:'041-363-9063', u:'http://www.koreansul.co.kr', tip:'3대째 빚는 집. 일요일 휴무. 외국인 방문이 많은 한국형 브루어리 투어 명소입니다.', solo:1 },
+    { n:'한산소곡주', r:'충청', a:'충남 서천', sool:'한산소곡주', h:'예약', p:'빚기 시현·체험 150,000원(1시간)', m:'1인', d:'차 3시간 5분', t:'041-951-0290', u:'http://www.sogokju.co.kr', tip:'1인부터 되는 명인 체험이 드뭅니다. 4대째 이어 온 소곡주입니다.', solo:1 },
+    { n:'화양(풍정사계)', r:'충청', a:'충북 청주', sool:'풍정사계 춘하추동', h:'예약', p:'시음·누룩 견학 20,000원(1시간)', m:'8인', d:'차 2시간 32분', t:'043-214-9424', u:'https://www.hwayang.co/', tip:'복날 직접 디디는 향곤옥 누룩(밀+녹두, 조선 궁중법). 누룩을 보러 가는 곳입니다.' },
+    { n:'이원양조장', r:'충청', a:'충북 옥천', sool:'아이원 막걸리', h:'예약', p:'20,000~50,000원', m:'6인', d:'차 3시간 32분', t:'010-3709-2203', u:'http://iwonwine.com', tip:'월요일 휴무, 1주일 전 예약. 라벨을 붙인 나만의 원주를 만들 수 있습니다.' },
+
+    { n:'추성고을', r:'전라', a:'전남 담양', sool:'추성주 · 대잎술', h:'예약', p:'증류주 만들기 30,000원(1시간)', m:'10인', d:'차 4시간 31분', t:'061-383-3011', u:'http://www.chusungju.co.kr', tip:'토·일 휴무. 명인·전수자와 이야기하고 소주고리로 내리는 체험이 명인과의 대화에 가깝습니다.' },
+    { n:'대대로(진도홍주)', r:'전라', a:'전남 진도', sool:'진도홍주 30·40도', h:'예약', p:'견학·시음 문의 / 관광두레 70,000원', m:'4인', d:'차 5시간 20분', t:'010-4116-7720', u:'http://www.e-hongju.co.kr', tip:'지초 뿌리를 통과시켜 붉은 빛을 냅니다. 일요일 휴무. 우수영과 묶는 여행지.' },
+    { n:'태인합동주조장', r:'전라', a:'전북 정읍', sool:'송명섭 생막걸리', h:'예약', p:'400,000원(3시간 이내, 기준 확인 필요)', m:'10인', d:'차 3시간 41분', t:'010-7269-5698', u:'', tip:'식품명인 48호 송명섭. 막걸리계 아메리카노로 불리는 생막걸리입니다. 금액이 단체 기준인지 확인이 필요.' },
+    { n:'한영석의 발효연구소', r:'전라', a:'전북 정읍 내장산', sool:'청명주 · 백수환동주', h:'예약', p:'누룩·시음·견학(가격 확인 필요)', m:'확인 필요', d:'차 3시간 59분', t:'', u:'', tip:'대한민국 누룩 명인. 대표 상품이 술이 아니라 누룩이라 좋은 누룩이 좋은 술이라는 말을 직접 보여 줍니다.' },
+    { n:'친구들의 술 지란지교', r:'전라', a:'전북 순창', sool:'탁주·약주·증류주', h:'예약', p:'막걸리 빚기·시음(가격 확인 필요)', m:'확인 필요', d:'차 4시간 6분', t:'063-934-9898', u:'', tip:'순창 발효테마파크와 묶을 수 있습니다. 청년 양조인과 지역 예술인의 결합을 표방합니다.' },
+    { n:'지리산운봉주조', r:'전라', a:'전북 남원 운봉', sool:'지리산정담 막걸리', h:'예약', p:'4종 프로그램(가격 확인 필요)', m:'10인', d:'차 4시간 19분', t:'010-3678-7188', u:'http://www.herbsul.com/', tip:'매달 둘째·넷째 일요일 휴무. 체험이 술보다 발효 쪽으로 넓습니다.' },
+    { n:'해창주조장', r:'전라', a:'전남 해남', sool:'해창 12도 찹쌀 생막걸리', h:'상시', p:'무료 시음 + 정원 관람', m:'20인', d:'차 5시간 26분', t:'061-532-5152', u:'https://haechangjujo.modoo.at/', tip:'예약 없이도 시음이 되는 드문 대형 양조장. 무감미료 막걸리의 기준점이고 정원이 아름답습니다.' },
+    { n:'전주이강주', r:'전라', a:'전북 전주', sool:'이강주', h:'조건부', p:'견학·시음 확인 필요', m:'문의', d:'차 3시간 24분', t:'063-212-5765', u:'http://www.leegangju.co.kr/', tip:'토·일 휴무. 조선 3대 명주. 고천박물관에 조정형 명인이 모은 1,400여 점이 있습니다.' },
+
+    { n:'명인안동소주', r:'경상', a:'경북 안동 풍산', sool:'명인안동소주', h:'예약', p:'시음·전시관 무료 / 빚기 20,000원', m:'15인', d:'차 3시간 31분', t:'054-856-6903', u:'http://www.adsoju.com', tip:'반남박씨 25대손 박재서 명인의 500년 가양주. 시음과 전시관은 무료입니다.' },
+    { n:'조옥화 안동소주', r:'경상', a:'경북 안동', sool:'조옥화 안동소주', h:'예약(7일 전)', p:'제조체험 20,000원 / 시음 10,000원', m:'5인', d:'차 3시간 35분', t:'010-9765-6424', u:'http://www.andongsoju.com', tip:'국가유산과 식품명인 두 타이틀을 함께 가진 유일한 안동소주.' },
+    { n:'밀과노닐다', r:'경상', a:'경북 안동 도산', sool:'진맥소주 22·40', h:'예약', p:'투어 35,000원(2시간) / 증류 50,000원', m:'6인', d:'차 3시간 46분', t:'010-7604-0065', u:'http://www.jinmaek.co', tip:'트랙터를 타고 낙동강을 건너는 투어. 3만 평 맹개마을에서 유기농 밀로 빚습니다.' },
+    { n:'문경주조', r:'경상', a:'경북 문경', sool:'문경오미자 생막걸리', h:'예약', p:'시음 10,000원 / 빚기 35,000원', m:'1인', d:'차 3시간 24분', t:'010-2227-3435', u:'https://mgomijasul.modoo.at/', tip:'혼자 시음이 되는 곳. 오미자 제품군이 넓고 위스키·진까지 시도합니다.', solo:1 },
+    { n:'솔송주(명가원)', r:'경상', a:'경남 함양', sool:'솔송주 · 담솔 40도', h:'상시(시음 무료)', p:'시음 무료 / 칵테일 20,000원', m:'개별 시음', d:'차 4시간 14분', t:'055-963-8992', u:'https://www.solsongju.com/', tip:'화요일 휴무. 개평마을 한옥마을 안이라 시음은 무료입니다(단체 체험은 15인 이상).' },
+
+    { n:'제주고소리술익는집', r:'제주', a:'제주 서귀포 표선', sool:'고소리술 · 오메기 맑은술', h:'예약', p:'누룩+쉰다리 빚기 40,000원(1시간 20분)', m:'2인', d:'비행기', t:'064-787-5046', u:'http://jejugosorisul.com/', tip:'김희숙 명인과 전수자들이 제주 술의 원형을 지킵니다. 제주 음식과 술을 함께 내는 시음도 있습니다.', solo:1 },
+    { n:'제주샘주', r:'제주', a:'제주 제주시 애월', sool:'니모메 · 오메기술', h:'예약', p:'쉰다리 20,000원 / 칵테일 30,000원', m:'10인', d:'비행기', t:'010-5499-8216', u:'http://www.jejusaemju.co.kr', tip:'화산 암반수와 제주 농산물만으로 빚습니다. 평일 10~16시 예약.' }
   ];
 
   var NAMES = [
@@ -892,7 +1103,9 @@
     ]}
   ];
 
-  var BOOK_CATS = ['전체','1부','2부','3부','양조장','문장'];
+  var BOOK_CATS = ['전체','1부','2부','3부','문장'];
+  var BREW_STATES = ['전체','방문 전','방문 완료'];
+  var BREW_LOG_STATES = ['전체','가고 싶음','방문 완료','메모'];
   var YT_CATS = ['전체','첫 시리즈','우리 술','양조장','해외 술','가게 에피소드'];
   var YT_ST = ['전체','아이디어','대본','촬영','완료'];
 
@@ -904,6 +1117,10 @@
       v:1,
       goalLine: DEFAULT_GOAL,
       decisions:{}, cp:{}, firstWeek:{},
+      brewLog:[
+        { id:uid(), builtin:true, title:'산사원(배상면주가) — 포천', region:'경기·인천', status:'가고 싶음', body:'예약 없이 20여 종 시음, 박물관 전시품 2,000점, 400여 개 술독. 입장 4,000원에 시음 포함.', memo:'가양주 빚기 체험은 4인 이상·1주일 전 예약' }
+      ],
+      brewVisit:{}, brewMigrated:false,
       goals:[
         { id:uid(), builtin:true, title:'책 1부는 2027년 안에 끝내기', body:'통화에서는 “내년에 책을 한 권”이라고 했다. 2부는 탐방하면서 쌓고, 1부를 먼저 매듭짓는 순서.' },
         { id:uid(), builtin:true, title:'“한 곳만 남기는 안”도 계산해 두기', body:'두 곳 다 정리인지, 한 곳은 남기는 그림인지 — 월세를 얼마나 대체해야 하는지가 여기서 갈린다.' }
@@ -911,7 +1128,6 @@
       book:[
         { id:uid(), builtin:true, cat:'문장', title:'3부의 문 — 왜 어떤 술만 유명해졌나', body:'지금 유통되는 술은 제국주의 시대에 퍼진 와인·위스키가 유명해진 것이다. 술은 원래 사람들이 옛날부터 만들어 먹던 것이고 문화·역사·사람이 담겨 있는데, 지금은 가격으로만 매겨지는 것 같다.', memo:'3부 도입 장으로' },
         { id:uid(), builtin:true, cat:'1부', title:'1장 — 좋은 술이란 무엇인가', body:'답부터 쓰지 않고 질문부터. 6년 반 장사하며 남은 질문.', memo:'' },
-        { id:uid(), builtin:true, cat:'양조장', title:'산사원(배상면주가) — 포천', body:'예약 없이 20여 종 시음, 박물관 전시품 2,000점, 400여 개 술독. 입장 4,000원에 시음 포함.', memo:'가양주 빚기 체험은 4인 이상·1주일 전 예약' }
       ],
       yt:[
         { id:uid(), builtin:true, cat:'첫 시리즈', status:'아이디어', title:'도자기 병에 담긴 안동소주, 왜 비쌀까', body:'조옥화 안동소주. 병·라벨 클로즈업 5컷, 따르는 장면 2컷, 잔 2컷, AI 컷 2장(옹기·증류기). 촬영 40분 + 편집 3시간.' },
@@ -936,9 +1152,22 @@
         if(Array.isArray(o.goals)) d.goals = o.goals;
         if(Array.isArray(o.book)) d.book = o.book;
         if(Array.isArray(o.yt)) d.yt = o.yt;
+        if(Array.isArray(o.brewLog)) d.brewLog = o.brewLog;
+        if(o.brewVisit && typeof o.brewVisit === 'object') d.brewVisit = o.brewVisit;
+        if(o.brewMigrated) d.brewMigrated = true;
       }
     }
     S = d;
+    if(!S.brewMigrated){
+      (S.book || []).forEach(function(b){
+        if(b.cat === '양조장'){
+          S.brewLog.push({ id:b.id || uid(), title:b.title || '', body:b.body || '', memo:b.memo || '', region:'', status:'가고 싶음', builtin:!!b.builtin });
+        }
+      });
+      S.book = (S.book || []).filter(function(b){ return b.cat !== '양조장'; });
+      S.brewMigrated = true;
+      try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e2){}
+    }
   }catch(e){ S = fresh(); }
 
   var canStore = true;
@@ -967,7 +1196,7 @@
   var edit = null;
   var delArm = null;
   var delTimer = null;
-  var filter = { book:'전체', yt:'전체', ytStatus:'전체' };
+  var filter = { book:'전체', yt:'전체', ytStatus:'전체', brewRegion:'전체', brewState:'전체', brewLog:'전체' };
 
   function clearDel(){
     delArm = null;
@@ -1046,7 +1275,7 @@
     var head = '<div class="form-grid">'
       + '<label class="fl">제목<input class="input" id="f-title" value="' + esc(v.title) + '" placeholder="' + (type==='yt' ? '예: 첫 잔으로 뭘 드릴까' : type==='book' ? '예: 양조장에서 들은 한마디' : '예: 3월까지 12편 채우기') + '"></label>';
     if(type === 'book'){
-      head += '<label class="fl">분류<select class="input" id="f-cat">' + ['1부','2부','3부','양조장','문장'].map(function(c){
+      head += '<label class="fl">분류<select class="input" id="f-cat">' + ['1부','2부','3부','문장'].map(function(c){
         return '<option' + (v.cat===c?' selected':'') + '>' + c + '</option>'; }).join('') + '</select></label>';
     }
     if(type === 'yt'){
@@ -1116,6 +1345,164 @@
     }).join('');
   }
 
+
+  /* ---------- 양조장 ---------- */
+  function brewVisit(name){ return S.brewVisit[name] || {}; }
+  function doneBrew(){ return BREWERIES.filter(function(b){ return brewVisit(b.n).done; }).length; }
+  function brewFiltered(){
+    return BREWERIES.filter(function(b){
+      var rg = filter.brewRegion === '전체' || b.r === filter.brewRegion;
+      var v = !!brewVisit(b.n).done;
+      var st = filter.brewState === '전체' || (filter.brewState === '방문 완료' ? v : !v);
+      return rg && st;
+    });
+  }
+
+  function renderBrewFilters(){
+    $('#brewRegionFilters').innerHTML = ['전체'].concat(BREW_REGIONS).map(function(c){
+      return '<button class="fchip' + (filter.brewRegion===c?' on':'') + '" data-act="brew-region" data-val="' + esc(c) + '">' + esc(c) + '</button>';
+    }).join('');
+    $('#brewStateFilters').innerHTML = BREW_STATES.map(function(c){
+      return '<button class="fchip' + (filter.brewState===c?' on':'') + '" data-act="brew-state" data-val="' + esc(c) + '">' + esc(c) + '</button>';
+    }).join('');
+  }
+
+  function renderMap(){
+    var counts = {};
+    BREWERIES.forEach(function(b){ counts[b.r] = (counts[b.r] || 0) + 1; });
+    $$('.map-g').forEach(function(g){
+      var r = g.getAttribute('data-region');
+      var on = filter.brewRegion === r;
+      g.classList.toggle('on', on);
+      g.setAttribute('aria-pressed', on ? 'true' : 'false');
+      g.setAttribute('aria-label', r + ' ' + (counts[r] || 0) + '곳');
+      var c = g.querySelector('.map-count');
+      if(c) c.textContent = (counts[r] || 0) + '곳';
+    });
+    var all = $('#mapAllBtn');
+    if(all){
+      all.classList.toggle('on', filter.brewRegion === '전체');
+      all.setAttribute('aria-pressed', filter.brewRegion === '전체' ? 'true' : 'false');
+    }
+    var hint = $('#mapHint');
+    if(hint){
+      if(filter.brewRegion === '전체'){
+        hint.innerHTML = '7개 권역 · ' + BREWERIES.length + '곳 — 지역을 눌러 보세요.' + (doneBrew() ? ' 방문 완료 ' + doneBrew() + '곳.' : '');
+      }else{
+        var n = BREWERIES.filter(function(b){ return b.r === filter.brewRegion; }).length;
+        hint.innerHTML = '<b>' + esc(filter.brewRegion) + '</b> ' + n + '곳 · ' + esc(BREW_REGION_INFO[filter.brewRegion] || '');
+      }
+    }
+    if($('#brewTotal')) $('#brewTotal').textContent = BREWERIES.length;
+    if($('#brewSolo')) $('#brewSolo').textContent = BREWERIES.filter(function(b){ return b.solo; }).length;
+    if($('#brewDone')) $('#brewDone').textContent = doneBrew();
+  }
+
+  function renderBrewList(){
+    var arr = brewFiltered();
+    if($('#brewCount')) $('#brewCount').textContent = arr.length + ' / ' + BREWERIES.length + '곳';
+    var box = $('#brewList');
+    if(!arr.length){
+      box.innerHTML = '<p class="empty">이 조건에 맞는 양조장이 없습니다. 다른 지역이나 방문 상태로 골라 보세요.</p>';
+      return;
+    }
+    box.innerHTML = arr.map(function(b){
+      var v = brewVisit(b.n);
+      var minBadge = b.solo ? '혼자·둘 가능' : ((b.m === '확인 필요' || b.m === '문의' || b.m === '교육 과정') ? b.m : '최소 ' + b.m);
+      var link = b.u ? '<a class="brew-link" href="' + esc(b.u) + '" target="_blank" rel="noopener noreferrer">홈페이지 열기 ↗</a>' : '';
+      return '<article class="brew' + (v.done ? ' done' : '') + '" data-sunit data-title="' + esc(b.n + ' · ' + b.a) + '">'
+        + '<div class="brew-head"><div class="brew-name">' + esc(b.n) + '<span class="brew-area">' + esc(b.a) + '</span></div>'
+        + '<div class="brew-tools"><button class="visit-btn' + (v.done ? ' on' : '') + '" data-act="brew-visit" data-name="' + esc(b.n) + '" aria-pressed="' + (v.done ? 'true' : 'false') + '">' + (v.done ? '✓ 방문 완료' : '방문 전') + '</button></div></div>'
+        + '<div class="brew-tags"><span class="badge">' + esc(b.sool) + '</span><span class="badge soft">' + esc(b.h) + '</span><span class="badge soft">' + esc(minBadge) + '</span></div>'
+        + '<div class="brew-line"><b>프로그램</b><span>' + esc(b.p) + '</span></div>'
+        + '<div class="brew-line"><b>통인동</b><span>' + esc(b.d) + (b.t ? ' · ' + esc(b.t) : '') + '</span></div>'
+        + '<p class="brew-tip">' + esc(b.tip) + '</p>' + link
+        + '<textarea class="memo brew-memo" rows="1" data-act="brew-memo" data-name="' + esc(b.n) + '" placeholder="다녀온 감상, 물어볼 것, 만난 사람 (선택)">' + esc(v.memo || '') + '</textarea>'
+        + '</article>';
+    }).join('');
+  }
+
+  function selectBrewRegion(r){
+    filter.brewRegion = (filter.brewRegion === r) ? '전체' : r;
+    renderBrewFilters(); renderMap(); renderBrewList();
+    if(filter.brewRegion !== '전체'){
+      var n = BREWERIES.filter(function(b){ return b.r === filter.brewRegion; }).length;
+      toast(filter.brewRegion + ' 양조장 ' + n + '곳');
+      setTimeout(function(){
+        var el = document.getElementById('brewListCard');
+        if(el) el.scrollIntoView({ behavior:'smooth', block:'start' });
+      }, 280);
+    }
+  }
+
+  function brewLogCard(it){
+    var del = delArm === 'brewLog:' + it.id;
+    return '<article class="item" id="item-' + it.id + '" data-sunit data-title="' + esc(it.title) + '">'
+      + '<div class="item-head"><h4 class="item-title">' + esc(it.title) + '</h4>'
+      + '<div class="item-tools"><button class="mini-btn" data-act="edit-brewlog" data-id="' + it.id + '">수정</button>'
+      + '<button class="mini-btn' + (del?' danger':'') + '" data-act="del-brewlog" data-id="' + it.id + '">' + (del?'정말 삭제?':'삭제') + '</button></div></div>'
+      + '<div class="item-badges">' + (it.status ? '<span class="badge">' + esc(it.status) + '</span>' : '')
+      + (it.region ? '<span class="badge soft">' + esc(it.region) + '</span>' : '')
+      + (it.builtin ? '<span class="badge soft">기본</span>' : '') + '</div>'
+      + (it.body ? '<p class="item-body">' + esc(it.body) + '</p>' : '')
+      + (it.memo ? '<p class="item-memo">메모 · ' + esc(it.memo) + '</p>' : '')
+      + '</article>';
+  }
+
+  function brewLogForm(it){
+    var v = it || { title:'', region:'', status:'가고 싶음', body:'', memo:'' };
+    var regions = [''].concat(BREW_REGIONS);
+    return '<div class="edit-form" data-sunit data-title="' + esc(v.title || '새 양조장 기록') + '">'
+      + '<div class="form-grid">'
+      + '<label class="fl">곳 이름<input class="input" id="bf-title" value="' + esc(v.title) + '" placeholder="예: 산사원, 또는 가 보고 싶은 곳"></label>'
+      + '<label class="fl">지역<select class="input" id="bf-region">' + regions.map(function(r){
+          return '<option value="' + esc(r) + '"' + (v.region === r ? ' selected' : '') + '>' + (r ? r : '고르지 않음') + '</option>';
+        }).join('') + '</select></label>'
+      + '</div>'
+      + '<label class="fl">상태<select class="input" id="bf-status">' + ['가고 싶음','방문 완료','메모'].map(function(c){
+          return '<option' + (v.status === c ? ' selected' : '') + '>' + c + '</option>';
+        }).join('') + '</select></label>'
+      + '<label class="fl">내용<textarea class="input" id="bf-body" rows="3" placeholder="가 보고 싶은 이유, 다녀온 감상, 만난 사람의 말">' + esc(v.body) + '</textarea></label>'
+      + '<label class="fl">메모<textarea class="input" id="bf-memo" rows="2" placeholder="연락처, 같이 갈 사람, 시기 (선택)">' + esc(v.memo || '') + '</textarea></label>'
+      + '<div class="form-actions"><button class="btn sm" data-act="cancel-edit">취소</button>'
+      + '<button class="btn primary sm" data-act="save-brewlog">저장</button></div></div>';
+  }
+
+  function renderBrewLog(){
+    $('#brewLogFilters').innerHTML = BREW_LOG_STATES.map(function(c){
+      return '<button class="fchip' + (filter.brewLog===c?' on':'') + '" data-act="brew-log-filter" data-val="' + esc(c) + '">' + esc(c) + '</button>';
+    }).join('');
+    var editingNew = edit && edit.type === 'brewlog' && edit.id === 'new';
+    var arr = (S.brewLog || []).filter(function(it){ return filter.brewLog === '전체' || it.status === filter.brewLog; });
+    var html = '';
+    if(editingNew) html += brewLogForm(null);
+    if(!arr.length && !editingNew) html += '<p class="empty">아직 적어 둔 양조장 기록이 없습니다. ＋ 기록 추가로 하나 적어 보세요.</p>';
+    arr.forEach(function(it){
+      if(edit && edit.type === 'brewlog' && edit.id === it.id) html += brewLogForm(it);
+      else html += brewLogCard(it);
+    });
+    $('#brewLogList').innerHTML = html;
+  }
+
+  function saveBrewLog(){
+    var t = $('#bf-title');
+    var title = t ? t.value.trim() : '';
+    if(!title){ toast('곳 이름을 적어 주세요.'); if(t) t.focus(); return; }
+    var item = {
+      id: edit.id === 'new' ? uid() : edit.id,
+      title: title,
+      region: $('#bf-region') ? $('#bf-region').value : '',
+      status: $('#bf-status') ? $('#bf-status').value : '가고 싶음',
+      body: $('#bf-body') ? $('#bf-body').value.trim() : '',
+      memo: $('#bf-memo') ? $('#bf-memo').value.trim() : ''
+    };
+    var idx = S.brewLog.map(function(x){ return x.id; }).indexOf(edit.id);
+    if(idx >= 0){ S.brewLog[idx] = item; } else { S.brewLog.push(item); }
+    edit = null;
+    save(); renderAll();
+    toast('저장했습니다.');
+  }
+
   function renderFirstWeek(){
     $('#fwList').innerHTML = FIRSTWEEK.map(function(t,i){
       var on = !!S.firstWeek['f'+i];
@@ -1132,13 +1519,13 @@
     $('#part3Rows').innerHTML = PART3.map(function(c){
       return '<div class="row"><b>' + esc(c.c) + '</b><span>' + esc(c.e) + '</span></div>';
     }).join('');
-    $('#brewRows').innerHTML = BREW_REGIONS.map(function(c){
-      return '<div class="row"><b>' + esc(c.r) + '</b><span>' + esc(c.n) + ' — ' + esc(c.e) + '</span></div>';
-    }).join('');
     $('#soloRows').innerHTML = SOLO.map(function(c){
       return '<div class="row"><b>' + esc(c.r) + '</b><span>' + esc(c.e) + '</span></div>';
     }).join('');
     $('#phoneRows').innerHTML = PHONE.map(function(c){
+      return '<div class="row"><b>' + esc(c.r) + '</b><span>' + esc(c.e) + '</span></div>';
+    }).join('');
+    $('#courseRows').innerHTML = COURSES.map(function(c){
       return '<div class="row"><b>' + esc(c.r) + '</b><span>' + esc(c.e) + '</span></div>';
     }).join('');
     $('#nameList').innerHTML = NAMES.map(function(c){
@@ -1182,13 +1569,17 @@
     renderList('goals', '#goalList', '아직 적어 둔 목표가 없습니다. ＋ 추가로 하나 적어 보세요.');
     renderList('book', '#bookList', '아직 담아 둔 책 소재가 없습니다. ＋ 소재 추가로 하나 담아 보세요.');
     renderList('yt', '#ytList', '아직 담아 둔 유튜브 소재가 없습니다. ＋ 소재 추가, 또는 위 질문에서 담아 보세요.');
+    renderBrewFilters();
+    renderMap();
+    renderBrewList();
+    renderBrewLog();
     renderFirstWeek();
     $$('.memo').forEach(function(t){ if(t.value) autoGrow(t); });
   }
 
   /* ---------- 탭 ---------- */
   function setTab(tab, push){
-    var ok = ['goal','book','yt'];
+    var ok = ['goal','book','brew','yt'];
     if(ok.indexOf(tab) < 0) tab = 'goal';
     $$('.tab').forEach(function(b){
       var on = b.dataset.tab === tab;
@@ -1280,6 +1671,24 @@
       S.book.forEach(function(b){ L.push('- [' + b.cat + '] ' + b.title + (b.body ? '\n  ' + b.body.replace(/\n/g,' / ') : '') + (b.memo ? '\n  메모: ' + b.memo.replace(/\n/g,' / ') : '')); });
       L.push('');
     }
+    var bd = [];
+    BREWERIES.forEach(function(b){
+      var v = S.brewVisit[b.n];
+      if(v && (v.done || v.memo)){
+        bd.push('- ' + (v.done ? '✓ ' : '· ') + b.n + ' (' + b.a + ')');
+        if(v.memo) bd.push('   메모: ' + v.memo.replace(/\n/g,' / '));
+      }
+    });
+    if(bd.length){ L.push('■ 양조장 방문 기록'); L = L.concat(bd); L.push(''); }
+    if(S.brewLog && S.brewLog.length){
+      L.push('■ 내 양조장 기록 (' + S.brewLog.length + '개)');
+      S.brewLog.forEach(function(x){
+        L.push('- [' + (x.status || '') + (x.region ? ' / ' + x.region : '') + '] ' + x.title
+          + (x.body ? '\n  ' + x.body.replace(/\n/g,' / ') : '')
+          + (x.memo ? '\n  메모: ' + x.memo.replace(/\n/g,' / ') : ''));
+      });
+      L.push('');
+    }
     if(S.yt.length){
       L.push('■ 유튜브 소재 (' + S.yt.length + '개)');
       S.yt.forEach(function(y){ L.push('- [' + y.cat + ' / ' + y.status + '] ' + y.title + (y.body ? '\n  ' + y.body.replace(/\n/g,' / ') : '')); });
@@ -1324,7 +1733,7 @@
     document.body.classList.add('modal-open');
     var i = $('#searchInput');
     i.value = '';
-    $('#searchMeta').textContent = '세 탭의 모든 글과 내가 적은 메모를 한 번에 찾습니다.';
+    $('#searchMeta').textContent = '네 탭의 모든 글과 내가 적은 메모를 한 번에 찾습니다.';
     $('#searchResults').innerHTML = '<p class="s-empty">찾고 싶은 낱말을 적어 보세요. 예: 양조장, 안동소주, 주 1편</p>';
     setTimeout(function(){ i.focus(); }, 40);
   }
@@ -1337,7 +1746,7 @@
     q = (q || '').trim();
     var box = $('#searchResults');
     if(!q){
-      $('#searchMeta').textContent = '세 탭의 모든 글과 내가 적은 메모를 한 번에 찾습니다.';
+      $('#searchMeta').textContent = '네 탭의 모든 글과 내가 적은 메모를 한 번에 찾습니다.';
       box.innerHTML = '<p class="s-empty">찾고 싶은 낱말을 적어 보세요. 예: 양조장, 안동소주, 주 1편</p>';
       return;
     }
@@ -1362,7 +1771,7 @@
       box.innerHTML = '<p class="s-empty">‘' + esc(q) + '’이(가) 들어간 곳이 없습니다. 다른 낱말로 해 보세요.</p>';
       return;
     }
-    var tabName = { goal:'목표', book:'책', yt:'유튜브' };
+    var tabName = { goal:'목표', book:'책', brew:'양조장', yt:'유튜브' };
     box.innerHTML = hits.slice(0,40).map(function(u){
       var idx = u.text.toLowerCase().indexOf(ql);
       var from = Math.max(0, idx - 34), to = Math.min(u.text.length, idx + q.length + 60);
@@ -1413,6 +1822,9 @@
   document.addEventListener('click', function(e){
     var tabBtn = e.target.closest('.tab');
     if(tabBtn){ setTab(tabBtn.dataset.tab); return; }
+
+    var mapG = e.target.closest('.map-g');
+    if(mapG){ selectBrewRegion(mapG.getAttribute('data-region')); return; }
 
     var el = e.target.closest('[data-act]');
     if(!el){
@@ -1481,6 +1893,60 @@
       renderFilters(); renderAll();
       return;
     }
+    /* 양조장 */
+    if(act === 'brew-region'){
+      filter.brewRegion = el.dataset.val;
+      renderBrewFilters(); renderMap(); renderBrewList();
+      return;
+    }
+    if(act === 'brew-state'){
+      filter.brewState = el.dataset.val;
+      renderBrewFilters(); renderBrewList();
+      return;
+    }
+    if(act === 'map-all'){
+      filter.brewRegion = '전체';
+      renderBrewFilters(); renderMap(); renderBrewList();
+      toast('전체 ' + BREWERIES.length + '곳을 보여 줍니다.');
+      return;
+    }
+    if(act === 'brew-visit'){
+      var bname = el.dataset.name;
+      var bcur = S.brewVisit[bname] || {};
+      bcur.done = !bcur.done;
+      if(!bcur.done && !bcur.memo) delete S.brewVisit[bname]; else S.brewVisit[bname] = bcur;
+      save(); renderBrewList(); renderMap();
+      toast(bcur.done ? '방문 완료로 표시했습니다.' : '방문 전으로 되돌렸습니다.');
+      return;
+    }
+    if(act === 'brew-log-filter'){
+      filter.brewLog = el.dataset.val;
+      renderBrewLog();
+      return;
+    }
+    if(act === 'new-brewlog'){
+      clearDel(); edit = { type:'brewlog', id:'new' }; renderAll();
+      setTimeout(function(){ var t = $('#bf-title'); if(t) t.focus(); }, 30);
+      return;
+    }
+    if(act === 'edit-brewlog'){
+      clearDel(); edit = { type:'brewlog', id: el.dataset.id }; renderAll();
+      return;
+    }
+    if(act === 'save-brewlog'){ saveBrewLog(); return; }
+    if(act === 'del-brewlog'){
+      var bkey = 'brewLog:' + el.dataset.id;
+      if(delArm !== bkey){
+        clearDel(); delArm = bkey; renderAll();
+        delTimer = setTimeout(function(){ if(delArm === bkey){ clearDel(); renderAll(); } }, 4000);
+        return;
+      }
+      var bid = el.dataset.id;
+      S.brewLog = S.brewLog.filter(function(x){ return x.id !== bid; });
+      clearDel(); save(); renderAll(); toast('지웠습니다.');
+      return;
+    }
+    if(act === 'goto-brew'){ setTab('brew'); return; }
     if(act === 'q-to-yt'){
       S.yt.push({ id:uid(), cat:'가게 에피소드', status:'아이디어', title: el.dataset.q, body: el.dataset.hint || '' });
       save(); renderAll();
@@ -1529,7 +1995,7 @@
     if(act === 'reset3'){
       S = fresh();
       edit = null; clearDel();
-      filter = { book:'전체', yt:'전체', ytStatus:'전체' };
+      filter = { book:'전체', yt:'전체', ytStatus:'전체', brewRegion:'전체', brewState:'전체', brewLog:'전체' };
       save(true); renderAll(); closeModal(); toast('처음 상태로 되돌렸습니다.');
       return;
     }
@@ -1546,6 +2012,14 @@
       save();
       autoGrow(t);
     }
+    if(t.dataset && t.dataset.act === 'brew-memo'){
+      var bm = t.dataset.name;
+      var bv = S.brewVisit[bm] || {};
+      bv.memo = t.value;
+      if(!bv.done && !bv.memo) delete S.brewVisit[bm]; else S.brewVisit[bm] = bv;
+      save();
+      autoGrow(t);
+    }
   });
 
   /* 키보드 */
@@ -1555,6 +2029,10 @@
       else if(modalOpen) closeModal();
     }
     if((e.metaKey || e.ctrlKey) && e.key === 'k'){ e.preventDefault(); openSearch(); }
+    if((e.key === 'Enter' || e.key === ' ') && e.target && e.target.classList && e.target.classList.contains('map-g')){
+      e.preventDefault();
+      selectBrewRegion(e.target.getAttribute('data-region'));
+    }
   });
 
   $('#btnSearch').addEventListener('click', openSearch);
@@ -1591,6 +2069,9 @@
           if(Array.isArray(data.goals)) nd.goals = data.goals;
           if(Array.isArray(data.book)) nd.book = data.book;
           if(Array.isArray(data.yt)) nd.yt = data.yt;
+          if(Array.isArray(data.brewLog)) nd.brewLog = data.brewLog;
+          if(data.brewVisit && typeof data.brewVisit === 'object') nd.brewVisit = data.brewVisit;
+          if(data.brewMigrated) nd.brewMigrated = true;
           S = nd; edit = null; clearDel();
           save(true); renderAll(); closeModal();
           toast('불러왔습니다.');
@@ -1605,7 +2086,7 @@
   /* 탭 해시 */
   window.addEventListener('hashchange', function(){
     var h = (location.hash || '').replace('#','');
-    if(['goal','book','yt'].indexOf(h) >= 0) setTab(h, false);
+    if(['goal','book','brew','yt'].indexOf(h) >= 0) setTab(h, false);
   });
 
   /* 창을 덮거나 나갈 때 미저장분 바로 쓰기 */
@@ -1622,7 +2103,7 @@
   renderStatic();
   renderAll();
   var startTab = (location.hash || '').replace('#','');
-  if(['goal','book','yt'].indexOf(startTab) >= 0) setTab(startTab, false);
+  if(['goal','book','brew','yt'].indexOf(startTab) >= 0) setTab(startTab, false);
 })();
 </script>
 </body>
