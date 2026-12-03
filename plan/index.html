@@ -1608,6 +1608,16 @@
     if(['goal','book','yt'].indexOf(h) >= 0) setTab(h, false);
   });
 
+  /* 창을 덮거나 나갈 때 미저장분 바로 쓰기 */
+  function flush(){
+    try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){}
+  }
+  window.addEventListener('pagehide', flush);
+  window.addEventListener('beforeunload', flush);
+  document.addEventListener('visibilitychange', function(){
+    if(document.visibilityState === 'hidden') flush();
+  });
+
   /* 시작 */
   renderStatic();
   renderAll();
