@@ -1368,7 +1368,10 @@
       return '<article class="brew' + (v.done ? ' done' : '') + '" data-sunit data-title="' + esc(b.n + ' · ' + b.a) + '">'
         + '<div class="brew-head"><div class="brew-name"><button class="brew-name-btn" data-act="brew-detail" data-name="' + esc(b.n) + '" aria-haspopup="dialog" aria-label="' + esc(b.n + ' 자세히 보기') + '">' + esc(b.n) + '<span class="brew-more">주소·술 보기</span></button><span class="brew-area">' + esc(b.a) + '</span></div>'
         + '<div class="brew-tools"><button class="visit-btn' + (v.done ? ' on' : '') + '" data-act="brew-visit" data-name="' + esc(b.n) + '" aria-pressed="' + (v.done ? 'true' : 'false') + '">' + (v.done ? '✓ 방문 완료' : '방문 전') + '</button></div></div>'
-        + '<div class="brew-tags"><span class="badge">' + esc(b.sool) + '</span><span class="badge soft">' + esc(b.h) + '</span><span class="badge soft">' + esc(minBadge) + '</span></div>'
+        + '<div class="brew-tags"><span class="badge">' + esc(b.sool) + '</span>'
+        + ((b.h && b.h !== '확인 필요') ? '<span class="badge soft">' + esc(b.h) + '</span>' : '')
+        + ((b.m && b.m !== '확인 필요') ? '<span class="badge soft">' + esc(minBadge) + '</span>' : '')
+        + '</div>'
         + '<div class="brew-line"><b>프로그램</b><span>' + esc(b.p) + '</span></div>'
         + '<div class="brew-line"><b>통인동</b><span>' + esc(b.d) + (b.t ? ' · ' + esc(b.t) : '') + '</span></div>'
         + '<p class="brew-tip">' + esc(b.tip) + '</p>' + link
