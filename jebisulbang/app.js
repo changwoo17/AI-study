@@ -149,7 +149,7 @@ const logTxt=l=>`${stamp(new Date(l.at))}`;
 const logList=(arr)=>arr.length?arr.map(l=>`<div class="logrow"><span><b>${esc(l.kind)}</b> · ${esc(l.name||'이름 없음')}${l.note?` <span class="sub">(${esc(l.note)})</span>`:''}</span><span class="sub">${logTxt(l)}</span></div>`).join(''):'<div class="empty">아직 기록이 없습니다.</div>';
 
 /* ── 게시판 (직원 · 사장님 전달사항·메모, jebi_board) ── */
-const bdLabel=ds=>{if(!ds)return '날짜 없음';const [y,m,d]=ds.split('-').map(Number);const dt=new Date(y,(m||1)-1,d||1);
+const bdLabel=ds=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(String(ds||'')))return '날짜 없음';const [y,m,d]=ds.split('-').map(Number);const dt=new Date(y,m-1,d);
  return y===new Date().getFullYear()?`${m}월 ${d}일 (${DAYS[dt.getDay()]})`:`${y}.${m}.${d} (${DAYS[dt.getDay()]})`};
 const bdSorted=()=>S.board.slice().sort((a,b)=>String(b.date||'').localeCompare(String(a.date||''))||new Date(b.at||0)-new Date(a.at||0));
 const bdPost=(p,acts)=>{const canDel=!!acts&&S.unlocked;
@@ -407,7 +407,7 @@ document.addEventListener('click',e=>{
    const text=tx?tx.value.trim():'';
    if(!text){toast('게시판에 남길 내용을 입력해 주세요');if(tx)tx.focus();return}
    const author=(who&&who.value.trim())||S.worker||'이름 없음';
-   const date=(dt&&dt.value)||ymd();
+   const date=(dt&&/^\d{4}-\d{2}-\d{2}$/.test(dt.value))?dt.value:ymd();
    if(a==='bsave'&&S.boardEdit){const p=S.board.find(x=>String(x.id)===String(S.boardEdit));
     if(p){p.text=text;p.author=author;p.date=date;p.edited=new Date().toISOString();store.set('board',S.board)}
     S.boardEdit=null;toast('글을 수정했습니다')}
