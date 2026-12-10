@@ -153,7 +153,7 @@ home(){
  <div class="stack"><div class="card"><h2>근무 기록</h2>
  <div class="row" style="margin-top:12px"><label class="f">근무자 이름<input id="worker" value="${esc(S.worker)}" placeholder="이름 입력" autocomplete="off"></label><button class="btn" data-a="open" style="align-self:flex-end">오픈 시작</button></div>
  <p class="pad" style="margin-top:8px">버튼을 누르면 근무자 이름과 날짜, 시간이 자동으로 저장됩니다.</p>
- <div style="margin-top:10px">${logList(today.filter(l=>l.kind==='오픈 시작'))}</div></div>
+ ${S.unlocked?`<div style="margin-top:10px">${logList(today.filter(l=>l.kind==='오픈 시작'))}</div>`:'<p class="sub" style="margin-top:10px">🔒 근무 기록은 관리자 모드에서 확인할 수 있습니다.</p>'}</div>
  <div class="menu-grid">${MENUS.map(m=>`<button class="mcard" data-tab="${m[0]}"><span class="ib ${m[4]}">${ico(m[3])}</span><b>${m[1]}</b><small>${m[2]}</small></button>`).join('')}</div></div>`},
 
 check(){
@@ -162,7 +162,7 @@ check(){
  <button class="btn ${k==='CLOSE'?'r':''}" data-a="done" data-k="${k}">${k==='OPEN'?'오픈 완료 기록':'클로즈 완료 기록'}</button></div>`;
  return head('01 오픈 · 마감','체크리스트','마지막 3분 확인: 냉장고 · 화기 · 창문 · 화장실 · POS',`<div class="row"><span class="chip ${S.worker?'g':'r'}">${S.worker?esc(S.worker)+' 근무자':'근무자 미입력 · 홈에서 입력'}</span></div>`)+
  `<div class="stack"><div class="cols2">${box('OPEN',OPEN)}${box('CLOSE',CLOSE)}</div>
- <div class="card"><h2>완료 기록</h2><div style="margin-top:8px">${logList(S.logs.filter(l=>/완료/.test(l.kind)).slice(0,10))}</div></div>${locSection()}</div>`},
+ <div class="card"><h2>완료 기록</h2>${S.unlocked?`<div style="margin-top:8px">${logList(S.logs.filter(l=>/완료/.test(l.kind)).slice(0,10))}</div>`:'<p class="sub" style="margin-top:8px">🔒 완료 기록은 관리자 모드에서 확인할 수 있습니다.</p>'}</div>${locSection()}</div>`},
 
 pos(){
  const step=(arr)=>`<div class="step">${arr.map((s,i)=>`${i?'<span class="ar">→</span>':''}<span class="s">${s}</span>`).join('')}</div>`;
@@ -173,7 +173,7 @@ pos(){
  <div class="card"><span class="chip r">환불</span><h2 style="margin:8px 0">환불 · 반품</h2>${step(['관리자 모드','영수증 조회','결제건 확인','환불/반품'])}</div></div>
  <div class="tip warn"><h3>현금 결제도 POS 입력</h3><p>고객 현금 결제도 반드시 POS에 입력해 장부와 실제 잔액이 맞도록 합니다.</p></div>
  <div class="grid g3">
- <div class="card"><span class="chip t">어묵</span><h2 style="margin:8px 0">어묵 육수</h2><p>물 10L + 오뎅다시 250ml + 채소액 50ml</p><p class="sub" style="margin-top:8px">60℃ 유지 · 추가 어묵 3~4분</p></div>
+ <div class="card"><span class="chip t">어묵</span><h2 style="margin:8px 0">어묵 육수</h2><p>물 10L + 오뎅다시 200ml + 채소액 100ml</p><p class="sub" style="margin-top:8px">60℃ 유지 · 추가 어묵 3~4분</p></div>
  <div class="card"><span class="chip g">하이볼</span><h2 style="margin:8px 0">하이볼</h2><p>주류 30ml + 건레몬 + 토닉</p><p class="sub" style="margin-top:8px">얼음과 탄산 비율을 일정하게 유지합니다.</p></div>
  <div class="card"><span class="chip r">잔술</span><h2 style="margin:8px 0">잔술</h2><p>한 잔 30ml 제공</p><p class="sub" style="margin-top:8px">HOT 잔술은 100ml 기준으로 가열합니다.</p></div></div></div></div>`},
 
