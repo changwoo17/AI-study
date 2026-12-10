@@ -25,11 +25,12 @@ const I={
  bottle:'<path d="M10 2h4v4l2 3v12a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V9l2-3z"/><path d="M8 14h8"/>',
  sales:'<path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/>',
  know:'<path d="M4 4h7a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4zM20 4h-7v16a2 2 0 0 1 2-2h5z"/>',
+ board:'<path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M7 8h10M7 12h10M7 16h6"/>',
  admin:'<path d="M12 3l7 3v6c0 4.4-3 7.6-7 9-4-1.4-7-4.6-7-9V6z"/><path d="M9 12l2 2 4-4"/>'};
 const ico=n=>`<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${I[n]}</svg>`;
-const MENUS=[['check','체크리스트','오픈 · 마감 확인','check','c1'],['pos','메뉴 · POS','제조법과 POS 사용','pos','c2'],['guide','고객 응대','응대 5단계와 매장 포인트','chat','c3'],['cat','술 카테고리','55종 정보와 재고 수량','bottle','c4'],['sales','판매 가이드','손님 유형별 추천 · 이벤트','sales','c5'],['know','전통주 지식','30초 설명법','know','c6']];
+const MENUS=[['check','체크리스트','오픈 · 마감 확인','check','c1'],['pos','메뉴 · POS','제조법과 POS 사용','pos','c2'],['guide','고객 응대','응대 5단계와 매장 포인트','chat','c3'],['cat','술 카테고리','55종 정보와 재고 수량','bottle','c4'],['sales','판매 가이드','손님 유형별 추천 · 이벤트','sales','c5'],['know','전통주 지식','30초 설명법','know','c6'],['board','게시판','전달사항 · 메모','board','c7']];
 const NAVS=[['home','홈','home'],...MENUS.map(m=>[m[0],m[1],m[3]])];
-const SHORT={home:'홈',check:'체크',pos:'POS',guide:'응대',cat:'술',sales:'판매',know:'지식'};
+const SHORT={home:'홈',check:'체크',pos:'POS',guide:'응대',cat:'술',sales:'판매',know:'지식',board:'게시판'};
 
 const OPEN=['근무자 이름·시각 기록','OPEN 팻말 · POS · 토스페이 켜기','냉/난방 · 조명 · 냉장고 조명 확인','어묵 준비 · 슬러시 확인','스피커 연결','입간판 · 촛불 · 바닥/테이블 청소'];
 const CLOSE=['CLOSE 팻말 · 영업마감 · Windows 종료','냉/난방 · 히터 · 조명 OFF','냉장고 문 잠김 확인','어묵/슬러시 냉장 보관','입간판 · 촛불 · 화장실 · 창문 확인','최종 보안 확인'];
@@ -63,6 +64,7 @@ const ADMIN_PW='9999';
 
 const S={tab:'home',cat:{type:'전체',taste:null,q:'',stock:'전체'},
  stock:store.get('stock',{}),logs:store.get('logs',[]),events:store.get('events',[]),worker:store.get('worker',''),
+ board:store.get('board',[]),boardEdit:null,
  chk:Object.assign({OPEN:[],CLOSE:[]},store.get('chk',{})),
  guide:0,admin:{q:'',stock:'전체'},locq:'',unlocked:false,
  sales:{mode:null,foods:[],tastes:[],budget:null,age:null,gender:'무관',sbudget:null,instock:false,done:false}};
@@ -146,6 +148,31 @@ function addLog(kind,name,note=''){S.logs.unshift({at:new Date().toISOString(),k
 const logTxt=l=>`${stamp(new Date(l.at))}`;
 const logList=(arr)=>arr.length?arr.map(l=>`<div class="logrow"><span><b>${esc(l.kind)}</b> · ${esc(l.name||'이름 없음')}${l.note?` <span class="sub">(${esc(l.note)})</span>`:''}</span><span class="sub">${logTxt(l)}</span></div>`).join(''):'<div class="empty">아직 기록이 없습니다.</div>';
 
+/* ── 게시판 (직원 · 사장님 전달사항·메모, jebi_board) ── */
+const bdLabel=ds=>{if(!ds)return '날짜 없음';const [y,m,d]=ds.split('-').map(Number);const dt=new Date(y,(m||1)-1,d||1);
+ return y===new Date().getFullYear()?`${m}월 ${d}일 (${DAYS[dt.getDay()]})`:`${y}.${m}.${d} (${DAYS[dt.getDay()]})`};
+const bdSorted=()=>S.board.slice().sort((a,b)=>String(b.date||'').localeCompare(String(a.date||''))||new Date(b.at||0)-new Date(a.at||0));
+const bdPost=(p,acts)=>{const canDel=!!acts&&S.unlocked;
+ return `<article class="bpost"><div class="row sp bpost-hd"><span class="bwho">${esc(p.author||'이름 없음')}</span><span class="bdate">${esc(bdLabel(p.date))}${p.edited?' · 수정됨':''}</span></div>
+  <p class="btx">${esc(p.text)}</p>${canDel?`<div class="row bacts"><button class="btn o sm" data-ba="edit" data-id="${p.id}">수정</button><button class="btn o sm" data-ba="del" data-id="${p.id}">삭제</button></div>`:''}</article>`};
+function bdForm(){
+ const e=S.boardEdit?S.board.find(x=>String(x.id)===String(S.boardEdit)):null;
+ return `<div class="card stack bform"><div class="row sp"><div><div class="eyebrow">${e?'EDIT':'NEW'}</div><h2>${e?'글 수정':'새 글 쓰기'}</h2></div>${e?'<button class="btn o sm" data-ba="cancel">수정 취소</button>':''}</div>
+  <div class="row bq"><label class="f">작성자<input id="ba" value="${esc(e?e.author:(S.worker||''))}" placeholder="이름" autocomplete="off"></label><label class="f">날짜<input id="bd" type="date" value="${esc(e?e.date:ymd())}"></label></div>
+  <label class="f">내용<textarea id="bt" rows="4" placeholder="직원끼리 전달할 내용이나 메모를 남겨 주세요.">${e?esc(e.text):''}</textarea></label>
+  <button class="btn" data-a="${e?'bsave':'badd'}">${e?'수정 저장':'글 남기기'}</button></div>`;
+}
+function bdHomeBlock(){
+ const posts=bdSorted().slice(0,3),n=S.board.length;
+ return `<div class="card stack boardhome" id="boardhome"><div class="row sp"><div><div class="eyebrow">BOARD</div><h2>게시판</h2></div><span class="row" style="gap:8px"><span class="chip">${n}개 글</span><button class="btn o sm" data-tab="board">전체 보기</button></span></div>
+  <p class="pad">전달할 내용이나 메모를 바로 남길 수 있어요. 날짜와 작성자가 함께 표시됩니다.</p>
+  <textarea id="ht" rows="2" placeholder="전달할 내용을 남겨 주세요"></textarea>
+  <div class="row bq"><label class="f">작성자<input id="ha" value="${esc(S.worker||'')}" placeholder="이름" autocomplete="off"></label><label class="f">날짜<input id="hd" type="date" value="${ymd()}"></label></div>
+  <button class="btn" data-a="badd">게시판에 남기기</button>
+  <div class="bposts">${posts.length?posts.map(p=>bdPost(p,false)).join(''):'<div class="empty">아직 남긴 글이 없습니다. 첫 글을 남겨 보세요.</div>'}</div>
+  ${n>3?`<button class="btn o" data-tab="board">게시판 글 ${n}개 모두 보기</button>`:''}</div>`;
+}
+
 const V={
 home(){
  const today=S.logs.filter(l=>new Date(l.at).toDateString()===new Date().toDateString()).slice(0,6);
@@ -154,6 +181,7 @@ home(){
  <div class="row" style="margin-top:12px"><label class="f">근무자 이름<input id="worker" value="${esc(S.worker)}" placeholder="이름 입력" autocomplete="off"></label><button class="btn" data-a="open" style="align-self:flex-end">오픈 시작</button></div>
  <p class="pad" style="margin-top:8px">버튼을 누르면 근무자 이름과 날짜, 시간이 자동으로 저장됩니다.</p>
  ${S.unlocked?`<div style="margin-top:10px">${logList(today.filter(l=>l.kind==='오픈 시작'))}</div>`:'<p class="sub" style="margin-top:10px">🔒 근무 기록은 관리자 모드에서 확인할 수 있습니다.</p>'}</div>
+ ${bdHomeBlock()}
  <div class="menu-grid">${MENUS.map(m=>`<button class="mcard" data-tab="${m[0]}"><span class="ib ${m[4]}">${ico(m[3])}</span><b>${m[1]}</b><small>${m[2]}</small></button>`).join('')}</div></div>`},
 
 check(){
@@ -229,6 +257,13 @@ know(){
  <div class="card"><h2>덧술 횟수로 나누는 전통주</h2><p style="margin-top:8px">쌀과 누룩으로 한 번 빚으면 단양주, 여기에 쌀과 누룩을 더해 다시 발효시키는 덧술을 한 번 하면 이양주, 두 번 하면 삼양주입니다. 덧술이 늘수록 도수와 풍미의 깊이가 달라지는 경향이 있다고 설명합니다.</p><div class="src">출처: ${a('K-공감 정책주간지','https://gonggam.korea.kr/newsContentView.es?mid=a12502000000&news_id=ea9d6933-c880-4b48-86c7-ead40f70741d&nPage=1&b_list=9')} · ${a('한잔백과','https://hanjanpedia.com/cheongju-yakju/danyangju-vs-iyangju-vs-samyangju/')}</div></div>
  <div class="card"><h2>증류식 소주 vs 희석식 소주</h2><table style="margin-top:8px"><tr><th></th><th>증류식 소주</th><th>희석식 소주</th></tr><tr><td>만드는 법</td><td>곡물을 발효한 술을 단식 증류</td><td>연속 증류로 만든 주정을 물로 희석</td></tr><tr><td>맛과 향</td><td>원료의 향이 남을 수 있음</td><td>무색무미에 가까운 주정 기반</td></tr></table><div class="src">출처: ${a('한식포털','https://www.hansik.or.kr/magazines/list/magazineDetail/55/3303')} · ${a('한국일보','https://www.hankookilbo.com/news/article/A2022053015110000024')}</div></div>
  <div class="tip"><h3>설명할 때 주의</h3><p>전통주의 정의와 개별 제품의 제조 방식은 다릅니다. 제품별 원료와 제조법은 술 카테고리의 상세 설명과 라벨을 함께 확인하고, 확인되지 않은 내용은 단정하지 않습니다.</p></div></div>`},
+
+board(){
+ const list=bdSorted();
+ return head('07 게시판','게시판','직원과 사장님이 전달사항 · 메모를 남기는 곳입니다.',`<div class="row"><span class="chip g">${list.length}개 글</span>${S.unlocked?'<span class="chip t">관리자 모드 · 수정/삭제 가능</span>':'<span class="chip">🔒 수정·삭제는 관리자 모드</span>'}</div>`)+
+ `<div class="stack">${bdForm()}
+ <div class="card stack"><div class="row sp"><h2>게시판 글</h2><span class="sub">최신 날짜순</span></div>
+  <div class="bposts">${list.length?list.map(p=>bdPost(p,true)).join(''):'<div class="empty">아직 남긴 글이 없습니다. 위에서 첫 글을 남겨 보세요.</div>'}</div></div></div>`},
 
 admin(){
  const total=stockTotal(),holds=inStockKinds(),outs=PRODUCTS.length-holds;
@@ -325,12 +360,12 @@ document.addEventListener('click',e=>{
 });
 let hotT=0;
 document.addEventListener('click',e=>{
- const t=e.target.closest('[data-tab],[data-k][data-i],[data-a],[data-type],[data-taste],[data-stockf],[data-astock],[data-p],[data-g],[data-q],[data-close],[data-s],[data-evt],[data-evd],[data-hot],[data-locz],[data-locq]');
+ const t=e.target.closest('[data-tab],[data-k][data-i],[data-a],[data-ba],[data-type],[data-taste],[data-stockf],[data-astock],[data-p],[data-g],[data-q],[data-close],[data-s],[data-evt],[data-evd],[data-hot],[data-locz],[data-locq]');
  if(!t){if(e.target.id==='sheet'){$('#sheet').hidden=true}return}
- const d=t.dataset;let keepScroll=false;
+ const d=t.dataset;let keepScroll=false,topAfter=false;
  if('close' in d){$('#sheet').hidden=true;return}
  if('hot' in d){const now=Date.now();if(now-hotT<650){hotT=0;e.preventDefault();askAdmin()}else hotT=now;return}
- if(d.tab){if(d.tab==='admin'&&!S.unlocked){askAdmin();return}S.tab=d.tab;$('#sheet').hidden=true;scrollTo(0,0)}
+ if(d.tab){if(d.tab==='admin'&&!S.unlocked){askAdmin();return}S.tab=d.tab;if(d.tab!=='board')S.boardEdit=null;$('#sheet').hidden=true;scrollTo(0,0)}
  else if(d.k&&d.i!==undefined){const a=S.chk[d.k],i=+d.i;a.includes(i)?a.splice(a.indexOf(i),1):a.push(i);store.set('chk',S.chk);keepScroll=true}
  else if(d.type){S.cat.type=d.type;keepScroll=true}
  else if(d.taste){S.cat.taste=S.cat.taste===d.taste?null:d.taste;keepScroll=true}
@@ -349,6 +384,15 @@ document.addEventListener('click',e=>{
   if(k!=='mode')s.done=false}
  else if(d.evt){const ev=S.events.find(x=>String(x.id)===String(d.evt));if(ev){ev.on=!ev.on;store.set('events',S.events)}keepScroll=true}
  else if(d.evd){S.events=S.events.filter(x=>String(x.id)!==String(d.evd));store.set('events',S.events);keepScroll=true}
+ else if(d.ba){const id=d.id;keepScroll=true;
+  if(d.ba==='edit'){S.boardEdit=id;topAfter=true;keepScroll=false}
+  else if(d.ba==='cancel'){S.boardEdit=null}
+  else if(d.ba==='del'){
+   if(!S.unlocked){toast('삭제는 관리자 모드에서만 할 수 있습니다');return}
+   const p=S.board.find(x=>String(x.id)===String(id));
+   if(!confirm(`이 글을 지울까요?\n\n${(p?p.text:'').slice(0,80)}`))return;
+   S.board=S.board.filter(x=>String(x.id)!==String(id));store.set('board',S.board);
+   if(String(S.boardEdit)===String(id))S.boardEdit=null;toast('글을 삭제했습니다')}}
  else if(d.a){const a=d.a;keepScroll=true;
   if(a==='open'){const w=$('#worker');const n=w.value.trim();if(!n){w.focus();toast('근무자 이름을 먼저 입력해 주세요');return}S.worker=n;store.set('worker',n);addLog('오픈 시작',n);toast(`${n} · ${stamp()} 저장됨`)}
   if(a==='done'){const k=d.k,L=k==='OPEN'?OPEN:CLOSE,miss=L.length-S.chk[k].length;addLog(k==='OPEN'?'오픈 완료':'클로즈 완료',S.worker,miss?`미확인 ${miss}개`:'전체 확인');S.chk[k]=[];store.set('chk',S.chk);toast(`${k==='OPEN'?'오픈':'클로즈'} 완료 · ${stamp()} 기록됨`)}
@@ -356,8 +400,19 @@ document.addEventListener('click',e=>{
   if(a==='recommend'){S.sales.res=recommend();S.sales.done=true}
   if(a==='logreset'){if(!S.logs.length){toast('지울 기록이 없습니다');return}if(!confirm(`근무 기록 ${S.logs.length}건을 모두 지울까요?\n지운 기록은 되돌릴 수 없습니다.`))return;S.logs=[];store.set('logs',[]);toast('근무 기록을 초기화했습니다')}
   if(a==='addev'){const title=$('#evt').value.trim(),type=$('#evy').value,val=$('#evv').value;if(!title){toast('이벤트 이름을 입력해 주세요');return}if(type!=='note'&&!(+val>0)){toast('할인 값을 입력해 주세요');return}
-   S.events.unshift({id:Date.now(),title,type,value:+val||0,start:$('#evs').value,end:$('#eve').value,target:$('#evg').value,desc:$('#evd').value.trim(),on:true});store.set('events',S.events);toast('이벤트가 등록되었습니다')}}
- const y=scrollY;render();if(keepScroll)scrollTo(0,y);
+   S.events.unshift({id:Date.now(),title,type,value:+val||0,start:$('#evs').value,end:$('#eve').value,target:$('#evg').value,desc:$('#evd').value.trim(),on:true});store.set('events',S.events);toast('이벤트가 등록되었습니다')}
+  if(a==='badd'||a==='bsave'){
+   const pre=S.tab==='board'?'b':'h';
+   const tx=$('#'+pre+'t'),who=$('#'+pre+'a'),dt=$('#'+pre+'d');
+   const text=tx?tx.value.trim():'';
+   if(!text){toast('게시판에 남길 내용을 입력해 주세요');if(tx)tx.focus();return}
+   const author=(who&&who.value.trim())||S.worker||'이름 없음';
+   const date=(dt&&dt.value)||ymd();
+   if(a==='bsave'&&S.boardEdit){const p=S.board.find(x=>String(x.id)===String(S.boardEdit));
+    if(p){p.text=text;p.author=author;p.date=date;p.edited=new Date().toISOString();store.set('board',S.board)}
+    S.boardEdit=null;toast('글을 수정했습니다')}
+   else{S.board.unshift({id:Date.now(),date,author,text,at:new Date().toISOString()});S.board=S.board.slice(0,300);store.set('board',S.board);toast('게시판에 남겼습니다')}}}
+ const y=scrollY;render();if(topAfter){scrollTo(0,0);const f=$('#bt');if(f)f.focus()}else if(keepScroll)scrollTo(0,y);
 });
 document.addEventListener('input',e=>{
  if(e.target.id==='q'){S.cat.q=e.target.value.trim();const pos=e.target.selectionStart,y=scrollY;render();const q=$('#q');q.focus();q.setSelectionRange(pos,pos);scrollTo(0,y)}
