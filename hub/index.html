@@ -64,7 +64,7 @@
   /* ---------- header ---------- */
   header{padding:clamp(30px,5.4vw,58px) 0 0}
   .brand{display:flex;align-items:center;gap:15px}
-  .mark{width:56px;height:56px;flex:none;color:var(--brass);filter:drop-shadow(0 2px 10px rgba(201,165,104,.22))}
+  .mark{width:56px;height:56px;flex:none;border-radius:13px;filter:drop-shadow(0 3px 12px rgba(0,0,0,.45))}
   .brand-txt{min-width:0}
   h1{
     margin:0;font-family:var(--serif);font-weight:600;
@@ -286,10 +286,7 @@
   <header>
     <div class="top-row">
       <div class="brand">
-        <svg class="mark" viewBox="0 0 100 100" aria-hidden="true">
-          <circle cx="50" cy="50" r="47.5" fill="none" stroke="currentColor" stroke-opacity=".34" stroke-width="1.6"/>
-          <g transform="translate(50 50) scale(.84) translate(-50 -51)"><use href="#swallow"/></g>
-        </svg>
+        <img class="mark" src="icon.svg" width="56" height="56" alt="제비 허브 앱 아이콘">
         <div class="brand-txt">
           <h1>제비 허브<span class="en">Jebi Hub</span></h1>
           <p class="sub">창우의 앱 · 에이전트 라운지</p>
