@@ -194,11 +194,15 @@ async function loadBoard(){
  }catch(e){bd.loading=false;bd.error=(e&&e.message)?e.message:'연결 실패'}
  render();
 }
+let bdSaving=false;
 async function boardAdd(text,author,src){
+ if(bdSaving){toast('저장 중입니다. 잠시만 기다려 주세요');return}
+ bdSaving=true;
  try{
   await sbReq('board_posts',{method:'POST',headers:{Prefer:'return=representation'},body:JSON.stringify({author:author||'이름 없음',content:text})});
-  drafts[src].text='';toast('게시판에 남겼습니다');
- }catch(e){toast('저장하지 못했습니다: '+((e&&e.message)||'연결 실패'));return}
+  drafts[src]={author,text:''};toast('게시판에 남겼습니다');
+ }catch(e){bdSaving=false;toast('저장하지 못했습니다: '+((e&&e.message)||'연결 실패'));render();return}
+ bdSaving=false;
  await loadBoard();
 }
 async function boardDel(id){
@@ -438,7 +442,7 @@ document.addEventListener('click',e=>{
    const text=((tx?tx.value:drafts[pre].text)||'').trim();
    if(!text){toast('게시판에 남길 내용을 입력해 주세요');if(tx)tx.focus();return}
    const author=(who&&who.value.trim())||drafts[pre].author||S.worker||'이름 없음';
-   drafts[pre]={author,text:''};
+   drafts[pre].author=author;
    boardAdd(text,author,pre)}
   if(a==='breload'){loadBoard()}}
  const y=scrollY;render();if(topAfter){scrollTo(0,0);const f=$('#bt');if(f)f.focus()}else if(keepScroll)scrollTo(0,y);
