@@ -329,6 +329,9 @@ admin(){
   <div class="card tile"><span class="sub">보유 품목</span><div class="big">${holds}<small style="font-size:15px"> / ${PRODUCTS.length}종</small></div></div>
   <div class="card tile"><span class="sub">품절 품목</span><div class="big">${outs}<small style="font-size:15px">종</small></div></div>
  </div>
+ <div class="card stack"><div class="row sp"><h2>게시판 관리</h2><span class="row" style="gap:8px"><span class="chip">${S.board.length}개 글</span><button class="btn o sm" data-a="breload">새로고침</button></span></div>
+  <p class="pad">직원들이 남긴 글을 확인하고 개별 글을 삭제할 수 있습니다.</p>
+  <div class="bposts">${bdList(S.board,true)}</div></div>
  <div class="card stack"><h2>카테고리별 재고</h2>
   ${catRows.map(r=>`<div class="catrow"><div class="row sp" style="gap:6px"><b>${r.c}</b><span class="sub">${r.b}병 · ${r.h}/${r.n}종 보유</span></div><div class="bar"><i style="width:${Math.round(r.h/r.n*100)}%"></i></div></div>`).join('')}
  </div>
