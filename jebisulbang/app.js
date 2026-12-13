@@ -64,7 +64,7 @@ const ADMIN_PW='9999';
 
 const S={tab:'home',cat:{type:'전체',taste:null,q:'',stock:'전체'},
  stock:store.get('stock',{}),logs:store.get('logs',[]),events:store.get('events',[]),worker:store.get('worker',''),
- board:store.get('board',[]),boardEdit:null,
+ board:[],
  chk:Object.assign({OPEN:[],CLOSE:[]},store.get('chk',{})),
  guide:0,admin:{q:'',stock:'전체'},locq:'',unlocked:false,
  sales:{mode:null,foods:[],tastes:[],budget:null,age:null,gender:'무관',sbudget:null,instock:false,done:false}};
@@ -148,29 +148,65 @@ function addLog(kind,name,note=''){S.logs.unshift({at:new Date().toISOString(),k
 const logTxt=l=>`${stamp(new Date(l.at))}`;
 const logList=(arr)=>arr.length?arr.map(l=>`<div class="logrow"><span><b>${esc(l.kind)}</b> · ${esc(l.name||'이름 없음')}${l.note?` <span class="sub">(${esc(l.note)})</span>`:''}</span><span class="sub">${logTxt(l)}</span></div>`).join(''):'<div class="empty">아직 기록이 없습니다.</div>';
 
-/* ── 게시판 (직원 · 사장님 전달사항·메모, jebi_board) ── */
-const bdLabel=ds=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(String(ds||'')))return '날짜 없음';const [y,m,d]=ds.split('-').map(Number);const dt=new Date(y,m-1,d);
- return y===new Date().getFullYear()?`${m}월 ${d}일 (${DAYS[dt.getDay()]})`:`${y}.${m}.${d} (${DAYS[dt.getDay()]})`};
-const bdSorted=()=>S.board.slice().sort((a,b)=>String(b.date||'').localeCompare(String(a.date||''))||new Date(b.at||0)-new Date(a.at||0));
+/* ── 게시판 (Supabase 공유 DB · public.board_posts) ── */
+const SB={url:'https://fqtimfznuilldpmybszl.supabase.co',key:'sb_publishable_WhILat-v8V9FwXPZZwHHHg_B320XvbH'};
+const bd={loading:true,error:''};
+const drafts={h:{author:'',text:''},b:{author:'',text:''}};
+async function sbReq(path,opts={}){
+ const res=await fetch(SB.url+'/rest/v1/'+path,Object.assign({},opts,{headers:Object.assign({apikey:SB.key,Authorization:'Bearer '+SB.key,'Content-Type':'application/json'},opts.headers||{})}));
+ if(!res.ok){let msg='HTTP '+res.status;try{const j=await res.json();msg=j.message||j.hint||j.details||msg}catch(e){}throw new Error(msg)}
+ const txt=await res.text();return txt?JSON.parse(txt):null;
+}
+const bdWhen=iso=>{const d=new Date(iso);if(isNaN(d))return '';const now=new Date();
+ const head=d.getFullYear()===now.getFullYear()?`${d.getMonth()+1}월 ${d.getDate()}일`:`${d.getFullYear()}.${d.getMonth()+1}.${d.getDate()}`;
+ return `${head} (${DAYS[d.getDay()]}) ${pad(d.getHours())}:${pad(d.getMinutes())}`};
 const bdPost=(p,acts)=>{const canDel=!!acts&&S.unlocked;
- return `<article class="bpost"><div class="row sp bpost-hd"><span class="bwho">${esc(p.author||'이름 없음')}</span><span class="bdate">${esc(bdLabel(p.date))}${p.edited?' · 수정됨':''}</span></div>
-  <p class="btx">${esc(p.text)}</p>${canDel?`<div class="row bacts"><button class="btn o sm" data-ba="edit" data-id="${p.id}">수정</button><button class="btn o sm" data-ba="del" data-id="${p.id}">삭제</button></div>`:''}</article>`};
+ return `<article class="bpost"><div class="row sp bpost-hd"><span class="bwho">${esc(p.author||'이름 없음')}</span><span class="bdate">${esc(bdWhen(p.created_at))}</span></div>
+  <p class="btx">${esc(p.content)}</p>${canDel?`<div class="row bacts"><button class="btn o sm" data-ba="del" data-id="${esc(p.id)}">삭제</button></div>`:''}</article>`};
+function bdList(posts,acts){
+ if(bd.error&&!posts.length)return `<div class="tip warn"><h3>게시판을 불러오지 못했습니다</h3><p>${esc(bd.error)}</p><button class="btn o sm" data-a="breload">다시 불러오기</button></div>`;
+ if(bd.loading&&!posts.length)return '<div class="empty">게시판을 불러오는 중…</div>';
+ if(!posts.length)return '<div class="empty">아직 남긴 글이 없습니다. 첫 글을 남겨 보세요.</div>';
+ return posts.map(p=>bdPost(p,acts)).join('')+(bd.error?`<p class="sub">최신 목록을 불러오지 못했습니다. ${esc(bd.error)}</p>`:'');
+}
 function bdForm(){
- const e=S.boardEdit?S.board.find(x=>String(x.id)===String(S.boardEdit)):null;
- return `<div class="card stack bform"><div class="row sp"><div><div class="eyebrow">${e?'EDIT':'NEW'}</div><h2>${e?'글 수정':'새 글 쓰기'}</h2></div>${e?'<button class="btn o sm" data-ba="cancel">수정 취소</button>':''}</div>
-  <div class="row bq"><label class="f">작성자<input id="ba" value="${esc(e?e.author:(S.worker||''))}" placeholder="이름" autocomplete="off"></label><label class="f">날짜<input id="bd" type="date" value="${esc(e?e.date:ymd())}"></label></div>
-  <label class="f">내용<textarea id="bt" rows="4" placeholder="직원끼리 전달할 내용이나 메모를 남겨 주세요.">${e?esc(e.text):''}</textarea></label>
-  <button class="btn" data-a="${e?'bsave':'badd'}">${e?'수정 저장':'글 남기기'}</button></div>`;
+ const d=drafts.b;
+ return `<div class="card stack bform"><div class="row sp"><div><div class="eyebrow">NEW</div><h2>새 글 쓰기</h2></div></div>
+  <div class="row bq"><label class="f">작성자<input id="ba" data-df="b" value="${esc(d.author||S.worker||'')}" placeholder="이름" autocomplete="off"></label></div>
+  <label class="f">내용<textarea id="bt" data-df="b" rows="4" placeholder="직원끼리 전달할 내용이나 메모를 남겨 주세요.">${esc(d.text)}</textarea></label>
+  <button class="btn" data-a="badd" data-src="b">글 남기기</button></div>`;
 }
 function bdHomeBlock(){
- const posts=bdSorted().slice(0,3),n=S.board.length;
+ const posts=S.board.slice(0,3),n=S.board.length,d=drafts.h;
  return `<div class="card stack boardhome" id="boardhome"><div class="row sp"><div><div class="eyebrow">BOARD</div><h2>게시판</h2></div><span class="row" style="gap:8px"><span class="chip">${n}개 글</span><button class="btn o sm" data-tab="board">전체 보기</button></span></div>
-  <p class="pad">전달할 내용이나 메모를 바로 남길 수 있어요. 날짜와 작성자가 함께 표시됩니다.</p>
-  <textarea id="ht" rows="2" placeholder="전달할 내용을 남겨 주세요"></textarea>
-  <div class="row bq"><label class="f">작성자<input id="ha" value="${esc(S.worker||'')}" placeholder="이름" autocomplete="off"></label><label class="f">날짜<input id="hd" type="date" value="${ymd()}"></label></div>
-  <button class="btn" data-a="badd">게시판에 남기기</button>
-  <div class="bposts">${posts.length?posts.map(p=>bdPost(p,false)).join(''):'<div class="empty">아직 남긴 글이 없습니다. 첫 글을 남겨 보세요.</div>'}</div>
+  <p class="pad">전달할 내용이나 메모를 바로 남길 수 있어요. 남긴 글은 다른 기기에서도 함께 보입니다.</p>
+  <textarea id="ht" data-df="h" rows="2" placeholder="전달할 내용을 남겨 주세요">${esc(d.text)}</textarea>
+  <div class="row bq"><label class="f">작성자<input id="ha" data-df="h" value="${esc(d.author||S.worker||'')}" placeholder="이름" autocomplete="off"></label></div>
+  <button class="btn" data-a="badd" data-src="h">게시판에 남기기</button>
+  <div class="bposts">${bdList(posts,true)}</div>
   ${n>3?`<button class="btn o" data-tab="board">게시판 글 ${n}개 모두 보기</button>`:''}</div>`;
+}
+async function loadBoard(){
+ bd.loading=true;render();
+ try{
+  const rows=await sbReq('board_posts?select=id,author,content,created_at&order=created_at.desc&limit=300');
+  S.board=Array.isArray(rows)?rows:[];bd.loading=false;bd.error='';
+ }catch(e){bd.loading=false;bd.error=(e&&e.message)?e.message:'연결 실패'}
+ render();
+}
+async function boardAdd(text,author,src){
+ try{
+  await sbReq('board_posts',{method:'POST',headers:{Prefer:'return=representation'},body:JSON.stringify({author:author||'이름 없음',content:text})});
+  drafts[src].text='';toast('게시판에 남겼습니다');
+ }catch(e){toast('저장하지 못했습니다: '+((e&&e.message)||'연결 실패'));return}
+ await loadBoard();
+}
+async function boardDel(id){
+ const p=S.board.find(x=>String(x.id)===String(id));
+ if(!confirm(`이 글을 지울까요?\n\n${(p?p.content:'').slice(0,80)}`))return;
+ try{await sbReq('board_posts?id=eq.'+encodeURIComponent(id),{method:'DELETE'});toast('글을 삭제했습니다')}
+ catch(e){toast('삭제하지 못했습니다: '+((e&&e.message)||'연결 실패'));return}
+ await loadBoard();
 }
 
 const V={
@@ -259,11 +295,11 @@ know(){
  <div class="tip"><h3>설명할 때 주의</h3><p>전통주의 정의와 개별 제품의 제조 방식은 다릅니다. 제품별 원료와 제조법은 술 카테고리의 상세 설명과 라벨을 함께 확인하고, 확인되지 않은 내용은 단정하지 않습니다.</p></div></div>`},
 
 board(){
- const list=bdSorted();
- return head('07 게시판','게시판','직원과 사장님이 전달사항 · 메모를 남기는 곳입니다.',`<div class="row"><span class="chip g">${list.length}개 글</span>${S.unlocked?'<span class="chip t">관리자 모드 · 수정/삭제 가능</span>':'<span class="chip">🔒 수정·삭제는 관리자 모드</span>'}</div>`)+
+ const list=S.board;
+ return head('07 게시판','게시판','직원과 사장님이 전달사항 · 메모를 남기는 곳입니다. 남긴 글은 인터넷에 저장되어 다른 기기에서도 함께 보입니다.',`<div class="row"><span class="chip g">${list.length}개 글</span>${S.unlocked?'<span class="chip t">관리자 모드 · 삭제 가능</span>':'<span class="chip">🔒 삭제는 관리자 모드</span>'}</div>`)+
  `<div class="stack">${bdForm()}
- <div class="card stack"><div class="row sp"><h2>게시판 글</h2><span class="sub">최신 날짜순</span></div>
-  <div class="bposts">${list.length?list.map(p=>bdPost(p,true)).join(''):'<div class="empty">아직 남긴 글이 없습니다. 위에서 첫 글을 남겨 보세요.</div>'}</div></div></div>`},
+ <div class="card stack"><div class="row sp"><h2>게시판 글</h2><span class="row" style="gap:8px"><span class="sub">최신순</span><button class="btn o sm" data-a="breload">새로고침</button></span></div>
+  <div class="bposts">${bdList(list,true)}</div></div></div>`},
 
 admin(){
  const total=stockTotal(),holds=inStockKinds(),outs=PRODUCTS.length-holds;
@@ -365,7 +401,7 @@ document.addEventListener('click',e=>{
  const d=t.dataset;let keepScroll=false,topAfter=false;
  if('close' in d){$('#sheet').hidden=true;return}
  if('hot' in d){const now=Date.now();if(now-hotT<650){hotT=0;e.preventDefault();askAdmin()}else hotT=now;return}
- if(d.tab){if(d.tab==='admin'&&!S.unlocked){askAdmin();return}S.tab=d.tab;if(d.tab!=='board')S.boardEdit=null;$('#sheet').hidden=true;scrollTo(0,0)}
+ if(d.tab){if(d.tab==='admin'&&!S.unlocked){askAdmin();return}S.tab=d.tab;$('#sheet').hidden=true;scrollTo(0,0);if(d.tab==='board'||d.tab==='home')setTimeout(loadBoard,0)}
  else if(d.k&&d.i!==undefined){const a=S.chk[d.k],i=+d.i;a.includes(i)?a.splice(a.indexOf(i),1):a.push(i);store.set('chk',S.chk);keepScroll=true}
  else if(d.type){S.cat.type=d.type;keepScroll=true}
  else if(d.taste){S.cat.taste=S.cat.taste===d.taste?null:d.taste;keepScroll=true}
@@ -384,15 +420,10 @@ document.addEventListener('click',e=>{
   if(k!=='mode')s.done=false}
  else if(d.evt){const ev=S.events.find(x=>String(x.id)===String(d.evt));if(ev){ev.on=!ev.on;store.set('events',S.events)}keepScroll=true}
  else if(d.evd){S.events=S.events.filter(x=>String(x.id)!==String(d.evd));store.set('events',S.events);keepScroll=true}
- else if(d.ba){const id=d.id;keepScroll=true;
-  if(d.ba==='edit'){S.boardEdit=id;topAfter=true;keepScroll=false}
-  else if(d.ba==='cancel'){S.boardEdit=null}
-  else if(d.ba==='del'){
+ else if(d.ba){
+  if(d.ba==='del'){
    if(!S.unlocked){toast('삭제는 관리자 모드에서만 할 수 있습니다');return}
-   const p=S.board.find(x=>String(x.id)===String(id));
-   if(!confirm(`이 글을 지울까요?\n\n${(p?p.text:'').slice(0,80)}`))return;
-   S.board=S.board.filter(x=>String(x.id)!==String(id));store.set('board',S.board);
-   if(String(S.boardEdit)===String(id))S.boardEdit=null;toast('글을 삭제했습니다')}}
+   boardDel(d.id);return}}
  else if(d.a){const a=d.a;keepScroll=true;
   if(a==='open'){const w=$('#worker');const n=w.value.trim();if(!n){w.focus();toast('근무자 이름을 먼저 입력해 주세요');return}S.worker=n;store.set('worker',n);addLog('오픈 시작',n);toast(`${n} · ${stamp()} 저장됨`)}
   if(a==='done'){const k=d.k,L=k==='OPEN'?OPEN:CLOSE,miss=L.length-S.chk[k].length;addLog(k==='OPEN'?'오픈 완료':'클로즈 완료',S.worker,miss?`미확인 ${miss}개`:'전체 확인');S.chk[k]=[];store.set('chk',S.chk);toast(`${k==='OPEN'?'오픈':'클로즈'} 완료 · ${stamp()} 기록됨`)}
@@ -401,17 +432,15 @@ document.addEventListener('click',e=>{
   if(a==='logreset'){if(!S.logs.length){toast('지울 기록이 없습니다');return}if(!confirm(`근무 기록 ${S.logs.length}건을 모두 지울까요?\n지운 기록은 되돌릴 수 없습니다.`))return;S.logs=[];store.set('logs',[]);toast('근무 기록을 초기화했습니다')}
   if(a==='addev'){const title=$('#evt').value.trim(),type=$('#evy').value,val=$('#evv').value;if(!title){toast('이벤트 이름을 입력해 주세요');return}if(type!=='note'&&!(+val>0)){toast('할인 값을 입력해 주세요');return}
    S.events.unshift({id:Date.now(),title,type,value:+val||0,start:$('#evs').value,end:$('#eve').value,target:$('#evg').value,desc:$('#evd').value.trim(),on:true});store.set('events',S.events);toast('이벤트가 등록되었습니다')}
-  if(a==='badd'||a==='bsave'){
-   const pre=S.tab==='board'?'b':'h';
-   const tx=$('#'+pre+'t'),who=$('#'+pre+'a'),dt=$('#'+pre+'d');
-   const text=tx?tx.value.trim():'';
+  if(a==='badd'){
+   const src=t.dataset.src||(S.tab==='board'?'b':'h'),pre=src==='b'?'b':'h';
+   const tx=$('#'+pre+'t'),who=$('#'+pre+'a');
+   const text=((tx?tx.value:drafts[pre].text)||'').trim();
    if(!text){toast('게시판에 남길 내용을 입력해 주세요');if(tx)tx.focus();return}
-   const author=(who&&who.value.trim())||S.worker||'이름 없음';
-   const date=(dt&&/^\d{4}-\d{2}-\d{2}$/.test(dt.value))?dt.value:ymd();
-   if(a==='bsave'&&S.boardEdit){const p=S.board.find(x=>String(x.id)===String(S.boardEdit));
-    if(p){p.text=text;p.author=author;p.date=date;p.edited=new Date().toISOString();store.set('board',S.board)}
-    S.boardEdit=null;toast('글을 수정했습니다')}
-   else{S.board.unshift({id:Date.now(),date,author,text,at:new Date().toISOString()});S.board=S.board.slice(0,300);store.set('board',S.board);toast('게시판에 남겼습니다')}}}
+   const author=(who&&who.value.trim())||drafts[pre].author||S.worker||'이름 없음';
+   drafts[pre]={author,text:''};
+   boardAdd(text,author,pre)}
+  if(a==='breload'){loadBoard()}}
  const y=scrollY;render();if(topAfter){scrollTo(0,0);const f=$('#bt');if(f)f.focus()}else if(keepScroll)scrollTo(0,y);
 });
 document.addEventListener('input',e=>{
@@ -420,8 +449,11 @@ document.addEventListener('input',e=>{
  if(e.target.id==='pwin'){const v=e.target.value.replace(/\D/g,'').slice(0,4);e.target.value=v;if(v.length===4)setTimeout(tryPw,200)}
  if(e.target.id==='aq'){S.admin.q=e.target.value.trim();const pos=e.target.selectionStart,y=scrollY;render();const q=$('#aq');q.focus();q.setSelectionRange(pos,pos);scrollTo(0,y)}
  if(e.target.id==='worker'){S.worker=e.target.value}
+ if(e.target.dataset&&e.target.dataset.df){const k=e.target.dataset.df;if(e.target.tagName==='TEXTAREA')drafts[k].text=e.target.value;else drafts[k].author=e.target.value}
 });
 document.addEventListener('change',e=>{const qi=e.target.dataset&&e.target.dataset.qi;if(qi){S.stock[qi]=Math.max(0,Math.round(+e.target.value)||0);store.set('stock',S.stock);const y=scrollY,open=!$('#sheet').hidden;render();if(open)sheetProduct(qi);scrollTo(0,y);return}if(e.target.dataset&&e.target.dataset.s==='instock'){S.sales.instock=e.target.checked}});
 document.addEventListener('keydown',e=>{if(e.target&&e.target.id==='pwin'&&e.key==='Enter'){e.preventDefault();tryPw();return}if(e.key==='Escape'){const lk=$('#lock');if(lk&&!lk.hidden){closeLock();return}$('#sheet').hidden=true}});
 function render(){if(S.tab==='admin'&&!S.unlocked)S.tab='home';nav();$('#view').innerHTML=V[S.tab]()}
 render();
+loadBoard();
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)loadBoard()});
