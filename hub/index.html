@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>제비 허브 — 창우의 앱 · 에이전트 라운지</title>
+<meta name="description" content="제비술방과 배움·기록 — 창우가 만든 여섯 개의 앱을 한자리에서 여는 라운지.">
+<meta name="theme-color" content="#13100c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="제비 허브">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="icon" href="icon192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Serif+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#13100c;
+    --bg-2:#191410;
+    --brass:#c9a468;
+    --brass-lt:#e9d4a4;
+    --brass-dim:#8f7444;
+    --cream:#f5eddd;
+    --muted:#a89680;
+    --muted-2:#7f7059;
+    --amber:#d8a866;
+    --sage:#a6bda3;
+    --line:rgba(201,165,104,.16);
+    --line-2:rgba(201,165,104,.3);
+    --panel:rgba(255,244,224,.042);
+    --panel-2:rgba(255,244,224,.075);
+    --serif:'Noto Serif KR','Nanum Myeongjo',Georgia,'Times New Roman',serif;
+    --sans:'Noto Sans KR',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+    --shadow:0 18px 44px rgba(0,0,0,.45);
+    --r:20px;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;padding:0;
+    background:
+      radial-gradient(1100px 540px at 50% -14%, rgba(201,165,104,.14), transparent 62%),
+      radial-gradient(760px 420px at 88% 112%, rgba(201,165,104,.055), transparent 62%),
+      var(--bg);
+    color:var(--cream);
+    font-family:var(--sans);
+    font-size:16px;line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+    -webkit-tap-highlight-color:transparent;
+    min-height:100vh;
+    overflow-x:hidden;
+  }
+  /* fine grain */
+  body::after{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.05;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .ghost{
+    position:fixed;right:-90px;bottom:-120px;width:560px;height:560px;
+    color:var(--brass);opacity:.032;pointer-events:none;z-index:0;
+  }
+  @media (max-width:820px){ .ghost{display:none} }
+
+  .wrap{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding:0 22px}
+
+  /* ---------- header ---------- */
+  header{padding:clamp(30px,5.4vw,58px) 0 0}
+  .brand{display:flex;align-items:center;gap:15px}
+  .mark{width:50px;height:50px;flex:none;color:var(--brass);filter:drop-shadow(0 2px 10px rgba(201,165,104,.22))}
+  .brand-txt{min-width:0}
+  h1{
+    margin:0;font-family:var(--serif);font-weight:600;
+    font-size:clamp(1.6rem,5.2vw,2.15rem);letter-spacing:-.015em;line-height:1.15;
+    color:var(--cream);
+  }
+  h1 .en{
+    display:block;font-family:var(--sans);font-weight:400;font-size:.6rem;
+    letter-spacing:.34em;color:var(--brass);margin-top:7px;text-transform:uppercase;
+  }
+  .sub{
+    margin:11px 0 0;font-size:.85rem;color:var(--muted);letter-spacing:.01em;
+  }
+  .top-row{display:flex;align-items:flex-start;justify-content:space-between;gap:18px}
+  .count{
+    flex:none;display:flex;align-items:baseline;gap:6px;
+    padding:7px 13px;border:1px solid var(--line);border-radius:999px;
+    background:rgba(255,244,224,.028);
+    font-size:.72rem;color:var(--muted-2);letter-spacing:.08em;white-space:nowrap;
+  }
+  .count b{font-family:var(--serif);font-weight:600;color:var(--brass-lt);font-size:1rem;letter-spacing:0}
+
+  .rule{
+    margin:clamp(24px,4vw,38px) 0 0;height:1px;border:0;
+    background:linear-gradient(90deg,transparent,rgba(201,165,104,.42),rgba(201,165,104,.55),rgba(201,165,104,.42),transparent);
+    position:relative;
+  }
+  .rule::after{
+    content:"";position:absolute;left:50%;top:50%;width:5px;height:5px;
+    transform:translate(-50%,-50%) rotate(45deg);
+    background:var(--brass);opacity:.75;
+  }
+
+  /* ---------- filters ---------- */
+  .filters{
+    display:flex;gap:8px;margin:22px 0 0;
+    overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;
+    padding-bottom:2px;
+  }
+  .filters::-webkit-scrollbar{display:none}
+  .fbtn{
+    flex:none;appearance:none;cursor:pointer;
+    font-family:var(--sans);font-size:.8rem;letter-spacing:.02em;
+    color:var(--muted);
+    background:transparent;
+    border:1px solid var(--line);
+    border-radius:999px;
+    padding:8px 15px;
+    display:inline-flex;align-items:center;gap:7px;
+    transition:color .22s,border-color .22s,background .22s,transform .22s;
+  }
+  .fbtn em{font-style:normal;font-size:.7rem;color:var(--muted-2);transition:color .22s}
+  .fbtn:hover{color:var(--cream);border-color:var(--line-2)}
+  .fbtn.on{
+    color:#1a130c;background:linear-gradient(180deg,var(--brass-lt),var(--brass));
+    border-color:transparent;font-weight:500;
+    box-shadow:0 6px 18px rgba(201,165,104,.18);
+  }
+  .fbtn.on em{color:rgba(26,19,12,.6)}
+  .fbtn:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+
+  /* ---------- grid ---------- */
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(290px,1fr));
+    gap:16px;
+    margin:20px 0 0;
+    padding:0;list-style:none;
+  }
+  @media (min-width:1040px){ .grid{gap:18px} }
+
+  .card{
+    position:relative;display:flex;flex-direction:column;
+    min-height:196px;
+    padding:22px 22px 18px;
+    border-radius:var(--r);
+    border:1px solid var(--line);
+    background:
+      linear-gradient(158deg,rgba(255,244,224,.062),rgba(255,244,224,.014) 58%,rgba(255,244,224,.03));
+    text-decoration:none;color:inherit;
+    overflow:hidden;isolation:isolate;
+    transition:transform .26s cubic-bezier(.2,.7,.3,1),border-color .26s,box-shadow .26s,background .26s;
+    animation:rise .5s cubic-bezier(.2,.7,.3,1) both;
+  }
+  .card::before{
+    content:"";position:absolute;inset:-40% -10% auto -10%;height:70%;
+    background:radial-gradient(closest-side,rgba(201,165,104,.16),transparent 72%);
+    opacity:0;transition:opacity .32s;z-index:-1;
+  }
+  .card::after{
+    content:"";position:absolute;left:22px;right:22px;top:0;height:1px;
+    background:linear-gradient(90deg,transparent,rgba(255,244,224,.22),transparent);
+    opacity:.5;transition:opacity .3s;
+  }
+  .card:hover,.card:focus-visible{
+    border-color:var(--line-2);
+    background:linear-gradient(158deg,rgba(255,244,224,.085),rgba(255,244,224,.022) 58%,rgba(255,244,224,.04));
+    transform:translateY(-4px);
+    box-shadow:var(--shadow);
+    outline:none;
+  }
+  .card:hover::before,.card:focus-visible::before{opacity:1}
+  .card:hover::after{opacity:1}
+  .card:active{transform:translateY(-1px) scale(.994)}
+  .card:focus-visible{border-color:var(--brass);box-shadow:0 0 0 2px rgba(201,165,104,.35),var(--shadow)}
+
+  .card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+  .ico{
+    width:48px;height:48px;flex:none;border-radius:14px;
+    display:grid;place-items:center;
+    color:var(--brass-lt);
+    background:linear-gradient(150deg,rgba(201,165,104,.2),rgba(201,165,104,.05));
+    border:1px solid rgba(201,165,104,.24);
+    box-shadow:inset 0 1px 0 rgba(255,244,224,.12);
+    transition:transform .3s cubic-bezier(.2,.7,.3,1),border-color .3s,background .3s;
+  }
+  .ico svg{width:25px;height:25px}
+  .card:hover .ico{
+    transform:translateY(-1px) rotate(-3deg);
+    border-color:rgba(201,165,104,.45);
+    background:linear-gradient(150deg,rgba(201,165,104,.28),rgba(201,165,104,.08));
+  }
+  .idx{
+    font-family:var(--serif);font-size:.74rem;letter-spacing:.12em;
+    color:var(--muted-2);padding-top:4px;
+  }
+
+  .card h2{
+    margin:17px 0 0;font-family:var(--serif);font-weight:600;
+    font-size:1.09rem;letter-spacing:-.01em;color:var(--cream);line-height:1.35;
+  }
+  .card p{
+    margin:8px 0 0;font-size:.855rem;line-height:1.68;color:var(--muted);
+    letter-spacing:-.002em;
+  }
+  .card-foot{
+    margin-top:auto;padding-top:17px;
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+  }
+  .badge{
+    font-size:.68rem;letter-spacing:.09em;padding:4px 10px;border-radius:999px;
+    border:1px solid rgba(216,168,102,.32);color:var(--amber);
+    background:rgba(216,168,102,.06);white-space:nowrap;
+  }
+  .card[data-cat="learn"] .badge{
+    border-color:rgba(166,189,163,.3);color:var(--sage);background:rgba(166,189,163,.055);
+  }
+  .go{
+    display:inline-flex;align-items:center;gap:6px;
+    font-size:.735rem;letter-spacing:.05em;color:var(--brass-dim);
+    transition:color .25s;
+  }
+  .go svg{width:13px;height:13px;transition:transform .28s cubic-bezier(.2,.7,.3,1)}
+  .card:hover .go{color:var(--brass-lt)}
+  .card:hover .go svg{transform:translate(2px,-2px)}
+
+  .card.hide{display:none}
+  @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+  .card:nth-child(1){animation-delay:.03s}
+  .card:nth-child(2){animation-delay:.08s}
+  .card:nth-child(3){animation-delay:.13s}
+  .card:nth-child(4){animation-delay:.18s}
+  .card:nth-child(5){animation-delay:.23s}
+  .card:nth-child(6){animation-delay:.28s}
+
+  /* ---------- footer ---------- */
+  footer{
+    margin:clamp(34px,6vw,54px) 0 0;padding:26px 0 44px;
+    border-top:1px solid rgba(201,165,104,.1);
+    display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;
+    color:var(--muted-2);font-size:.735rem;letter-spacing:.04em;
+  }
+  footer .sig{display:inline-flex;align-items:center;gap:9px}
+  footer svg{width:16px;height:16px;color:var(--brass-dim)}
+  footer a{color:var(--muted);text-decoration:none;border-bottom:1px solid rgba(201,165,104,.18);padding-bottom:1px}
+  footer a:hover{color:var(--brass-lt)}
+
+  @media (max-width:600px){
+    .wrap{padding:0 18px}
+    .top-row{gap:12px}
+    .mark{width:42px;height:42px}
+    .count{padding:6px 11px}
+    .card{min-height:0;padding:20px 19px 16px}
+    .card h2{margin-top:15px;font-size:1.02rem}
+    .card p{font-size:.83rem}
+    .ico{width:44px;height:44px;border-radius:13px}
+    .ico svg{width:23px;height:23px}
+    footer{flex-direction:column;align-items:flex-start;gap:9px;padding-bottom:36px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .card,.card::before,.card::after,.ico,.go svg{animation:none!important;transition:none!important}
+    .card:hover{transform:none}
+  }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="swallow" viewBox="0 0 100 100">
+    <g fill="currentColor" transform="translate(0 8)">
+      <path d="M84 30.4C88.7 30.4 92 33.8 92 37.3C92 40.9 89 43.7 85 44.4C76 45.8 67 50.3 58 54.9C52 57.8 46 59.5 40 59.9L37.4 64.8C45 63.7 53 60.9 61 56.9C70 52.3 78 47 85 45.3C87.4 44.8 89 42.7 89 40.2Z"/>
+      <path d="M88.4 31.8 97.5 34.6 88.4 41.6Z"/>
+      <path d="M80 32C68 19 47 7 12 3C33 15 53 29 61 47Z"/>
+      <path d="M39 55.4C28 51.4 17 48.4 4 45.2C16 50.8 26 55.8 36.6 60.8Z"/>
+      <path d="M38.6 62C30 67 21 74 13 83C22 77 30 70 36.6 64.6Z"/>
+    </g>
+  </symbol>
+</svg>
+
+<svg class="ghost" viewBox="0 0 100 100" aria-hidden="true"><use href="#swallow"/></svg>
+
+<div class="wrap">
+  <header>
+    <div class="top-row">
+      <div class="brand">
+        <svg class="mark" viewBox="0 0 100 100" aria-hidden="true">
+          <circle cx="50" cy="50" r="47.5" fill="none" stroke="currentColor" stroke-opacity=".34" stroke-width="1.6"/>
+          <g transform="translate(50 50) scale(.72) translate(-50 -46)"><use href="#swallow"/></g>
+        </svg>
+        <div class="brand-txt">
+          <h1>제비 허브<span class="en">Jebi Hub</span></h1>
+          <p class="sub">창우의 앱 · 에이전트 라운지</p>
+        </div>
+      </div>
+      <div class="count" aria-label="전체 앱 6개"><b>6</b>개의 앱</div>
+    </div>
+    <hr class="rule">
+  </header>
+
+  <main>
+    <nav class="filters" aria-label="앱 분류">
+      <button class="fbtn on" data-filter="all" aria-pressed="true">전체 <em>6</em></button>
+      <button class="fbtn" data-filter="sulbang" aria-pressed="false">제비술방 <em>3</em></button>
+      <button class="fbtn" data-filter="learn" aria-pressed="false">배움 · 기록 <em>3</em></button>
+    </nav>
+
+    <ul class="grid" id="grid">
+
+      <li>
+        <a class="card" data-cat="sulbang" href="https://celadon-mousse-12e336.netlify.app/" target="_blank" rel="noopener">
+          <div class="card-head">
+            <span class="ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9.2 2.8h5.6"/>
+                <path d="M10.4 2.8v3.1c0 .9-.5 1.7-1.3 2.1C7.9 8.6 7.1 9.9 7.1 11.3v7.4a2.5 2.5 0 0 0 2.5 2.5h4.8a2.5 2.5 0 0 0 2.5-2.5v-7.4c0-1.4-.8-2.7-2-3.3-.8-.4-1.3-1.2-1.3-2.1V2.8"/>
+                <path d="M7.3 13.5h9.4"/>
+                <path d="M9.7 16.6h4.6"/>
+              </svg>
+            </span>
+            <span class="idx">01</span>
+          </div>
+          <h2>제비술방 술 도감</h2>
+          <p>55종 전통주를 도수·가격·특징까지. 손님 앞에서 한 잔을 설명할 때 펴 보는 도감.</p>
+          <div class="card-foot">
+            <span class="badge">제비술방</span>
+            <span class="go">열기
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+            </span>
+          </div>
+        </a>
+      </li>
+
+      <li>
+        <a class="card" data-cat="sulbang" href="https://jebi-marketing-studio.dependablearia4.chatgpt.site/" target="_blank" rel="noopener">
+          <div class="card-head">
+            <span class="ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3.4 10.4v3.2a1.6 1.6 0 0 0 1.6 1.6h2l5.5 3.4V5.4L7 8.8H5a1.6 1.6 0 0 0-1.6 1.6Z"/>
+                <path d="M15.5 9.1a4.6 4.6 0 0 1 0 5.8"/>
+                <path d="M18.4 6.4a8.3 8.3 0 0 1 0 11.2"/>
+              </svg>
+            </span>
+            <span class="idx">02</span>
+          </div>
+          <h2>제비술방 마케팅</h2>
+          <p>홍보 문구부터 콘텐츠까지 만드는 스튜디오. 손님 안내문, 시즌 이벤트, SNS 글.</p>
+          <div class="card-foot">
+            <span class="badge">제비술방</span>
+            <span class="go">열기
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+            </span>
+          </div>
+        </a>
+      </li>
+
+      <li>
+        <a class="card" data-cat="sulbang" href="https://changwoo17.github.io/AI-study/jebisulbang/" target="_blank" rel="noopener">
+          <div class="card-head">
+            <span class="ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4.6" y="4.9" width="14.8" height="16.2" rx="2.6"/>
+                <path d="M9.1 4.9V3.6A1.2 1.2 0 0 1 10.3 2.4h3.4a1.2 1.2 0 0 1 1.2 1.2v1.3"/>
+                <path d="M8.9 11.3l1.6 1.6 3.1-3.1"/>
+                <path d="M8.9 17h6.2"/>
+              </svg>
+            </span>
+            <span class="idx">03</span>
+          </div>
+          <h2>제비술방 매장관리</h2>
+          <p>체크리스트·POS·재고·게시판. 가게의 하루를 열고 닫는 손잡이.</p>
+          <div class="card-foot">
+            <span class="badge">제비술방</span>
+            <span class="go">열기
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+            </span>
+          </div>
+        </a>
+      </li>
+
+      <li>
+        <a class="card" data-cat="learn" href="https://changwoo17.github.io/AI-study/jebi-books/#/" target="_blank" rel="noopener">
+          <div class="card-head">
+            <span class="ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 6.7C10.1 5.1 7.6 4.3 4.5 4.4v12.9c3.1-.1 5.6.7 7.5 2.3 1.9-1.6 4.4-2.4 7.5-2.3V4.4c-3.1-.1-5.6.7-7.5 2.3Z"/>
+                <path d="M12 6.7v12.9"/>
+                <path d="M7 8.6c1.2 0 2.3.2 3.3.6M7 11.6c1.2 0 2.3.2 3.3.6"/>
+              </svg>
+            </span>
+            <span class="idx">04</span>
+          </div>
+          <h2>제비책방</h2>
+          <p>한 달에 한 번 함께 읽은 책을 연도별로. 발제와 함께 남긴 독서 기록.</p>
+          <div class="card-foot">
+            <span class="badge">배움 · 기록</span>
+            <span class="go">열기
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+            </span>
+          </div>
+        </a>
+      </li>
+
+      <li>
+        <a class="card" data-cat="learn" href="https://changwoo17.github.io/AI-study/english/#" target="_blank" rel="noopener">
+          <div class="card-head">
+            <span class="ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20.4 11.6c0 3.9-3.5 7-7.9 7-1 0-2-.2-2.9-.5L5 19.9l1.4-3.5a6.6 6.6 0 0 1-1.8-4.8c0-3.9 3.5-7 7.9-7s7.9 3.1 7.9 7Z"/>
+                <circle cx="8.8" cy="11.6" r=".95" fill="currentColor" stroke="none"/>
+                <circle cx="12.5" cy="11.6" r=".95" fill="currentColor" stroke="none"/>
+                <circle cx="16.2" cy="11.6" r=".95" fill="currentColor" stroke="none"/>
+              </svg>
+            </span>
+            <span class="idx">05</span>
+          </div>
+          <h2>외국어 회화</h2>
+          <p>영어·중국어 10분 회화와 듣기. 매일 한 회차씩 입에 붙이는 연습장.</p>
+          <div class="card-foot">
+            <span class="badge">배움 · 기록</span>
+            <span class="go">열기
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+            </span>
+          </div>
+        </a>
+      </li>
+
+      <li>
+        <a class="card" data-cat="learn" href="https://changwoo17.github.io/AI-study/quotes/" target="_blank" rel="noopener">
+          <div class="card-head">
+            <span class="ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M10.2 5.6C7.4 7 5.8 9.4 5.8 12.4c0 2.3 1.3 4 3.2 4 1.7 0 3-1.2 3-2.9 0-1.6-1.1-2.7-2.6-2.7-.3 0-.6 0-.8.1.4-1.4 1.4-2.5 2.8-3.2Z" fill="currentColor" stroke="none"/>
+                <path d="M18.9 5.6C16.1 7 14.5 9.4 14.5 12.4c0 2.3 1.3 4 3.2 4 1.7 0 3-1.2 3-2.9 0-1.6-1.1-2.7-2.6-2.7-.3 0-.6 0-.8.1.4-1.4 1.4-2.5 2.8-3.2Z" fill="currentColor" stroke="none"/>
+                <path d="M5.4 19.4h13.2"/>
+              </svg>
+            </span>
+            <span class="idx">06</span>
+          </div>
+          <h2>창우의 명언집</h2>
+          <p>내 생각, 책에서 만난 문장, 누군가에게 들은 말. 마음에 남은 문장의 서재.</p>
+          <div class="card-foot">
+            <span class="badge">배움 · 기록</span>
+            <span class="go">열기
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+            </span>
+          </div>
+        </a>
+      </li>
+
+    </ul>
+  </main>
+
+  <footer>
+    <span class="sig">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#swallow"/></svg>
+      서촌의 밤, 제비가 머무는 앱들 · 2026
+    </span>
+    <span>여섯 개의 문 — <a href="https://changwoo17.github.io/AI-study/" target="_blank" rel="noopener">AI 스터디</a>에서 이어짐</span>
+  </footer>
+</div>
+
+<script>
+  (function(){
+    var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
+    var btns  = Array.prototype.slice.call(document.querySelectorAll('.fbtn'));
+    btns.forEach(function(b){
+      b.addEventListener('click', function(){
+        var f = b.dataset.filter;
+        btns.forEach(function(x){
+          var on = x === b;
+          x.classList.toggle('on', on);
+          x.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        cards.forEach(function(c){
+          c.classList.toggle('hide', !(f === 'all' || c.dataset.cat === f));
+        });
+        window.scrollTo({top: Math.min(window.scrollY, document.querySelector('.filters').offsetTop - 12), behavior:'smooth'});
+      });
+    });
+  })();
+</script>
+</body>
+</html>
